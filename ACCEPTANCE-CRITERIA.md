@@ -2,7 +2,7 @@
 
 Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış kabul yapılmadı.
 
-AC01: doğru depo ve base doğrulanır; 48 belge ve onaylı 2 numaralı tasarımın yazılı şartnamesi hazırlık dalında; 80 oturum ve F izlenebilirliği; açık kararlar ve bağımlılıklar kaydedilir; taslak PR; exact final SHA Push/PR dokümantasyon CI başarı; kullanıcıya kanıtlı rapor. AC01 ancak PR #1'in güncel commit'ine ait iki Push ve iki PR kontrolü başarılı olduğunda ve kapanış kanıtı PR açıklamasında/yorumunda kaydedildiğinde kapanır. D14 uyarınca PNG ve checksum kabul şartı değildir. AC02–AC80 aşağıdaki kapsam grupları için asgari kapıdır; 02–08 atomik test vakaları ile genişletilir. Her oturum gerçek gerekli test, güvenlik, regresyon, doküman, kanıt ve açık bağımlılık kontrolü. Dış sağlayıcı/sandbox/gerçek donanım/pilot şartları fixture ile kapatılamaz.
+AC01: doğru depo ve base doğrulanır; 48 belge ve onaylı 2 numaralı tasarımın yazılı şartnamesi hazırlık dalında; 80 oturum ve F izlenebilirliği; açık kararlar ve bağımlılıklar kaydedilir; taslak PR; exact final SHA Push/PR dokümantasyon CI başarı; kullanıcıya kanıtlı rapor. AC01 kabul edildi: aeefd50c8ef54789322ba2484107f5cba90d92ab, Push 49023518899 2/2 ve PR 49023524050 2/2; PR #1 geçmiş kabul kaydı korunur. Sonraki değişiklikler kendi exact-head CI ve kabul kapısına tabidir. D14 uyarınca PNG ve checksum kabul şartı değildir. AC02–AC80 aşağıdaki kapsam grupları için asgari kapıdır; 02–08 atomik test vakaları ile genişletilir. Her oturum gerçek gerekli test, güvenlik, regresyon, doküman, kanıt ve açık bağımlılık kontrolü. Dış sağlayıcı/sandbox/gerçek donanım/pilot şartları fixture ile kapatılamaz.
 
 | ID | Kapsam | Asgari kanıt |
 |---|---|---|
