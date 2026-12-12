@@ -1,5 +1,5 @@
 from pathlib import Path
-import hashlib, re, sys
+import re, sys
 root=Path(__file__).resolve().parents[1]
 required=["ACCEPTANCE-CRITERIA.md","AGENTS.md","ANTI-BYPASS.md","API.md","ARCHITECTURE.md","BUSINESS-MODEL.md","CHANGELOG.md","COMPETITIVE-PARITY.md","COMPETITOR-ANALYSIS.md","DATA-ISOLATION.md","DATABASE.md","DECISIONS.md","DESIGN-SYSTEM.md","DESKTOP-SPECIFICATION.md","DEVELOPMENT-PLAN.md","DISASTER-RECOVERY.md","DOCUMENT-INDEX.md","ERP-SPECIFICATION.md","FEATURES.md","FINANCIAL-RULES.md","GLOBAL-CATALOG.md","LEGAL-COMPLIANCE.md","MARKETPLACE-SPECIFICATION.md","MASTER-PROMPT.md","MOBILE-SPECIFICATION.md","PAYMENT-INTEGRATION.md","PERFORMANCE.md","POS-SPECIFICATION.md","PRICING-ENGINE.md","PROJECT-CONSTITUTION.md","PROJECT-MEMORY.md","PROJECT-STATUS.md","README.md","RELEASE-CHECKLIST.md","REMOTE-SUPPORT.md","SCREEN-INVENTORY.md","SDK.md","SECTOR-REQUIREMENTS.md","SECTOR-VALIDATION.md","SECURITY.md","SESSION-HANDOFF.md","SPECIFICATION-AUDIT.md","SYNC-PROTOCOL.md","TECHNOLOGY-STACK.md","TEST-PLAN.md","TEST-RESULTS.md","THREAT-MODEL.md","UNIVERSAL-HUB-INTEGRATION.md"]
 for name in required:
@@ -16,5 +16,12 @@ assert 'UH01–UH16' in (root/'UNIVERSAL-HUB-INTEGRATION.md').read_text(encoding
 assert 'UX01–UX08' in (root/'UNIVERSAL-HUB-INTEGRATION.md').read_text(encoding='utf-8')
 print('PASS: 48 required documents, 80 sessions, 80 F and 80 AC groups, domain, Hub references')
 if '--documents-only' not in sys.argv:
-    assert hashlib.sha256((root/'design/approved-homepage-02.png').read_bytes()).hexdigest()==(root/'design/approved-homepage-02.sha256').read_text().split()[0], 'Approved design checksum mismatch'
-    print('PASS: approved design checksum')
+    design=(root/'DESIGN-SYSTEM.md').read_text(encoding='utf-8')
+    decisions=(root/'DECISIONS.md').read_text(encoding='utf-8')
+    for term in ('konsept 2','Gökyüzü mavisi','sarı','beyaz','lacivert','Manrope','sarı alışveriş çantası','D14'):
+        assert term.casefold() in design.casefold(), term
+    for key in ('D03','D13','D14'):
+        assert re.search(r'^\| '+key+r' \| Onaylı \|',decisions,re.M), key
+    assert 'yazılı şartnamesi' in acceptance and 'PNG ve checksum kabul şartı değildir' in acceptance
+    assert 'Public' in (root/'PROJECT-MEMORY.md').read_text(encoding='utf-8')
+    print('PASS: approved concept 2 and decision/acceptance consistency (D14)')

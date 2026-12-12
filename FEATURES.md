@@ -6,7 +6,7 @@ Başlangıç kapsam kimlikleri F01–F80; her biri aynı numaralı oturuma ve AC
 
 | ID | Hedef oturum | Özellik grubu | Durum |
 |---|---|---|---|
-| F01 | 01/80 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Taslak/engelli |
+| F01 | 01/80 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Hazır; AC01 kabulü PR #1 exact-head CI kanıtına bağlı |
 | F02 | 02/80 | Trendyol, Hepsiburada, n11, Amazon ve diğer pazaryerlerinin kapsamlı rekabet analizi | Planlandı |
 | F03 | 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Planlandı |
 | F04 | 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Planlandı |

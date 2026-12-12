@@ -11,4 +11,7 @@ PASS: 48 required documents, 80 sessions, 80 F and 80 AC groups, domain, Hub ref
 Yalnız statik içerik kontrolü; GitHub Actions değil.
 
 ## Repo aktarımı
-Depo erişimi başarılı, Public kullanıcı onaylı. Main başlangıç README commit'i 40d86ce296dc4c5813fc99bd7c0c268b901413bd. Hazırlık dalı açıldı. Exact-head GitHub Actions sonuçları henüz doğrulanmadı. PNG binary aktarımı açık; checksum kontrolü kaldırılmayacak. Yerel paket doğrulaması GitHub CI yerine geçmez.
+Depo erişimi başarılı, Public kullanıcı onaylı. Main başlangıç README commit'i 40d86ce296dc4c5813fc99bd7c0c268b901413bd. Hazırlık dalı açıldı. Exact-head GitHub Actions sonuçları henüz doğrulanmadı. O tarihte PNG binary aktarımı açık ve checksum zorunluydu (tarihsel kayıt; D14 ile değişti). Yerel paket doğrulaması GitHub CI yerine geçmez.
+
+## 01/80 — GitHub CI geçmişi ve D14
+Önceki head 025763ffe0b074c90d185ec0c68f789b1eb213e9: Push 49022409057 ve PR 49022428805; her ikisinde documents PASS, specification FAIL (PNG FileNotFoundError), toplam 2/4. Kullanıcı PNG/checksum zorunluluğunu kaldırdı; bu önceki hataları başarıya dönüştürmez. Yeni head için iki ayrı kontrol grubu (documents, specification: onaylı tasarım şartnamesi ve kalıcı karar tutarlılığı) her iki olayda çalışır. Güncel exact-head sonuçları [PR #1 kabul kaydında](https://github.com/gokhanbdag-web/Pazardayiz/pull/1) kaydedilir; sonuçlar doğrulanmadan oturum kapanmaz.

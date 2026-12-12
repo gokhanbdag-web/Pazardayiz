@@ -17,3 +17,4 @@ Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış ka
 | D11 | Açık | B2B ayrıntıları, resmi mali cihaz ve ödeme izinleri |
 | D12 | Açık | Satıcı web paneli kapsamı; ERP öncelikli |
 | D13 | Onaylı | Pazardayiz GitHub deposu Public; görünürlük geliştirme engeli değildir. Sırlar ve gerçek özel veri commit edilmez. |
+| D14 | Onaylı | PNG dosyasının depoya yüklenmesi ve checksum kontrolü kabul/CI zorunluluğu değildir. Onaylı konsept 2, tasarım dili ve sonraki gerçek görsel kabul değişmez. |

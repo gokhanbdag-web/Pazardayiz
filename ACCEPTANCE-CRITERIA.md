@@ -2,11 +2,11 @@
 
 Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış kabul yapılmadı.
 
-AC01: doğru depo ve base doğrulanır; 48 belge ve onaylı görsel hazırlık dalında; 80 oturum ve F izlenebilirliği; açık kararlar ve bağımlılıklar kaydedilir; taslak PR; exact final SHA Push/PR dokümantasyon CI başarı; kullanıcıya kanıtlı rapor. Şu anda AC01 açık. AC02–AC80 aşağıdaki kapsam grupları için asgari kapıdır; 02–08 atomik test vakaları ile genişletilir. Her oturum gerçek gerekli test, güvenlik, regresyon, doküman, kanıt ve açık bağımlılık kontrolü. Dış sağlayıcı/sandbox/gerçek donanım/pilot şartları fixture ile kapatılamaz.
+AC01: doğru depo ve base doğrulanır; 48 belge ve onaylı 2 numaralı tasarımın yazılı şartnamesi hazırlık dalında; 80 oturum ve F izlenebilirliği; açık kararlar ve bağımlılıklar kaydedilir; taslak PR; exact final SHA Push/PR dokümantasyon CI başarı; kullanıcıya kanıtlı rapor. AC01 ancak PR #1'in güncel commit'ine ait iki Push ve iki PR kontrolü başarılı olduğunda ve kapanış kanıtı PR açıklamasında/yorumunda kaydedildiğinde kapanır. D14 uyarınca PNG ve checksum kabul şartı değildir. AC02–AC80 aşağıdaki kapsam grupları için asgari kapıdır; 02–08 atomik test vakaları ile genişletilir. Her oturum gerçek gerekli test, güvenlik, regresyon, doküman, kanıt ve açık bağımlılık kontrolü. Dış sağlayıcı/sandbox/gerçek donanım/pilot şartları fixture ile kapatılamaz.
 
 | ID | Kapsam | Asgari kanıt |
 |---|---|---|
-| AC01 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Depo, 48 belge, görsel, taslak PR, exact-head Push/PR CI |
+| AC01 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Depo, 48 belge, onaylı yazılı tasarım şartnamesi, taslak PR, exact-head Push/PR CI |
 | AC02 | Trendyol, Hepsiburada, n11, Amazon ve diğer pazaryerlerinin kapsamlı rekabet analizi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC03 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC04 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |

@@ -2,7 +2,7 @@
 
 Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış kabul yapılmadı.
 
-Tüm başlangıç şartname dosyaları aşağıda. 48 Markdown dosyası; görsel ve CI ayrı destek dosyaları.
+Tüm başlangıç şartname dosyaları aşağıda. 48 Markdown dosyası; CI ayrı destek dosyaları; tasarım PNG'si isteğe bağlı referans, zorunlu değil.
 
 - [ACCEPTANCE-CRITERIA.md](ACCEPTANCE-CRITERIA.md)
 - [AGENTS.md](AGENTS.md)
