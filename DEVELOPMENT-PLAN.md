@@ -1,0 +1,88 @@
+# Sabit 80 oturumluk yol haritası
+
+Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış kabul yapılmadı.
+
+Oturumlar sıralı ve numaraları sabit. 01–08 hazırlık; 09–16 Core; 17–24 katalog; 25–36 müşteri web; 37–48 finans/sipariş; 49–64 Windows; 65–68 Hub; 69–74 yönetim/mobil; 75–80 pilot ve kabul. Her oturumun eş numaralı AC kriteri ve F gereksinimi bulunur.
+
+| Oturum | Kapsam | Durum |
+|---|---|---|
+| 01/80 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Açık / depo engeli |
+| 02/80 | Trendyol, Hepsiburada, n11, Amazon ve diğer pazaryerlerinin kapsamlı rekabet analizi | Başlamadı |
+| 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Başlamadı |
+| 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Başlamadı |
+| 05/80 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Başlamadı |
+| 06/80 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | Başlamadı |
+| 07/80 | Sunucu mimarisi, veritabanı, modüler yapı ve Universal Hub sözleşmelerinin belirlenmesi | Başlamadı |
+| 08/80 | Teknik prototipler, performans hedefleri, test matrisi ve hazırlık aşamasının nihai kabulü | Başlamadı |
+| 09/80 | PHP 8.5 Core altyapısı, modüler yazılım mimarisi ve bağımlılık yönetimi | Başlamadı |
+| 10/80 | Otomatik kurulum, veritabanı migration, sürüm yönetimi, güncelleme ve bakım sistemi | Başlamadı |
+| 11/80 | Süper yönetici, müşteri, firma sahibi ve personel hesaplarının fiziksel izolasyonu | Başlamadı |
+| 12/80 | Rol, yetki, şube, depo, personel, MFA ve oturum güvenliği | Başlamadı |
+| 13/80 | REST API, OpenAPI belgeleri, API yetkileri, rate limiting ve cihaz kimlikleri | Başlamadı |
+| 14/80 | Tenant izolasyonu, saldırı önleme, dosya güvenliği, şifreleme ve KVKK altyapısı | Başlamadı |
+| 15/80 | Worker, görev kuyrukları, webhook, zamanlayıcı, outbox/inbox ve idempotency | Başlamadı |
+| 16/80 | Bildirim motoru, e-posta, sistem logları, audit ve Core kabul testleri | Başlamadı |
+| 17/80 | Merkezi Türkçe kategori ağacı, Shopify Product Taxonomy değerlendirmesi ve katalog aktarımı | Başlamadı |
+| 18/80 | Merkezi marka, nitelik, nitelik değeri, kategori eşleştirme ve katalog talep sistemi | Başlamadı |
+| 19/80 | Ürün kimlikleri, barkod, GTIN, SKU, varyasyon ve sektörel ürün özellikleri | Başlamadı |
+| 20/80 | Ortak ürün kataloğu, çoklu satıcı teklifleri, Buy Box ve mükerrer ürün önleme | Başlamadı |
+| 21/80 | Firma üyeliği, ticari belge doğrulaması, sözleşmeler ve satıcı onay sistemi | Başlamadı |
+| 22/80 | Mağaza yönetimi, şubeler, depolar, cihaz aktivasyonu ve firma personeli | Başlamadı |
+| 23/80 | Ürün fotoğrafları, videolar, medya optimizasyonu, moderasyon ve sahte ürün denetimi | Başlamadı |
+| 24/80 | Excel, CSV, XML, API ürün aktarımı ve merkezi katalog kabul testleri | Başlamadı |
+| 25/80 | Premium ana sayfa, header, footer, mega menü ve dinamik vitrinler | Başlamadı |
+| 26/80 | Kategori ve alt kategori sayfaları, banner, koleksiyon ve marka sayfaları | Başlamadı |
+| 27/80 | Gelişmiş ürün arama, otomatik tamamlama, eş anlamlılar ve yazım hatası toleransı | Başlamadı |
+| 28/80 | Dinamik filtreleme, fiyat aralığı, sıralama, kategoriye özel nitelikler | Başlamadı |
+| 29/80 | Premium ürün detay sayfası, fotoğraf, video, varyasyon ve teknik bilgiler | Başlamadı |
+| 30/80 | Satıcı teklif karşılaştırması, Buy Box, teslimat ve fiyat karşılaştırması | Başlamadı |
+| 31/80 | Satıcı mağazaları, mağaza vitrinleri, mağaza puanlama ve takip sistemi | Başlamadı |
+| 32/80 | Müşteri üyeliği, giriş, profil, adresler, güvenlik ve müşteri paneli | Başlamadı |
+| 33/80 | Favoriler, kayıtlı aramalar, fiyat düşüşü ve stok bildirimleri | Başlamadı |
+| 34/80 | Doğrulanmış yorumlar, ürün puanları, soru-cevap ve moderasyon | Başlamadı |
+| 35/80 | Çoklu satıcı sepeti, kuponlar, kampanya hesaplamaları ve kargo seçenekleri | Başlamadı |
+| 36/80 | Checkout, ön bilgilendirme, sipariş özeti ve müşteri arayüzü kabul testleri | Başlamadı |
+| 37/80 | Universal Hub Payment sözleşmesi, platform ödeme hesapları ve admin bağlantı ekranları | Başlamadı |
+| 38/80 | Ödeme işlemleri, 3D Secure, taksit, güvenli rezervasyon ve çift tahsilat engelleme | Başlamadı |
+| 39/80 | Çoklu satıcı sipariş motoru, alt siparişler ve sipariş durumları | Başlamadı |
+| 40/80 | Çoklu depo, parçalı gönderim, paketleme ve atomik stok tahsisi | Başlamadı |
+| 41/80 | Universal Hub kargo entegrasyonları, tarifeler, otomatik kargo hesaplamaları | Başlamadı |
+| 42/80 | Kargo etiketi, takip, teslimat, mağazadan teslim ve teslimat doğrulama | Başlamadı |
+| 43/80 | Tam ve kısmi sipariş iptalleri, stok serbest bırakma ve ödeme iadesi | Başlamadı |
+| 44/80 | İade yönetimi, iade kargosu, uyuşmazlık ve müşteri destek sistemi | Başlamadı |
+| 45/80 | Kategori, satıcı, sözleşme ve kampanya bazlı komisyon motoru | Başlamadı |
+| 46/80 | Alt üye işyeri, hakediş, komisyon KDV'si, tevkifat ve finansal kayıtlar | Başlamadı |
+| 47/80 | Banka, ödeme sağlayıcısı, satıcı ve kargo finansal mutabakatı | Başlamadı |
+| 48/80 | Ters ibraz, mali güvenlik, finansal tutarlılık ve ödeme/sipariş kabul testleri | Başlamadı |
+| 49/80 | C# / .NET 10 / WPF masaüstü uygulamasının modüler temeli ve MVVM mimarisi | Başlamadı |
+| 50/80 | İmzalı EXE/MSI kurulumu, cihaz kaydı, firma aktivasyonu ve otomatik güncelleme | Başlamadı |
+| 51/80 | Şifreli SQLite, yerel veri katmanı ve çevrimdışı işlem altyapısı | Başlamadı |
+| 52/80 | Merkezi senkronizasyon, stok otoritesi, çevrimdışı tahsis ve çakışma yönetimi | Başlamadı |
+| 53/80 | Masaüstü ürün yönetimi, merkezi katalog, marka, varyasyon ve ürün yayınlama | Başlamadı |
+| 54/80 | Barkod oluşturma, etiket yazdırma, seri numarası, lot ve sektörel ürün özellikleri | Başlamadı |
+| 55/80 | Stok hareketleri, çoklu depo, raf, stok sayımı ve kritik stok yönetimi | Başlamadı |
+| 56/80 | Çoklu şube, depo transferi, satın alma, mal kabul ve tedarik yönetimi | Başlamadı |
+| 57/80 | Profesyonel barkodlu POS, hızlı satış, nakit, kart ve parçalı ödeme | Başlamadı |
+| 58/80 | Fiziksel satış iadeleri, kasa açılış/kapanış, mali cihaz ve çevre birimi entegrasyonları | Başlamadı |
+| 59/80 | Müşteri yönetimi, CRM, sadakat, fiyat grupları ve müşteri cari hesapları | Başlamadı |
+| 60/80 | Tedarikçi yönetimi, tedarikçi cari hesapları, vadeli alış ve ödeme takibi | Başlamadı |
+| 61/80 | Ön muhasebe, kasa, banka, gelir, gider, tahsilat ve maliyet yönetimi | Başlamadı |
+| 62/80 | Personel, vardiya, prim, kârlılık, satış ve yönetim raporları | Başlamadı |
+| 63/80 | Güvenli uzaktan destek, cihaz güvenliği, yerel ve merkezi yedekleme, felaket kurtarma | Başlamadı |
+| 64/80 | Gerçek Windows kurulum, güncelleme, offline, POS ve bütün ERP kabul testleri | Başlamadı |
+| 65/80 | Pazardayız uygulama kaydı, otomatik firma binding, güvenli servis kimliği ve Hub yetkilendirmesi | Başlamadı |
+| 66/80 | Dinamik entegrasyon ekranları, sağlayıcı keşfi, güvenli API bilgisi girişi ve bağlantı yönetimi | Başlamadı |
+| 67/80 | Pazaryeri, e-ticaret, ürün, fiyat, stok, sipariş, kampanya ve iade entegrasyonlarının gerçek kabulü | Başlamadı |
+| 68/80 | Ödeme, banka, kargo, e-belge, muhasebe entegrasyonları ve kapsamlı Hub uçtan uca kabulü | Başlamadı |
+| 69/80 | Premium süper yönetim paneli, dashboard, satıcı, müşteri, ürün ve operasyon yönetimi | Başlamadı |
+| 70/80 | Finans yönetimi, risk merkezi, destek ekipleri, güvenlik, sistem sağlığı ve denetim | Başlamadı |
+| 71/80 | Kampanyalar, kuponlar, sponsorlu ürünler, reklam motoru ve promosyon yönetimi | Başlamadı |
+| 72/80 | Dinamik CMS, menü, sayfa yönetimi, SEO, GEO, sitemap ve yapılandırılmış veriler | Başlamadı |
+| 73/80 | Mobil PWA, push bildirimleri, mobil performans ve mobil alışveriş deneyimi | Başlamadı |
+| 74/80 | Android ve iOS müşteri uygulamaları, güvenli API bağlantıları ve mobil kabul testleri | Başlamadı |
+| 75/80 | Kapsamlı güvenlik denetimi, yetki izolasyonu, KVKK, veri sızıntısı ve saldırı testleri | Başlamadı |
+| 76/80 | Yük testleri, yüksek ürün hacmi, eşzamanlı sipariş, performans ve stok yarışları | Başlamadı |
+| 77/80 | Gerçek işletmelerle fiziksel mağaza, ERP/POS, cihaz ve offline pilot çalışmaları | Başlamadı |
+| 78/80 | Gerçek ödeme, banka, kargo, e-belge ve harici pazaryeri sağlayıcı kabul testleri | Başlamadı |
+| 79/80 | Bütün FEATURES.md maddeleri, ekranlar, belgeler, görsel kalite ve nihai regresyon denetimi | Başlamadı |
+| 80/80 | Nihai proje kabulü, sürüm paketi, üretim hazırlığı ve açık onayla kontrollü canlı dağıtım | Başlamadı |

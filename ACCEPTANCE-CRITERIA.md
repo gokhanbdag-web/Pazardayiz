@@ -1,0 +1,88 @@
+# Oturum kabul kriterleri
+
+Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış kabul yapılmadı.
+
+AC01: doğru depo ve base doğrulanır; 48 belge ve onaylı görsel hazırlık dalında; 80 oturum ve F izlenebilirliği; açık kararlar ve bağımlılıklar kaydedilir; taslak PR; exact final SHA Push/PR dokümantasyon CI başarı; kullanıcıya kanıtlı rapor. Şu anda AC01 açık. AC02–AC80 aşağıdaki kapsam grupları için asgari kapıdır; 02–08 atomik test vakaları ile genişletilir. Her oturum gerçek gerekli test, güvenlik, regresyon, doküman, kanıt ve açık bağımlılık kontrolü. Dış sağlayıcı/sandbox/gerçek donanım/pilot şartları fixture ile kapatılamaz.
+
+| ID | Kapsam | Asgari kanıt |
+|---|---|---|
+| AC01 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Depo, 48 belge, görsel, taslak PR, exact-head Push/PR CI |
+| AC02 | Trendyol, Hepsiburada, n11, Amazon ve diğer pazaryerlerinin kapsamlı rekabet analizi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC03 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC04 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC05 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC06 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC07 | Sunucu mimarisi, veritabanı, modüler yapı ve Universal Hub sözleşmelerinin belirlenmesi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC08 | Teknik prototipler, performans hedefleri, test matrisi ve hazırlık aşamasının nihai kabulü | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC09 | PHP 8.5 Core altyapısı, modüler yazılım mimarisi ve bağımlılık yönetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC10 | Otomatik kurulum, veritabanı migration, sürüm yönetimi, güncelleme ve bakım sistemi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC11 | Süper yönetici, müşteri, firma sahibi ve personel hesaplarının fiziksel izolasyonu | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC12 | Rol, yetki, şube, depo, personel, MFA ve oturum güvenliği | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC13 | REST API, OpenAPI belgeleri, API yetkileri, rate limiting ve cihaz kimlikleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC14 | Tenant izolasyonu, saldırı önleme, dosya güvenliği, şifreleme ve KVKK altyapısı | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC15 | Worker, görev kuyrukları, webhook, zamanlayıcı, outbox/inbox ve idempotency | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC16 | Bildirim motoru, e-posta, sistem logları, audit ve Core kabul testleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC17 | Merkezi Türkçe kategori ağacı, Shopify Product Taxonomy değerlendirmesi ve katalog aktarımı | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC18 | Merkezi marka, nitelik, nitelik değeri, kategori eşleştirme ve katalog talep sistemi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC19 | Ürün kimlikleri, barkod, GTIN, SKU, varyasyon ve sektörel ürün özellikleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC20 | Ortak ürün kataloğu, çoklu satıcı teklifleri, Buy Box ve mükerrer ürün önleme | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC21 | Firma üyeliği, ticari belge doğrulaması, sözleşmeler ve satıcı onay sistemi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC22 | Mağaza yönetimi, şubeler, depolar, cihaz aktivasyonu ve firma personeli | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC23 | Ürün fotoğrafları, videolar, medya optimizasyonu, moderasyon ve sahte ürün denetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC24 | Excel, CSV, XML, API ürün aktarımı ve merkezi katalog kabul testleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC25 | Premium ana sayfa, header, footer, mega menü ve dinamik vitrinler | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC26 | Kategori ve alt kategori sayfaları, banner, koleksiyon ve marka sayfaları | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC27 | Gelişmiş ürün arama, otomatik tamamlama, eş anlamlılar ve yazım hatası toleransı | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC28 | Dinamik filtreleme, fiyat aralığı, sıralama, kategoriye özel nitelikler | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC29 | Premium ürün detay sayfası, fotoğraf, video, varyasyon ve teknik bilgiler | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC30 | Satıcı teklif karşılaştırması, Buy Box, teslimat ve fiyat karşılaştırması | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC31 | Satıcı mağazaları, mağaza vitrinleri, mağaza puanlama ve takip sistemi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC32 | Müşteri üyeliği, giriş, profil, adresler, güvenlik ve müşteri paneli | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC33 | Favoriler, kayıtlı aramalar, fiyat düşüşü ve stok bildirimleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC34 | Doğrulanmış yorumlar, ürün puanları, soru-cevap ve moderasyon | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC35 | Çoklu satıcı sepeti, kuponlar, kampanya hesaplamaları ve kargo seçenekleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC36 | Checkout, ön bilgilendirme, sipariş özeti ve müşteri arayüzü kabul testleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC37 | Universal Hub Payment sözleşmesi, platform ödeme hesapları ve admin bağlantı ekranları | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC38 | Ödeme işlemleri, 3D Secure, taksit, güvenli rezervasyon ve çift tahsilat engelleme | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC39 | Çoklu satıcı sipariş motoru, alt siparişler ve sipariş durumları | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC40 | Çoklu depo, parçalı gönderim, paketleme ve atomik stok tahsisi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC41 | Universal Hub kargo entegrasyonları, tarifeler, otomatik kargo hesaplamaları | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC42 | Kargo etiketi, takip, teslimat, mağazadan teslim ve teslimat doğrulama | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC43 | Tam ve kısmi sipariş iptalleri, stok serbest bırakma ve ödeme iadesi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC44 | İade yönetimi, iade kargosu, uyuşmazlık ve müşteri destek sistemi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC45 | Kategori, satıcı, sözleşme ve kampanya bazlı komisyon motoru | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC46 | Alt üye işyeri, hakediş, komisyon KDV'si, tevkifat ve finansal kayıtlar | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC47 | Banka, ödeme sağlayıcısı, satıcı ve kargo finansal mutabakatı | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC48 | Ters ibraz, mali güvenlik, finansal tutarlılık ve ödeme/sipariş kabul testleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC49 | C# / .NET 10 / WPF masaüstü uygulamasının modüler temeli ve MVVM mimarisi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC50 | İmzalı EXE/MSI kurulumu, cihaz kaydı, firma aktivasyonu ve otomatik güncelleme | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC51 | Şifreli SQLite, yerel veri katmanı ve çevrimdışı işlem altyapısı | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC52 | Merkezi senkronizasyon, stok otoritesi, çevrimdışı tahsis ve çakışma yönetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC53 | Masaüstü ürün yönetimi, merkezi katalog, marka, varyasyon ve ürün yayınlama | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC54 | Barkod oluşturma, etiket yazdırma, seri numarası, lot ve sektörel ürün özellikleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC55 | Stok hareketleri, çoklu depo, raf, stok sayımı ve kritik stok yönetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC56 | Çoklu şube, depo transferi, satın alma, mal kabul ve tedarik yönetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC57 | Profesyonel barkodlu POS, hızlı satış, nakit, kart ve parçalı ödeme | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC58 | Fiziksel satış iadeleri, kasa açılış/kapanış, mali cihaz ve çevre birimi entegrasyonları | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC59 | Müşteri yönetimi, CRM, sadakat, fiyat grupları ve müşteri cari hesapları | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC60 | Tedarikçi yönetimi, tedarikçi cari hesapları, vadeli alış ve ödeme takibi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC61 | Ön muhasebe, kasa, banka, gelir, gider, tahsilat ve maliyet yönetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC62 | Personel, vardiya, prim, kârlılık, satış ve yönetim raporları | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC63 | Güvenli uzaktan destek, cihaz güvenliği, yerel ve merkezi yedekleme, felaket kurtarma | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC64 | Gerçek Windows kurulum, güncelleme, offline, POS ve bütün ERP kabul testleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC65 | Pazardayız uygulama kaydı, otomatik firma binding, güvenli servis kimliği ve Hub yetkilendirmesi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC66 | Dinamik entegrasyon ekranları, sağlayıcı keşfi, güvenli API bilgisi girişi ve bağlantı yönetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC67 | Pazaryeri, e-ticaret, ürün, fiyat, stok, sipariş, kampanya ve iade entegrasyonlarının gerçek kabulü | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC68 | Ödeme, banka, kargo, e-belge, muhasebe entegrasyonları ve kapsamlı Hub uçtan uca kabulü | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC69 | Premium süper yönetim paneli, dashboard, satıcı, müşteri, ürün ve operasyon yönetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC70 | Finans yönetimi, risk merkezi, destek ekipleri, güvenlik, sistem sağlığı ve denetim | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC71 | Kampanyalar, kuponlar, sponsorlu ürünler, reklam motoru ve promosyon yönetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC72 | Dinamik CMS, menü, sayfa yönetimi, SEO, GEO, sitemap ve yapılandırılmış veriler | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC73 | Mobil PWA, push bildirimleri, mobil performans ve mobil alışveriş deneyimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC74 | Android ve iOS müşteri uygulamaları, güvenli API bağlantıları ve mobil kabul testleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC75 | Kapsamlı güvenlik denetimi, yetki izolasyonu, KVKK, veri sızıntısı ve saldırı testleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC76 | Yük testleri, yüksek ürün hacmi, eşzamanlı sipariş, performans ve stok yarışları | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC77 | Gerçek işletmelerle fiziksel mağaza, ERP/POS, cihaz ve offline pilot çalışmaları | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC78 | Gerçek ödeme, banka, kargo, e-belge ve harici pazaryeri sağlayıcı kabul testleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC79 | Bütün FEATURES.md maddeleri, ekranlar, belgeler, görsel kalite ve nihai regresyon denetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC80 | Nihai proje kabulü, sürüm paketi, üretim hazırlığı ve açık onayla kontrollü canlı dağıtım | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
