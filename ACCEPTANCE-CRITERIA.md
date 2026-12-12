@@ -7,7 +7,7 @@ AC01: doğru depo ve base doğrulanır; 48 belge ve onaylı 2 numaralı tasarım
 | ID | Kapsam | Asgari kanıt |
 |---|---|---|
 | AC01 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Depo, 48 belge, onaylı yazılı tasarım şartnamesi, taslak PR, exact-head Push/PR CI |
-| AC02 | Trendyol, Hepsiburada, n11, Amazon ve diğer pazaryerlerinin kapsamlı rekabet analizi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC02 | Rakip satıcı kabul şartları, katalog/yayın ve masaüstü bağlantı formu metadata araştırması | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC03 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC04 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC05 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
@@ -86,3 +86,5 @@ AC01: doğru depo ve base doğrulanır; 48 belge ve onaylı 2 numaralı tasarım
 | AC78 | Gerçek ödeme, banka, kargo, e-belge ve harici pazaryeri sağlayıcı kabul testleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC79 | Bütün FEATURES.md maddeleri, ekranlar, belgeler, görsel kalite ve nihai regresyon denetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC80 | Nihai proje kabulü, sürüm paketi, üretim hazırlığı ve açık onayla kontrollü canlı dağıtım | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+
+AC02: 6 rakip resmi kamu kaynakları, satıcı başvuru/evrak ve katalog ile form metadata matrisi, bilinmeyenlerin açık işaretlenmesi ve sahip/hedef oturum (Pazarama 21/66/78), R02-01–08 ve D15–D17, çelişen eski direct routing/yayın kararlarının düzeltilmesi, 48/80/F/AC ve onaylı tasarım korunması; exact-head Push/PR 4/4 ve PR kapanış kanıtı. 04 hukuk, 07/65 Hub yeni sözleşme, 21/66/78 gerçek firma/sağlayıcı erişimi ayrı kapı; 02 kamu araştırması gerçek canlı kabul değildir. 03 başlamadan doğrula.

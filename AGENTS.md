@@ -7,3 +7,5 @@ Yalnız Pazardayiz kapsamı. MASTER-PROMPT.md bağlayıcı; oturum açmadan PROJ
 D13: Public görünürlük kullanıcı tarafından onaylandı; değiştirilmesi istenmez. Main başlangıç README istisnası 01 hazırlığında gerçekleştirildi; sonraki yazımlar hazırlık dalı ile sınırlı.
 
 D14: Kullanıcıdan tasarım PNG yüklemesi isteme; dosya/hash yokluğu engel değildir. Konsept 2 yazılı şartnamesini koru, gerçek UI kabulünü ilgili oturumda gerçekleştir. 01 kapanış kanıtı güncel PR açıklaması/yorumunda, exact SHA ve CI bağlantılarıyla kayıtlı olmalıdır.
+
+D15–D17: tüm masaüstü kanal işlemleri Hub vekili; app/tenant/target ayrımı, no credential/adapter EXE, merkezi lisans. 04 hukuk kapısı olmadan üretim yaptırımı yok. D14 ve Public tercihi korunur. 02 exact-head CI/PR kayıt kanıtı.

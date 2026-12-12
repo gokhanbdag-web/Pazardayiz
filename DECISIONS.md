@@ -11,10 +11,13 @@ Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış ka
 | D05 | Onaylı | Hub ortak sağlayıcı motoru, ayrı veri alanları |
 | D06 | Onaylı | Platform ana ödeme hesabı admin ekranından Hub üzerinden |
 | D07 | Tasarım hedefi | PHP 8.5, MariaDB, .NET 10/WPF, SQLite; 07–08 doğrulama |
-| D08 | Açık | Yayın şartı A/B/C, rekabet hukuku |
+| D08 | Tarihsel, D16/D17 ile güncellendi | Yayın şartı A/B/C seçenekleri; hukuki değerlendirme 04 |
 | D09 | Açık | Komisyon oranları, reklam ücretleri, sağlayıcı sözleşmeleri |
 | D10 | Açık | CI matrisi sayısı, kapasite, Windows desteği, mobil framework |
 | D11 | Açık | B2B ayrıntıları, resmi mali cihaz ve ödeme izinleri |
 | D12 | Açık | Satıcı web paneli kapsamı; ERP öncelikli |
 | D13 | Onaylı | Pazardayiz GitHub deposu Public; görünürlük geliştirme engeli değildir. Sırlar ve gerçek özel veri commit edilmez. |
 | D14 | Onaylı | PNG dosyasının depoya yüklenmesi ve checksum kontrolü kabul/CI zorunluluğu değildir. Onaylı konsept 2, tasarım dili ve sonraki gerçek görsel kabul değişmez. |
+| D15 | Onaylı | Kendi ve harici masaüstü kanal entegrasyonlarında KodPazar zorunlu vekil; app/tenant/device/connection/target izolasyonu, çapraz kendi pazaryeri yayın yasağı. |
+| D16 | Onaylı | Ücretsiz ERP/POS ve dış entegrasyon aktif doğrulanmış kendi pazaryeri üyeliği, uygun gerçek yayın ve merkezi cihaz/lisans yetkisine bağlı. |
+| D17 | Açık hukuki kabul | 04/80 yayın yükümlülüğü, askı/itiraz, sözleşme ve ölçülülük; 07/08/52 süre/kota. Salt okunur/export ve mevcut yükümlülükler korunur. |

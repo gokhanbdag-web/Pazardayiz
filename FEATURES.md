@@ -6,8 +6,8 @@ Başlangıç kapsam kimlikleri F01–F80; her biri aynı numaralı oturuma ve AC
 
 | ID | Hedef oturum | Özellik grubu | Durum |
 |---|---|---|---|
-| F01 | 01/80 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Hazır; AC01 kabulü PR #1 exact-head CI kanıtına bağlı |
-| F02 | 02/80 | Trendyol, Hepsiburada, n11, Amazon ve diğer pazaryerlerinin kapsamlı rekabet analizi | Planlandı |
+| F01 | 01/80 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Dokümantasyon kabul edildi (01/80) |
+| F02 | 02/80 | Rakip satıcı kabul şartları, katalog/yayın ve masaüstü bağlantı formu metadata araştırması | Hazır; AC02 exact-head CI kanıtına bağlı |
 | F03 | 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Planlandı |
 | F04 | 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Planlandı |
 | F05 | 05/80 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Planlandı |
@@ -86,3 +86,5 @@ Başlangıç kapsam kimlikleri F01–F80; her biri aynı numaralı oturuma ve AC
 | F78 | 78/80 | Gerçek ödeme, banka, kargo, e-belge ve harici pazaryeri sağlayıcı kabul testleri | Planlandı |
 | F79 | 79/80 | Bütün FEATURES.md maddeleri, ekranlar, belgeler, görsel kalite ve nihai regresyon denetimi | Planlandı |
 | F80 | 80/80 | Nihai proje kabulü, sürüm paketi, üretim hazırlığı ve açık onayla kontrollü canlı dağıtım | Planlandı |
+
+R02-01–R02-08 alt gereksinimleri COMPETITIVE-PARITY.md; F01–F80 korunur. D15–D17 yeni kullanıcı kararları, 04 hukuk/07 mimari/21 üyelik/50 lisans/52 offline/65–68 Hub ve 75/78 gerçek kabul.

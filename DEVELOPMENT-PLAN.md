@@ -7,7 +7,7 @@ Oturumlar sıralı ve numaraları sabit. 01–08 hazırlık; 09–16 Core; 17–
 | Oturum | Kapsam | Durum |
 |---|---|---|
 | 01/80 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Açık / depo engeli |
-| 02/80 | Trendyol, Hepsiburada, n11, Amazon ve diğer pazaryerlerinin kapsamlı rekabet analizi | Başlamadı |
+| 02/80 | Rakip satıcı kabul şartları, katalog/yayın ve masaüstü bağlantı formu metadata araştırması | Başlamadı |
 | 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Başlamadı |
 | 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Başlamadı |
 | 05/80 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Başlamadı |

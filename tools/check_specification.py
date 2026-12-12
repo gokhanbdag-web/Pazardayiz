@@ -25,3 +25,17 @@ if '--documents-only' not in sys.argv:
     assert 'yazılı şartnamesi' in acceptance and 'PNG ve checksum kabul şartı değildir' in acceptance
     assert 'Public' in (root/'PROJECT-MEMORY.md').read_text(encoding='utf-8')
     print('PASS: approved concept 2 and decision/acceptance consistency (D14)')
+    research=(root/'COMPETITOR-ANALYSIS.md').read_text(encoding='utf-8')
+    parity=(root/'COMPETITIVE-PARITY.md').read_text(encoding='utf-8')
+    for provider in ('Trendyol','Hepsiburada','n11','Amazon','Çiçeksepeti','Pazarama'):
+        assert provider in research, provider
+    assert research.count('https://')>=12 and 'UNKNOWN' in research
+    for i in range(1,9):
+        key=f'R02-{i:02}'
+        assert key in research and key in parity, key
+    for key in ('D15','D16','D17'):
+        assert key in decisions, key
+    assert '04/80' in (root/'LEGAL-COMPLIANCE.md').read_text(encoding='utf-8')
+    assert 'Hub vekili' in (root/'ARCHITECTURE.md').read_text(encoding='utf-8')
+    assert 'salt okunur' in (root/'ANTI-BYPASS.md').read_text(encoding='utf-8')
+    print('PASS: AC02 source matrix, R02-01..08, D15..17, architecture and legal gate')
