@@ -58,3 +58,23 @@ if '--documents-only' not in sys.argv:
         assert term in market, term
     assert 'fiyat nedeniyle' in (root/'PROJECT-MEMORY.md').read_text(encoding='utf-8')
     print('PASS: AC03 sector matrix, source/test traceability, D18–D21, catalog and visibility requirements')
+
+    legal=(root/'LEGAL-COMPLIANCE.md').read_text(encoding='utf-8')
+    tests=(root/'TEST-PLAN.md').read_text(encoding='utf-8')
+    for i in range(1,13):
+        key=f'R04-{i:02}'
+        assert key in legal and key in tests, key
+    for i in range(1,12):
+        assert f'S04-{i:02}' in legal
+    for key in ('OPEN-04A','OPEN-04B','OPEN-04C','OPEN-04D','OPEN-04E','OPEN-04F'):
+        assert key in legal, key
+    for term in ('default OFF','01.08.2026','10 gün','%1','72 saat','14 gün','5 iş günü','6493','ETBİS','UNKNOWN'):
+        assert term in legal, term
+    assert legal.count('https://')>=20
+    assert 'fiyat gerekçeli yaptırım' in legal.lower()
+    assert 'default OFF' in (root/'ANTI-BYPASS.md').read_text(encoding='utf-8')
+    assert 'R04-09' in (root/'FINANCIAL-RULES.md').read_text(encoding='utf-8')
+    assert 'R04-08' in (root/'PAYMENT-INTEGRATION.md').read_text(encoding='utf-8')
+    assert 'R04-07' in (root/'DATA-ISOLATION.md').read_text(encoding='utf-8')
+    assert 'R04-10' in (root/'POS-SPECIFICATION.md').read_text(encoding='utf-8')
+    print('PASS: AC04 source and test matrix, legal blockers, default-off gates and financial/privacy/fiscal traceability')

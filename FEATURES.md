@@ -8,8 +8,8 @@ Başlangıç kapsam kimlikleri F01–F80; her biri aynı numaralı oturuma ve AC
 |---|---|---|---|
 | F01 | 01/80 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Dokümantasyon kabul edildi (01/80) |
 | F02 | 02/80 | Rakip satıcı kabul şartları, katalog/yayın ve masaüstü bağlantı formu metadata araştırması | Dokümantasyon kabul edildi (02/80) |
-| F03 | 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Hazır; AC03 exact-head CI kabulüne bağlı |
-| F04 | 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Planlandı |
+| F03 | 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Dokümantasyon kabul edildi (03/80) |
+| F04 | 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Hazır; AC04 exact-head CI kabulüne bağlı |
 | F05 | 05/80 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Planlandı |
 | F06 | 06/80 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | Planlandı |
 | F07 | 07/80 | Sunucu mimarisi, veritabanı, modüler yapı ve Universal Hub sözleşmelerinin belirlenmesi | Planlandı |
@@ -90,3 +90,5 @@ Başlangıç kapsam kimlikleri F01–F80; her biri aynı numaralı oturuma ve AC
 R02-01–R02-08 alt gereksinimleri COMPETITIVE-PARITY.md; F01–F80 korunur. D15–D17 yeni kullanıcı kararları, 04 hukuk/07 mimari/21 üyelik/50 lisans/52 offline/65–68 Hub ve 75/78 gerçek kabul.
 
 R03-01–08 SECTOR-REQUIREMENTS.md ve SECTOR-VALIDATION.md; D18–D21 DECISIONS.md. F29/F30/F33/F69/F71/F72/F79 D20 teknik standartları; pazarlama operasyonu ayrı.
+
+R04-01–12 LEGAL-COMPLIANCE.md; TEST-PLAN.md ileri test; F04/21/30/36/43–48/50/52/58/64/68/69/71/72/75/78/79/80 hukuki ve mali kapılar. 48/80 korunur.
