@@ -19,3 +19,5 @@ Depo erişimi başarılı, Public kullanıcı onaylı. Main başlangıç README 
 01/80 final aeefd50c8ef54789322ba2484107f5cba90d92ab: Push 49023518899 2/2, PR 49023524050 2/2, kabul. 02/80 araştırma: 6 rakip resmi kamu kaynakları; Pazarama detayları UNKNOWN, 21/66/78 takip. R02-01–08/D15–D17 static validation; güncel exact-head CI sonucu PR #1 kabul kaydında, başarı doğrulanmadan 02 kapanmaz. Runtime/gerçek sağlayıcı/hukuk testleri yapılmadı.
 
 02 ilk head eef99977e25848b5d7d9a3cb291d4baabed21b20: Push 49025237846 documents PASS, specification FAIL; logda ARCHITECTURE.md içinde birebir 'Hub vekili' ifadesi arayan assertion. Mimari kural açık şekilde yazıldı, test gevşetilmedi. İlk koşum kanıtı geçmişte korunur. Yeni head Push/PR ayrı doğrulanır.
+
+03/80: 13.12.2026 R03-01–08 / S03-01–07 ve D18–D21; mevcut 48/80 ve geçmiş CI korunur. 03 dokümantasyon kabulü yalnız PR #1 exact-head 4/4 kanıtıyla; gerçek pilot 77, sağlayıcı 78, hukuki 04, üretim 80 ayrı. F19–24/30 katalog bypass, F29/33/69/71/72/79 teknik görünürlük ve F50/52/64 bağımsız arşiv testleri.

@@ -24,8 +24,8 @@ AC01: doğru depo ve base doğrulanır; 48 belge ve onaylı 2 numaralı tasarım
 | AC16 | Bildirim motoru, e-posta, sistem logları, audit ve Core kabul testleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC17 | Merkezi Türkçe kategori ağacı, Shopify Product Taxonomy değerlendirmesi ve katalog aktarımı | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC18 | Merkezi marka, nitelik, nitelik değeri, kategori eşleştirme ve katalog talep sistemi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
-| AC19 | Ürün kimlikleri, barkod, GTIN, SKU, varyasyon ve sektörel ürün özellikleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
-| AC20 | Ortak ürün kataloğu, çoklu satıcı teklifleri, Buy Box ve mükerrer ürün önleme | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC19 | Ürün kimlikleri, barkod, GTIN, SKU, varyasyon ve sektörel ürün özellikleri; barkod bağımsız merkezi kimlik | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC20 | Ortak ürün kataloğu, çoklu satıcı teklifleri, Buy Box ve mükerrer ürün önleme; tüm yayın yollarında zorunlu Buy Box, mükerrer kontrol | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC21 | Firma üyeliği, ticari belge doğrulaması, sözleşmeler ve satıcı onay sistemi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC22 | Mağaza yönetimi, şubeler, depolar, cihaz aktivasyonu ve firma personeli | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC23 | Ürün fotoğrafları, videolar, medya optimizasyonu, moderasyon ve sahte ürün denetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
@@ -34,11 +34,11 @@ AC01: doğru depo ve base doğrulanır; 48 belge ve onaylı 2 numaralı tasarım
 | AC26 | Kategori ve alt kategori sayfaları, banner, koleksiyon ve marka sayfaları | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC27 | Gelişmiş ürün arama, otomatik tamamlama, eş anlamlılar ve yazım hatası toleransı | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC28 | Dinamik filtreleme, fiyat aralığı, sıralama, kategoriye özel nitelikler | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
-| AC29 | Premium ürün detay sayfası, fotoğraf, video, varyasyon ve teknik bilgiler | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
-| AC30 | Satıcı teklif karşılaştırması, Buy Box, teslimat ve fiyat karşılaştırması | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC29 | Premium ürün detay sayfası, fotoğraf, video, varyasyon ve teknik bilgiler; fiyat geçmişi ve canonical ürün URL | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC30 | Satıcı teklif karşılaştırması, Buy Box, teslimat ve fiyat karşılaştırması; bağımsız fiyat rekabeti ve doğrulanabilir karşılaştırma | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC31 | Satıcı mağazaları, mağaza vitrinleri, mağaza puanlama ve takip sistemi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC32 | Müşteri üyeliği, giriş, profil, adresler, güvenlik ve müşteri paneli | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
-| AC33 | Favoriler, kayıtlı aramalar, fiyat düşüşü ve stok bildirimleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC33 | Favoriler, kayıtlı aramalar, fiyat düşüşü ve stok bildirimleri; hedef fiyat ve izinli alarm | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC34 | Doğrulanmış yorumlar, ürün puanları, soru-cevap ve moderasyon | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC35 | Çoklu satıcı sepeti, kuponlar, kampanya hesaplamaları ve kargo seçenekleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC36 | Checkout, ön bilgilendirme, sipariş özeti ve müşteri arayüzü kabul testleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
@@ -74,10 +74,10 @@ AC01: doğru depo ve base doğrulanır; 48 belge ve onaylı 2 numaralı tasarım
 | AC66 | Dinamik entegrasyon ekranları, sağlayıcı keşfi, güvenli API bilgisi girişi ve bağlantı yönetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC67 | Pazaryeri, e-ticaret, ürün, fiyat, stok, sipariş, kampanya ve iade entegrasyonlarının gerçek kabulü | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC68 | Ödeme, banka, kargo, e-belge, muhasebe entegrasyonları ve kapsamlı Hub uçtan uca kabulü | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
-| AC69 | Premium süper yönetim paneli, dashboard, satıcı, müşteri, ürün ve operasyon yönetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC69 | Premium süper yönetim paneli, dashboard, satıcı, müşteri, ürün ve operasyon yönetimi; organik trafik analiz paneli | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC70 | Finans yönetimi, risk merkezi, destek ekipleri, güvenlik, sistem sağlığı ve denetim | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
-| AC71 | Kampanyalar, kuponlar, sponsorlu ürünler, reklam motoru ve promosyon yönetimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
-| AC72 | Dinamik CMS, menü, sayfa yönetimi, SEO, GEO, sitemap ve yapılandırılmış veriler | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC71 | Kampanyalar, kuponlar, sponsorlu ürünler, reklam motoru ve promosyon yönetimi; doğrulanmış fırsat kartları ve paylaşım | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
+| AC72 | Dinamik CMS, menü, sayfa yönetimi, SEO, GEO, sitemap ve yapılandırılmış veriler; Google Merchant Center ücretsiz listeleme ve teknik doğrulama | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC73 | Mobil PWA, push bildirimleri, mobil performans ve mobil alışveriş deneyimi | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC74 | Android ve iOS müşteri uygulamaları, güvenli API bağlantıları ve mobil kabul testleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 | AC75 | Kapsamlı güvenlik denetimi, yetki izolasyonu, KVKK, veri sızıntısı ve saldırı testleri | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
@@ -88,3 +88,5 @@ AC01: doğru depo ve base doğrulanır; 48 belge ve onaylı 2 numaralı tasarım
 | AC80 | Nihai proje kabulü, sürüm paketi, üretim hazırlığı ve açık onayla kontrollü canlı dağıtım | Kapsama özgü kabul vakaları, gerçek test ve güncel CI; gerekli onay/harici kanıt |
 
 AC02: 6 rakip resmi kamu kaynakları, satıcı başvuru/evrak ve katalog ile form metadata matrisi, bilinmeyenlerin açık işaretlenmesi ve sahip/hedef oturum (Pazarama 21/66/78), R02-01–08 ve D15–D17, çelişen eski direct routing/yayın kararlarının düzeltilmesi, 48/80/F/AC ve onaylı tasarım korunması; exact-head Push/PR 4/4 ve PR kapanış kanıtı. 04 hukuk, 07/65 Hub yeni sözleşme, 21/66/78 gerçek firma/sağlayıcı erişimi ayrı kapı; 02 kamu araştırması gerçek canlı kabul değildir. 03 başlamadan doğrula.
+
+AC03: R03-01–08 ve S03-01–07, en az 10 sektör, ortak/dinamik matris, açık UNKNOWN ve 04/77/78 kapıları; D18–D21, 48/80 ve önceki kabul korunur; exact-head Push/PR 4/4 ve PR kapanış. F19/20/24/30/53/75/79 tüm girişler ve eşzamanlılıkla sıfır teknik katalog bypass, %100 uygun teklif Buy Box; sahte veri otomatik tespit garantisi yok. F29/30/33/69/71/72/79 D20 teknik standartlar; F78 Google Merchant Center gerçek uygunluk ve feed kontrolü, fiyat/stok tutarlılığı; organik trafik garantisi yok. F04/50/52/64 D21 arşiv erişim ve yasal gate; F45/67 D18 fiyat yaptırımı yok.

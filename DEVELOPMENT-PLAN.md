@@ -7,8 +7,8 @@ Oturumlar sıralı ve numaraları sabit. 01–08 hazırlık; 09–16 Core; 17–
 | Oturum | Kapsam | Durum |
 |---|---|---|
 | 01/80 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Kabul edildi (01/80, 4/4 CI) |
-| 02/80 | Rakip satıcı kabul şartları, katalog/yayın ve masaüstü bağlantı formu metadata araştırması | Hazır; AC02 güncel PR CI kabulüne bağlı |
-| 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Başlamadı |
+| 02/80 | Rakip satıcı kabul şartları, katalog/yayın ve masaüstü bağlantı formu metadata araştırması | Kabul edildi (02/80, 4/4 CI) |
+| 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Hazır; AC03 exact-head CI/PR kabulüne bağlı |
 | 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Başlamadı |
 | 05/80 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Başlamadı |
 | 06/80 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | Başlamadı |
@@ -24,8 +24,8 @@ Oturumlar sıralı ve numaraları sabit. 01–08 hazırlık; 09–16 Core; 17–
 | 16/80 | Bildirim motoru, e-posta, sistem logları, audit ve Core kabul testleri | Başlamadı |
 | 17/80 | Merkezi Türkçe kategori ağacı, Shopify Product Taxonomy değerlendirmesi ve katalog aktarımı | Başlamadı |
 | 18/80 | Merkezi marka, nitelik, nitelik değeri, kategori eşleştirme ve katalog talep sistemi | Başlamadı |
-| 19/80 | Ürün kimlikleri, barkod, GTIN, SKU, varyasyon ve sektörel ürün özellikleri | Başlamadı |
-| 20/80 | Ortak ürün kataloğu, çoklu satıcı teklifleri, Buy Box ve mükerrer ürün önleme | Başlamadı |
+| 19/80 | Ürün kimlikleri, barkod, GTIN, SKU, varyasyon ve sektörel ürün özellikleri; barkod bağımsız merkezi kimlik | Başlamadı |
+| 20/80 | Ortak ürün kataloğu, çoklu satıcı teklifleri, Buy Box ve mükerrer ürün önleme; tüm yayın yollarında zorunlu Buy Box, mükerrer kontrol | Başlamadı |
 | 21/80 | Firma üyeliği, ticari belge doğrulaması, sözleşmeler ve satıcı onay sistemi | Başlamadı |
 | 22/80 | Mağaza yönetimi, şubeler, depolar, cihaz aktivasyonu ve firma personeli | Başlamadı |
 | 23/80 | Ürün fotoğrafları, videolar, medya optimizasyonu, moderasyon ve sahte ürün denetimi | Başlamadı |
@@ -34,11 +34,11 @@ Oturumlar sıralı ve numaraları sabit. 01–08 hazırlık; 09–16 Core; 17–
 | 26/80 | Kategori ve alt kategori sayfaları, banner, koleksiyon ve marka sayfaları | Başlamadı |
 | 27/80 | Gelişmiş ürün arama, otomatik tamamlama, eş anlamlılar ve yazım hatası toleransı | Başlamadı |
 | 28/80 | Dinamik filtreleme, fiyat aralığı, sıralama, kategoriye özel nitelikler | Başlamadı |
-| 29/80 | Premium ürün detay sayfası, fotoğraf, video, varyasyon ve teknik bilgiler | Başlamadı |
-| 30/80 | Satıcı teklif karşılaştırması, Buy Box, teslimat ve fiyat karşılaştırması | Başlamadı |
+| 29/80 | Premium ürün detay sayfası, fotoğraf, video, varyasyon ve teknik bilgiler; fiyat geçmişi ve canonical ürün URL | Başlamadı |
+| 30/80 | Satıcı teklif karşılaştırması, Buy Box, teslimat ve fiyat karşılaştırması; bağımsız fiyat rekabeti ve doğrulanabilir karşılaştırma | Başlamadı |
 | 31/80 | Satıcı mağazaları, mağaza vitrinleri, mağaza puanlama ve takip sistemi | Başlamadı |
 | 32/80 | Müşteri üyeliği, giriş, profil, adresler, güvenlik ve müşteri paneli | Başlamadı |
-| 33/80 | Favoriler, kayıtlı aramalar, fiyat düşüşü ve stok bildirimleri | Başlamadı |
+| 33/80 | Favoriler, kayıtlı aramalar, fiyat düşüşü ve stok bildirimleri; hedef fiyat ve izinli alarm | Başlamadı |
 | 34/80 | Doğrulanmış yorumlar, ürün puanları, soru-cevap ve moderasyon | Başlamadı |
 | 35/80 | Çoklu satıcı sepeti, kuponlar, kampanya hesaplamaları ve kargo seçenekleri | Başlamadı |
 | 36/80 | Checkout, ön bilgilendirme, sipariş özeti ve müşteri arayüzü kabul testleri | Başlamadı |
@@ -74,10 +74,10 @@ Oturumlar sıralı ve numaraları sabit. 01–08 hazırlık; 09–16 Core; 17–
 | 66/80 | Dinamik entegrasyon ekranları, sağlayıcı keşfi, güvenli API bilgisi girişi ve bağlantı yönetimi | Başlamadı |
 | 67/80 | Pazaryeri, e-ticaret, ürün, fiyat, stok, sipariş, kampanya ve iade entegrasyonlarının gerçek kabulü | Başlamadı |
 | 68/80 | Ödeme, banka, kargo, e-belge, muhasebe entegrasyonları ve kapsamlı Hub uçtan uca kabulü | Başlamadı |
-| 69/80 | Premium süper yönetim paneli, dashboard, satıcı, müşteri, ürün ve operasyon yönetimi | Başlamadı |
+| 69/80 | Premium süper yönetim paneli, dashboard, satıcı, müşteri, ürün ve operasyon yönetimi; organik trafik analiz paneli | Başlamadı |
 | 70/80 | Finans yönetimi, risk merkezi, destek ekipleri, güvenlik, sistem sağlığı ve denetim | Başlamadı |
-| 71/80 | Kampanyalar, kuponlar, sponsorlu ürünler, reklam motoru ve promosyon yönetimi | Başlamadı |
-| 72/80 | Dinamik CMS, menü, sayfa yönetimi, SEO, GEO, sitemap ve yapılandırılmış veriler | Başlamadı |
+| 71/80 | Kampanyalar, kuponlar, sponsorlu ürünler, reklam motoru ve promosyon yönetimi; doğrulanmış fırsat kartları ve paylaşım | Başlamadı |
+| 72/80 | Dinamik CMS, menü, sayfa yönetimi, SEO, GEO, sitemap ve yapılandırılmış veriler; Google Merchant Center ücretsiz listeleme ve teknik doğrulama | Başlamadı |
 | 73/80 | Mobil PWA, push bildirimleri, mobil performans ve mobil alışveriş deneyimi | Başlamadı |
 | 74/80 | Android ve iOS müşteri uygulamaları, güvenli API bağlantıları ve mobil kabul testleri | Başlamadı |
 | 75/80 | Kapsamlı güvenlik denetimi, yetki izolasyonu, KVKK, veri sızıntısı ve saldırı testleri | Başlamadı |
@@ -86,3 +86,5 @@ Oturumlar sıralı ve numaraları sabit. 01–08 hazırlık; 09–16 Core; 17–
 | 78/80 | Gerçek ödeme, banka, kargo, e-belge ve harici pazaryeri sağlayıcı kabul testleri | Başlamadı |
 | 79/80 | Bütün FEATURES.md maddeleri, ekranlar, belgeler, görsel kalite ve nihai regresyon denetimi | Başlamadı |
 | 80/80 | Nihai proje kabulü, sürüm paketi, üretim hazırlığı ve açık onayla kontrollü canlı dağıtım | Başlamadı |
+
+D20: mevcut 80 oturum/48 belge sabit; pazarlama, backlink, dijital PR operasyonu bu yazılım planının dışında. 04 iş modeli ve satıcı kazanma şartnamesi operasyon yürütme oturumu değildir. D18/D19/D21 ve R03-01–08 mevcut oturumlara dağıtılmıştır.

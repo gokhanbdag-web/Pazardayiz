@@ -7,8 +7,8 @@ Başlangıç kapsam kimlikleri F01–F80; her biri aynı numaralı oturuma ve AC
 | ID | Hedef oturum | Özellik grubu | Durum |
 |---|---|---|---|
 | F01 | 01/80 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Dokümantasyon kabul edildi (01/80) |
-| F02 | 02/80 | Rakip satıcı kabul şartları, katalog/yayın ve masaüstü bağlantı formu metadata araştırması | Hazır; AC02 exact-head CI kanıtına bağlı |
-| F03 | 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Planlandı |
+| F02 | 02/80 | Rakip satıcı kabul şartları, katalog/yayın ve masaüstü bağlantı formu metadata araştırması | Dokümantasyon kabul edildi (02/80) |
+| F03 | 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Hazır; AC03 exact-head CI kabulüne bağlı |
 | F04 | 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Planlandı |
 | F05 | 05/80 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Planlandı |
 | F06 | 06/80 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | Planlandı |
@@ -24,8 +24,8 @@ Başlangıç kapsam kimlikleri F01–F80; her biri aynı numaralı oturuma ve AC
 | F16 | 16/80 | Bildirim motoru, e-posta, sistem logları, audit ve Core kabul testleri | Planlandı |
 | F17 | 17/80 | Merkezi Türkçe kategori ağacı, Shopify Product Taxonomy değerlendirmesi ve katalog aktarımı | Planlandı |
 | F18 | 18/80 | Merkezi marka, nitelik, nitelik değeri, kategori eşleştirme ve katalog talep sistemi | Planlandı |
-| F19 | 19/80 | Ürün kimlikleri, barkod, GTIN, SKU, varyasyon ve sektörel ürün özellikleri | Planlandı |
-| F20 | 20/80 | Ortak ürün kataloğu, çoklu satıcı teklifleri, Buy Box ve mükerrer ürün önleme | Planlandı |
+| F19 | 19/80 | Ürün kimlikleri, barkod, GTIN, SKU, varyasyon ve sektörel ürün özellikleri; barkod bağımsız merkezi kimlik | Planlandı |
+| F20 | 20/80 | Ortak ürün kataloğu, çoklu satıcı teklifleri, Buy Box ve mükerrer ürün önleme; tüm yayın yollarında zorunlu Buy Box, mükerrer kontrol | Planlandı |
 | F21 | 21/80 | Firma üyeliği, ticari belge doğrulaması, sözleşmeler ve satıcı onay sistemi | Planlandı |
 | F22 | 22/80 | Mağaza yönetimi, şubeler, depolar, cihaz aktivasyonu ve firma personeli | Planlandı |
 | F23 | 23/80 | Ürün fotoğrafları, videolar, medya optimizasyonu, moderasyon ve sahte ürün denetimi | Planlandı |
@@ -34,11 +34,11 @@ Başlangıç kapsam kimlikleri F01–F80; her biri aynı numaralı oturuma ve AC
 | F26 | 26/80 | Kategori ve alt kategori sayfaları, banner, koleksiyon ve marka sayfaları | Planlandı |
 | F27 | 27/80 | Gelişmiş ürün arama, otomatik tamamlama, eş anlamlılar ve yazım hatası toleransı | Planlandı |
 | F28 | 28/80 | Dinamik filtreleme, fiyat aralığı, sıralama, kategoriye özel nitelikler | Planlandı |
-| F29 | 29/80 | Premium ürün detay sayfası, fotoğraf, video, varyasyon ve teknik bilgiler | Planlandı |
-| F30 | 30/80 | Satıcı teklif karşılaştırması, Buy Box, teslimat ve fiyat karşılaştırması | Planlandı |
+| F29 | 29/80 | Premium ürün detay sayfası, fotoğraf, video, varyasyon ve teknik bilgiler; fiyat geçmişi ve canonical ürün URL | Planlandı |
+| F30 | 30/80 | Satıcı teklif karşılaştırması, Buy Box, teslimat ve fiyat karşılaştırması; bağımsız fiyat rekabeti ve doğrulanabilir karşılaştırma | Planlandı |
 | F31 | 31/80 | Satıcı mağazaları, mağaza vitrinleri, mağaza puanlama ve takip sistemi | Planlandı |
 | F32 | 32/80 | Müşteri üyeliği, giriş, profil, adresler, güvenlik ve müşteri paneli | Planlandı |
-| F33 | 33/80 | Favoriler, kayıtlı aramalar, fiyat düşüşü ve stok bildirimleri | Planlandı |
+| F33 | 33/80 | Favoriler, kayıtlı aramalar, fiyat düşüşü ve stok bildirimleri; hedef fiyat ve izinli alarm | Planlandı |
 | F34 | 34/80 | Doğrulanmış yorumlar, ürün puanları, soru-cevap ve moderasyon | Planlandı |
 | F35 | 35/80 | Çoklu satıcı sepeti, kuponlar, kampanya hesaplamaları ve kargo seçenekleri | Planlandı |
 | F36 | 36/80 | Checkout, ön bilgilendirme, sipariş özeti ve müşteri arayüzü kabul testleri | Planlandı |
@@ -74,10 +74,10 @@ Başlangıç kapsam kimlikleri F01–F80; her biri aynı numaralı oturuma ve AC
 | F66 | 66/80 | Dinamik entegrasyon ekranları, sağlayıcı keşfi, güvenli API bilgisi girişi ve bağlantı yönetimi | Planlandı |
 | F67 | 67/80 | Pazaryeri, e-ticaret, ürün, fiyat, stok, sipariş, kampanya ve iade entegrasyonlarının gerçek kabulü | Planlandı |
 | F68 | 68/80 | Ödeme, banka, kargo, e-belge, muhasebe entegrasyonları ve kapsamlı Hub uçtan uca kabulü | Planlandı |
-| F69 | 69/80 | Premium süper yönetim paneli, dashboard, satıcı, müşteri, ürün ve operasyon yönetimi | Planlandı |
+| F69 | 69/80 | Premium süper yönetim paneli, dashboard, satıcı, müşteri, ürün ve operasyon yönetimi; organik trafik analiz paneli | Planlandı |
 | F70 | 70/80 | Finans yönetimi, risk merkezi, destek ekipleri, güvenlik, sistem sağlığı ve denetim | Planlandı |
-| F71 | 71/80 | Kampanyalar, kuponlar, sponsorlu ürünler, reklam motoru ve promosyon yönetimi | Planlandı |
-| F72 | 72/80 | Dinamik CMS, menü, sayfa yönetimi, SEO, GEO, sitemap ve yapılandırılmış veriler | Planlandı |
+| F71 | 71/80 | Kampanyalar, kuponlar, sponsorlu ürünler, reklam motoru ve promosyon yönetimi; doğrulanmış fırsat kartları ve paylaşım | Planlandı |
+| F72 | 72/80 | Dinamik CMS, menü, sayfa yönetimi, SEO, GEO, sitemap ve yapılandırılmış veriler; Google Merchant Center ücretsiz listeleme ve teknik doğrulama | Planlandı |
 | F73 | 73/80 | Mobil PWA, push bildirimleri, mobil performans ve mobil alışveriş deneyimi | Planlandı |
 | F74 | 74/80 | Android ve iOS müşteri uygulamaları, güvenli API bağlantıları ve mobil kabul testleri | Planlandı |
 | F75 | 75/80 | Kapsamlı güvenlik denetimi, yetki izolasyonu, KVKK, veri sızıntısı ve saldırı testleri | Planlandı |
@@ -88,3 +88,5 @@ Başlangıç kapsam kimlikleri F01–F80; her biri aynı numaralı oturuma ve AC
 | F80 | 80/80 | Nihai proje kabulü, sürüm paketi, üretim hazırlığı ve açık onayla kontrollü canlı dağıtım | Planlandı |
 
 R02-01–R02-08 alt gereksinimleri COMPETITIVE-PARITY.md; F01–F80 korunur. D15–D17 yeni kullanıcı kararları, 04 hukuk/07 mimari/21 üyelik/50 lisans/52 offline/65–68 Hub ve 75/78 gerçek kabul.
+
+R03-01–08 SECTOR-REQUIREMENTS.md ve SECTOR-VALIDATION.md; D18–D21 DECISIONS.md. F29/F30/F33/F69/F71/F72/F79 D20 teknik standartları; pazarlama operasyonu ayrı.

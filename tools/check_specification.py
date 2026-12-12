@@ -39,3 +39,22 @@ if '--documents-only' not in sys.argv:
     assert 'Hub vekili' in (root/'ARCHITECTURE.md').read_text(encoding='utf-8')
     assert 'salt okunur' in (root/'ANTI-BYPASS.md').read_text(encoding='utf-8')
     print('PASS: AC02 source matrix, R02-01..08, D15..17, architecture and legal gate')
+
+    sectors=(root/'SECTOR-REQUIREMENTS.md').read_text(encoding='utf-8')
+    validation=(root/'SECTOR-VALIDATION.md').read_text(encoding='utf-8')
+    for i in range(1,9):
+        key=f'R03-{i:02}'
+        assert key in sectors and key in validation, key
+    for i in range(1,8):
+        assert f'S03-{i:02}' in sectors
+    assert sectors.count('https://')>=10 and 'UNKNOWN' in sectors
+    for key in ('D18','D19','D20','D21'):
+        assert key in decisions and key in (root/'PROJECT-MEMORY.md').read_text(encoding='utf-8'), key
+    catalog=(root/'GLOBAL-CATALOG.md').read_text(encoding='utf-8')
+    for term in ('barkoddan bağımsız','Buy Box','sıfır denetimsiz yayın','idempotency'):
+        assert term in catalog, term
+    market=(root/'MARKETPLACE-SPECIFICATION.md').read_text(encoding='utf-8')
+    for term in ('Google Merchant Center','XML sitemap','JSON-LD','organik trafik','fiyat geçmişi','Open Graph','Akakçe/Cimri'):
+        assert term in market, term
+    assert 'fiyat nedeniyle' in (root/'PROJECT-MEMORY.md').read_text(encoding='utf-8')
+    print('PASS: AC03 sector matrix, source/test traceability, D18–D21, catalog and visibility requirements')

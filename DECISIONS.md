@@ -21,3 +21,8 @@ Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış ka
 | D15 | Onaylı | Kendi ve harici masaüstü kanal entegrasyonlarında KodPazar zorunlu vekil; app/tenant/device/connection/target izolasyonu, çapraz kendi pazaryeri yayın yasağı. |
 | D16 | Onaylı | Ücretsiz ERP/POS ve dış entegrasyon aktif doğrulanmış kendi pazaryeri üyeliği, uygun gerçek yayın ve merkezi cihaz/lisans yetkisine bağlı. |
 | D17 | Açık hukuki kabul | 04/80 yayın yükümlülüğü, askı/itiraz, sözleşme ve ölçülülük; 07/08/52 süre/kota. Salt okunur/export ve mevcut yükümlülükler korunur. |
+
+| D18 | Onaylı | Fiyat özgürlüğü ve doğal rekabet; fiyat paritesi ve fiyat yaptırımı yok. |
+| D19 | Onaylı | Barkod bağımsız merkezi ürün kimliği, zorunlu Buy Box, yayın öncesi doğrulama. |
+| D20 | Onaylı | Standart teknik görünürlük ve tüketici özellikleri; pazarlama operasyonları ayrı; Akakçe/Cimri ve fiziksel QR kapsam dışı. |
+| D21 | Onaylı hedef, hukuk kapısı açık | Ücretsiz süresiz bağımsız salt okunur arşiv, çıkış ve mevcut yükümlülükler; ön başvuru zorunlu değil. |
