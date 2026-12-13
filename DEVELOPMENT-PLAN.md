@@ -9,8 +9,8 @@ Oturumlar sıralı ve numaraları sabit. 01–08 hazırlık; 09–16 Core; 17–
 | 01/80 | Proje anayasası, Master Prompt, kalıcı proje hafızası, bütün şartnameler ve çalışma kuralları | Kabul edildi (01/80, 4/4 CI) |
 | 02/80 | Rakip satıcı kabul şartları, katalog/yayın ve masaüstü bağlantı formu metadata araştırması | Kabul edildi (02/80, 4/4 CI) |
 | 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Kabul edildi (03/80, 4/4 CI) |
-| 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Hazır; AC04 exact-head CI/PR kabulüne bağlı |
-| 05/80 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Başlamadı |
+| 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Kabul edildi (04/80, 4/4 CI) |
+| 05/80 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Hazır; AC05 exact-head CI/PR kabulüne bağlı |
 | 06/80 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | Başlamadı |
 | 07/80 | Sunucu mimarisi, veritabanı, modüler yapı ve Universal Hub sözleşmelerinin belirlenmesi | Başlamadı |
 | 08/80 | Teknik prototipler, performans hedefleri, test matrisi ve hazırlık aşamasının nihai kabulü | Başlamadı |

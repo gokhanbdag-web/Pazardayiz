@@ -23,3 +23,5 @@ D21: Geçmiş ticari kayıtların ücretsiz, süresiz salt okunur görüntüleme
 R04-01–12 ve S04-01–11, OPEN-04A–F LEGAL-COMPLIANCE.md. 80/80 uzman, mali müşavir, resmi kayıt ve gerçek sağlayıcı kanıtı olmadan üretim yok.
 
 D22–D24 (13.12.2026) bağlayıcı yeni kullanıcı kararları PROJECT-MEMORY.md ve DECISIONS.md'de; her oturumda oku. Yalnız Pazardayız: 3 yüzde puanı hakediş hedefi, %8 + KDV tavan, manuel kanal fiyat inputu yanında aynı fiziksel mağaza kârı tutarı ve diğer mağazaların en düşük fiyatı, canlı net hakediş; D18 fiyat bağımsızlığı ve uzman/sağlayıcı kapıları korunur. 48/80 sabit; diğer depolar değişmez.
+
+05/80: Onaylı konsept 2 gökyüzü mavisi/sarı/beyaz/lacivert ve Manrope değişmez. W05-01–30 masaüstü/mobil wireframe, C05-01–10, R05-01–10 ve yerel mock prototip. Gerçek font, WCAG, route, performans ve üretim E2E ayrı; PNG/checksum zorunlu değil. D01–D24 korunur, D17 default OFF, D22–D24 sadece Pazardayız, D18 bağımsız fiyat, D19 katalog/Buy Box, D20 standart teknik özellikler. Pazarlama, Akakçe/Cimri, fiziksel QR yok. 48 belge/80 oturum, Public, main merge/dağıtım yok. 06/80 ERP/POS, süper admin ve mobil müşteri prototipleri; 05 kabulünden sonra.

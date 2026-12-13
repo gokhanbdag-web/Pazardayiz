@@ -78,3 +78,20 @@ if '--documents-only' not in sys.argv:
     assert 'R04-07' in (root/'DATA-ISOLATION.md').read_text(encoding='utf-8')
     assert 'R04-10' in (root/'POS-SPECIFICATION.md').read_text(encoding='utf-8')
     print('PASS: AC04 source and test matrix, legal blockers, default-off gates and financial/privacy/fiscal traceability')
+
+    screens=(root/'SCREEN-INVENTORY.md').read_text(encoding='utf-8')
+    assert re.findall(r'^\| W05-(\d{2}) \|',screens,re.M)==[f'{i:02}' for i in range(1,31)]
+    for key in ('Masaüstü wireframe','Mobil wireframe','320/390/768/1024/1440','D23/D24','canonical'):
+        assert key in screens, key
+    for i in range(1,11):
+        assert f'C05-{i:02}' in design
+        assert f'R05-{i:02}' in tests and f'R05-{i:02}' in market
+    for key in ('#CDEBFA','#FFCA08','#FFFFFF','#102A58','WCAG 2.2','Manrope'):
+        assert key in design, key
+    for key in ('D22','D23','D24'):
+        assert key in decisions and key in (root/'PROJECT-MEMORY.md').read_text(encoding='utf-8'), key
+    for key in ('150/150','PNG/checksum','AC05:'):
+        assert key in acceptance, key
+    assert 'ProductGroup' in market and 'D22–D24' in market
+    assert 'default OFF' in legal
+    print('PASS: AC05 30 responsive screen wireframes, 10 components and test groups, preserved design and D22–D24; local prototype evidence separate')
