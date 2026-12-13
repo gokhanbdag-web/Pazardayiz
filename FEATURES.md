@@ -11,7 +11,7 @@ Başlangıç kapsam kimlikleri F01–F80; her biri aynı numaralı oturuma ve AC
 | F03 | 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Dokümantasyon kabul edildi (03/80) |
 | F04 | 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Dokümantasyon kabul edildi (04/80) |
 | F05 | 05/80 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Hazır; AC05 exact-head CI kabulüne bağlı |
-| F06 | 06/80 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | Planlandı |
+| F06 | 06/80 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | İlk 36 ekran hazır; AC06 açık |
 | F07 | 07/80 | Sunucu mimarisi, veritabanı, modüler yapı ve Universal Hub sözleşmelerinin belirlenmesi | Planlandı |
 | F08 | 08/80 | Teknik prototipler, performans hedefleri, test matrisi ve hazırlık aşamasının nihai kabulü | Planlandı |
 | F09 | 09/80 | PHP 8.5 Core altyapısı, modüler yazılım mimarisi ve bağımlılık yönetimi | Planlandı |
@@ -94,3 +94,5 @@ R03-01–08 SECTOR-REQUIREMENTS.md ve SECTOR-VALIDATION.md; D18–D21 DECISIONS.
 R04-01–12 LEGAL-COMPLIANCE.md; TEST-PLAN.md ileri test; F04/21/30/36/43–48/50/52/58/64/68/69/71/72/75/78/79/80 hukuki ve mali kapılar. 48/80 korunur.
 
 R05-01–10 TEST-PLAN.md, W05-01–30 SCREEN-INVENTORY, C05-01–10 DESIGN-SYSTEM. F25–36/F39–44/F69/F71–74/F79 ileri UI ve E2E; D22–D24 06/53/45–48/65–67/64/75/78/79 yalnız Pazardayız. 48/80 sabit.
+
+W06-E01–E18/A01–A09/M01–M09, C06-01–10 ve R06-01–10 mevcut F kapsamına izlenir; yeni oturum veya özellik numarası yok.

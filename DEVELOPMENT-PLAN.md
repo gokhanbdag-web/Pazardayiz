@@ -11,7 +11,7 @@ Oturumlar sıralı ve numaraları sabit. 01–08 hazırlık; 09–16 Core; 17–
 | 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Kabul edildi (03/80, 4/4 CI) |
 | 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Kabul edildi (04/80, 4/4 CI) |
 | 05/80 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Hazır; AC05 exact-head CI/PR kabulüne bağlı |
-| 06/80 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | Başlamadı |
+| 06/80 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | İlk 36 ekran hazır; AC06 açık |
 | 07/80 | Sunucu mimarisi, veritabanı, modüler yapı ve Universal Hub sözleşmelerinin belirlenmesi | Başlamadı |
 | 08/80 | Teknik prototipler, performans hedefleri, test matrisi ve hazırlık aşamasının nihai kabulü | Başlamadı |
 | 09/80 | PHP 8.5 Core altyapısı, modüler yazılım mimarisi ve bağımlılık yönetimi | Başlamadı |

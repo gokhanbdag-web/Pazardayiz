@@ -95,3 +95,13 @@ if '--documents-only' not in sys.argv:
     assert 'ProductGroup' in market and 'D22–D24' in market
     assert 'default OFF' in legal
     print('PASS: AC05 30 responsive screen wireframes, 10 components and test groups, preserved design and D22–D24; local prototype evidence separate')
+
+    for prefix,count in [('E',18),('A',9),('M',9)]:
+        assert re.findall(r'^\| W06-'+prefix+r'(\d{2}) \|',screens,re.M)==[f'{i:02}' for i in range(1,count+1)]
+    for i in range(1,11):
+        assert f'C06-{i:02}' in design and f'R06-{i:02}' in tests
+    for term in ('AC06:','108/108','180/180','D17 default OFF','D21','D15 Hub vekili'):
+        assert term in acceptance, term
+    for i in range(1,25):
+        assert re.search(r'\bD'+f'{i:02}'+r'\b',decisions), i
+    print('PASS: AC06 first 36 screen groups, components and test trace; native and production acceptance remains open')

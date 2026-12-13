@@ -42,3 +42,48 @@ Aşağıdaki 30 ekranın her biri için bileşen yerleşimi, route örneği (07 
 | W05-30 | notfound | 404 | Bulunamadı/bakım | F10/F25/F72 | Anlaşılır hata → arama/ana sayfa | Kısa hata → ana sayfa | HTTP 404/410/503 doğru, noindex gerekirse, sonsuz redirect yok |
 Her W05 ekranı normal + loading + empty + error + offline + denied durumları: iskelet yalnız bekleyen veriyi temsil eder; boş durumda filtreyi sıfırla/yeniden dene; hata gerekçesi ve güvenli tekrar; offline eski fiyat/stock ile yeni ödeme yok; izin gerektiren ekranlarda veri sızmadan giriş; gerçek 404, bakım ve ödeme pending ayrıca. Her form label, hata ilişkilendirme, focus restore ve klavye; mobil menü/drawer Escape ve geri, browser history, safe-area. Açık satış butonu, onay öncesi toplam tutar ve satıcı, iade hakları. Tüm üretim durumları 25–36/39–48/71–74/79 gerçek browser ve cihaz kabulü.
 D23/D24 yalnız ERP/satıcı 06/53 ve finans/Hub oturumları; müşteri webinde satıcı alış maliyeti, net hakediş, özel rakip verileri gösterilmez.
+
+
+## 06/80 — İlk üç arayüz prototip paketi (13.12.2026)
+36 ekran grubu, mevcut şartname kapsamı için ilk wireframe/HTML tasarım dilimi; ayrıntılı iş akışı ve gerçek native UI kabulü açık. E = Windows ERP/POS, A = süper yönetim, M = mobil müşteri. Masaüstü 768/1024/1440, mobil 320/390/768 CSS px test referansı. Ekran kimlikleri F/AC veya oturum numaralarını değiştirmez.
+
+| ID | Ekran | Yerleşim/iş akışı | F izi |
+|---|---|---|---|
+| W06-E01 | Cihaz aktivasyonu ve üyelik | Firma tipi → temsilci/OTP → evrak/sözleşme → inceleme → cihaz/binding; pending | F21/F49–52/F65 |
+| W06-E02 | ERP çalışma merkezi | Şube/depo seçimi → yetkili yerel KPI → işlem trendi → kritik stok ve kuyruk | F51/F55/F62 |
+| W06-E03 | Ürün ve varyant kataloğu | Yerel SKU/arama → merkezi eşleşme → inceleme / yerel ürün → taslak | F19/F53–54 |
+| W06-E04 | Ürün düzenleme ve sektör profili | 11 dinamik profil → SKU/merkezi kimlik → fiziksel alış/satış → nitelik/izleme | F19/F53–54 |
+| W06-E05 | Pazaryerlerine gönder | Kanal başına boş fiyat → salt okunur eşit kâr hedefi / net hakediş / diğer mağaza fiyatı → açık onay → Hub | F45–48/F53/F65–67 |
+| W06-E06 | Stok ve depo | Şube/depo/raf → fiziksel stok / ayrık tahsis / satılabilir → hareket | F52/F55 |
+| W06-E07 | Sayım ve transfer | Kaynak/hedef → fark/transit → kabul; tek otorite | F55/F56 |
+| W06-E08 | Satın alma ve mal kabul | Tedarikçi/belge → kısmi kabul → lot/seri/irsaliye | F56/F60 |
+| W06-E09 | Barkod, etiket ve izlenebilirlik | SKU/barkod → seri/IMEI/lot/SKT/birim → etiket; GTIN tek kanıt değil | F54/F58 |
+| W06-E10 | Hızlı POS satış | Barkod/arama → sepet/adet → yetkili indirim → beklet/nakit/kart/parçalı; mali onay | F57/F58 |
+| W06-E11 | Kasa ve mali cihaz | Vardiya → kasa açılış/kapanış → cihaz durumu → mutabakat | F57/F58 |
+| W06-E12 | Satış iadesi | Orijinal satır → miktar sınırı → ödeme/mali referans → taslak | F58 |
+| W06-E13 | Müşteri ve cari | Yerel CRM → sadakat/vade/bakiye → tahsilat; özel veri | F59/F61 |
+| W06-E14 | Tedarikçi ve cari | Vade/belge → alış/ödeme → bakiye | F60/F61 |
+| W06-E15 | Ön muhasebe ve finans | Kasa/banka → gelir/gider → maliyet/kâr; resmi defter değil | F61 |
+| W06-E16 | Personel, şube ve raporlar | Rol/şube/kasa → vardiya/prim → yetkili rapor/export | F51/F62 |
+| W06-E17 | Hub bağlantıları ve online işlemler | Yetkili capability/OAuth → bağlantı → sipariş/kargo/e-belge; sır yok | F65–68 |
+| W06-E18 | Offline, lisans, arşiv ve destek | D17 default OFF → lease/tahsis → mutabakat → bağımsız arşiv → onaylı destek | F50/F52/F63–64 |
+| W06-A01 | Platform kontrol merkezi | Kendi online KPI → işlem eğilimi → yayın/destek; özel ERP yok | F69 |
+| W06-A02 | Satıcı başvurusu ve doğrulama | Belge → gerekçeli inceleme → eksik/itiraz | F21/F69 |
+| W06-A03 | Merkezi katalog ve moderasyon | Canonical varyant → aday eşleşme → inceleme/merge geçmişi → Buy Box | F19–24/F30/F69 |
+| W06-A04 | Yayın ve online siparişler | Satılabilir stok projeksiyonu → online sipariş/kargo/iade/uyuşmazlık | F39–44/F69 |
+| W06-A05 | Komisyon, ödeme ve hakediş | Online mutabakat → tarife onay kapısı → D22 hedef ve tavan | F37/F45–48/F70 |
+| W06-A06 | Destek, risk ve yetkiler | Rol/tenant → gerekçeli talep → denetim; D17 OFF | F70/F75 |
+| W06-A07 | Kampanya ve fırsatlar | Kupon/sponsor etiketi → fiyat geçmişi kanıtı → taslak | F71 |
+| W06-A08 | CMS, SEO ve organik trafik | Sayfa/menü → sitemap/canonical/Google Merchant → ölçüm | F69/F72 |
+| W06-A09 | Sistem sağlığı ve Hub | Yetkili teknik sağlık → olay/queue → denetim; sır/özel veri yok | F68/F70/F75 |
+| W06-M01 | Keşfet | Vitrin → kategori/arama → ürün kartları/fırsat → alt menü | F25–28/F73–74 |
+| W06-M02 | Arama ve filtreler | Arama → nitelik/sıralama/temizle → sonuçlar | F27/F28/F74 |
+| W06-M03 | Ürün ve satıcı teklifleri | Canonical varyant → uygun teklif / teslimat / Buy Box → sepet | F29/F30/F74 |
+| W06-M04 | Favoriler ve fiyat alarmı | Favori → fiyat geçmişi → opt-in alarm | F33/F73–74 |
+| W06-M05 | Sepet ve teslimat | Satıcı → toplam/kargo → stok yeniden doğrulama | F35/F36/F74 |
+| W06-M06 | Ödeme | Toplam → yetkili ödeme akışı → açık onay / pending; offline ödeme yok | F36–38/F74 |
+| W06-M07 | Sipariş ve takip | Kendi sipariş → paket/kargo/fatura → takip | F39–44/F74 |
+| W06-M08 | İade ve destek | Orijinal sipariş → neden/koşul → talep takibi | F43/F44/F74 |
+| W06-M09 | Hesabım ve gizlilik | Adres/izin → bildirim/gizlilik → güvenli oturum | F34/F73–75 |
+
+Her ekran normal/loading/empty/error/offline/denied; alternatif durumlarda tablo ve işlem CTA gizli (mock). Üretimde geçerli yerel lease ile izinli offline iş akışları ayrıca korunur. Prototip HTML sohbet teslimidir, üretim kaynak kodu değil; bu envanter kalıcı referans. D14 PNG/checksum şartı yok. D23/D24 fiyat karşılaştırması ve eşit ekonomik kâr gerçek veriye bağlı; sentetik nakit örneği gerçek tarife/kâr değildir. Harici tarife yoksa değer/gönderim kapalı; diğer mağaza fiyatı doğrulanmadığında boş. D17 default OFF; D21 bağımsız arşiv; D15 Hub vekili; ERP özel verisi admin/mobil dışında kalır.

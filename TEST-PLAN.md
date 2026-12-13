@@ -26,3 +26,18 @@ R04-01 eksik ETBİS/kimlik ve eşik versiyonu → canlı kapalı (21/80); R04-02
 | R05-10 | 6 genel ekran durumu, no offline payment, no private markup, 404 ve bakım | F14/F36/F73/F75/F79 gerçek güvenlik ve durum testi |
 
 05 yerel prototip kanıtı: HTML içerik Chromium DOM'a set_content ile yüklenerek dış ağ ve font isteği kapalı; 30 ekran × 320/390/768/1024/1440 = 150 kontrol, document scrollWidth ve tek H1; 0 taşma, 0 JS pageerror. Mock sepete ekle sayacı, seçili satıcı state ve alarm flag (3); 5 alternatif durum DOM render (loading/empty/error/offline/denied). Masaüstü ve mobil ana sayfa görselleri yerel inceleme. Doğrudan file:// ve test adresi navigation ortam politikası ile engellendi; tam route history/klavye, gerçek font, kontrast ölçümü, ödeme, veri, ekran okuyucu, gerçek cihaz/SEO performans veya production E2E kabulü değil. Gerçek sayfalar 25–36/71–74/79. PNG/checksum zorunlu değil (D14).
+
+
+## 06/80 test izi
+| ID | Kapsam | Kanıt ve ileri kapı |
+|---|---|---|
+| R06-01 | W06-E01–E18 / A01–A09 / M01–M09 kapsam ve F izleri | Yerel prototip 36 ekran; ayrıntılı tasarım kabulü açık |
+| R06-02 | D23 boş manuel fiyat, sentetik net hesap, açık onay ve fiyat değişince yeniden onay | Mock PASS; gerçek ekonomik kâr/vergi/tarife F45–48/F53 |
+| R06-03 | D24 izinli güncel kaynak yoksa fiyat yok, eksik tarife kanal gönderimi kapalı | Mock görünüm; gerçek kaynak/Hub F65–67/F78 |
+| R06-04 | 11 sektör profil seçimi ve nitelik alanları | 11 seçenek ve elektronik alanı mock PASS; dinamik schema F19/F53–54 |
+| R06-05 | ERP özel finans/maliyet/cari/fiziksel veri admin/mobilde yok | Ayrı mock ekran alanları; gerçek API/tenant F75 |
+| R06-06 | D17 default OFF, D21 arşiv, D15 tek Hub ve offline lease | Tasarım; gerçek Windows/Hub/hukuk F50/F52/F64–68 |
+| R06-07 | POS mali cihaz ve gerçek ödeme onayı; offline kart fail-closed | Mock; gerçek mali cihaz F57–58/F77–78 |
+| R06-08 | 36 ekran × 3 referans genişlik, H1/root overflow | 108/108 yerel Chromium PASS; WPF DPI, iOS/Android, gerçek font ve WCAG açık |
+| R06-09 | 36 ekran × 5 alternatif durum; veri tablosu ve mock CTA yok | 180/180 yerel Chromium PASS; gerçek role/tenant ve offline F75/F77 |
+| R06-10 | Gerçek GitHub exact-head dokümantasyon CI, 48/80/F/AC korunması | Yeni head Push/PR 4/4 beklenir; runtime/üretim değildir |
