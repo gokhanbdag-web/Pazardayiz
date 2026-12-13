@@ -1,0 +1,15 @@
+# Veri izolasyonu
+
+Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış kabul yapılmadı.
+
+Pazardayız admin yalnız kendi online siparişi, satıcı doğrulama, yayın, satılabilir stok, komisyon, hakediş, destek ve teknik sağlık. Fiziksel satış, özel müşteri, alış maliyeti, cari/kasa/banka, personel maaş/prim, dış kanal özel satışları ERP alanında. Hub yalnız sağlayıcı işlemi için asgari veri ve scoped connection; app DB/anahtar/yedek ayrı. Özel altyapı erişimi istisnai, denetimli ve yetkili. API, cache, search, queue, log, export, support ve restore testleri. Ürün ve stok otoritesi tek; projection ayrı fiziksel düşüm yapmaz.
+
+D15: Windows ERP/POS kaynaklı kendi ve harici pazaryeri kanal işlemlerinde KodPazar Universal Hub zorunlu entegrasyon vekilidir. Kendi web/mobil müşteri checkout, admin ve domain API Pazardayız'da; masaüstü kanal çağrısı doğrudan hedefe gitmez. Kendi pazaryeri hedefi app binding ile sabit; başka kendi pazaryerine otomatik yayın yasak. Doğrulanmış app + tenant + cihaz + actor + connection + target + capability bağlamı, allowlist ve deny-default; vergi numarası/barkod eşitliği paylaşım izni değildir. Hub credential/route/adapter otoritesi, Pazardayız stok/katalog/işletme ve kendi sipariş otoritesi; ayrı DB, tek stok otoritesi. Harici kanal yalnız açık satıcı yetkisiyle. KodPazar PR #9 mevcut doğrudan-kendi yaklaşımı ile yeni karar arasında bağımlılık uyuşmazlığı var; ayrı yetkili KodPazar oturumunda sözleşme revizyonu ve gerçek kabul gerekir, bu PR diğer depoları değiştirmez.
+
+Event identity: source app/tenant/device, target app or external connection, object namespace, event/idempotency/version, correlation; target server-side allowlist. Aynı VKN/GTIN iki app arasında birleştirme veya yayın izni oluşturmaz; aynı dış mağaza/stok havuzu için tek açık otorite, çift bağımsız yazım deny. Özel ERP verisi Hub'a ancak işleme gereken asgari alan ve yasal temel ile.
+
+R04-07: veri sorumlusu/işleyen fiili rol, amaç ve hukuki sebep veri alanı bazlı, ERP'nin özel verisi platforma aktarılmaz. KVKK 4/5/9/10/11/12, yurt dışı aktarım ve alt işleyen envanteri, legal hold ve imha iş akışı. D21 süresiz yazılım/işletme arşiv erişimi, kişisel verinin süresiz tutulması değil; işletme veri sorumlusu saklama/imha yükümlülüğünü yerel arşivde de uygular; silme/anonimleştirme yetkisi lisans gerektirmez, mali zorunlu kayıtlar korunur. Export şifreleme ve rol kontrolü; silinen veriyi restore geri getirmez. Platform tarafında sözleşme ve mevzuatça gerekli veri portabilitesi ve dahili iletişim erişimi, ölçeğe göre güncel m18/21 teyit; kişisel veri başka satıcıya taşınmaz.
+
+
+## EKOSİSTEM-02 / 13.12.2026 — 06/80 ikinci tur (güncel)
+Pazardayız admin sadece kendi target kategori/tarife/işlem durumu; başka platformun tarifesi/connection/satışı veya ERP özel maliyet/cari/işletme verisi gösterilmez. Müşteri kamu teklif/kategori ve kendi siparişi; ERP yetkili özel işletme ve onaylı kanal. Merkezi seçim yalnız KodPazar admin. HTML render kontrolü gerçek API/cache/log/export/restore izolasyonu değildir; F75 zorunlu.

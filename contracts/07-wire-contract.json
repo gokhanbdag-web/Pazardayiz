@@ -1,0 +1,174 @@
+{
+  "version": "0.2",
+  "status": "design contract, no network endpoint or live signature",
+  "envelope": {
+    "required": [
+      "app",
+      "sector",
+      "tenant",
+      "actor",
+      "device",
+      "store",
+      "connection",
+      "target",
+      "capability",
+      "source_kind",
+      "event_id",
+      "idempotency_key",
+      "version",
+      "authority_epoch",
+      "policy_revision",
+      "payload_digest"
+    ],
+    "device": "nullable only when verified context has no device; own ERP channel requires device",
+    "signature": "verified issuer/audience/expiry and trusted key; H02 real trust",
+    "event_scope": "app+tenant+connection+target+event_id; idempotency key also scoped; same digest replay same result, changed digest conflict",
+    "decimal": "bounded decimal strings, separate unit and currency",
+    "results": [
+      "accepted",
+      "pending",
+      "denied",
+      "conflict",
+      "reconcile"
+    ]
+  },
+  "source_kinds": {
+    "own_erp": "pazardayiz_erp",
+    "web_integration": "kodpazar_stock",
+    "external_erp": "source_erp"
+  },
+  "methods": [
+    "api_continuous",
+    "api_once",
+    "file_once",
+    "db_once"
+  ],
+  "rights": [
+    "source_read",
+    "source_export",
+    "source_import",
+    "source_sync"
+  ],
+  "note": "Rights and methods orthogonal; no automatic grant or publish. Prior P07 web label is local alias for web_integration, not a second protocol; actual cross-runtime wire H02–06.",
+  "operations": [
+    {
+      "id": "catalog.projection",
+      "principal": "hub_service",
+      "input": "target category/version, schema and digest",
+      "rule": "monotonic accepted version; full ancestors; local SEO unaffected",
+      "owner": "P17–18/65"
+    },
+    {
+      "id": "channel.publish",
+      "principal": "verified_channel_route",
+      "input": "approved canonical variant, target, offer, manual price, approval digest",
+      "rule": "same publish service; own_erp or verified authorized web/external source via Hub; no direct ERP API",
+      "owner": "P20/53/65–67"
+    },
+    {
+      "id": "stock.allocate",
+      "principal": "stock_writer",
+      "input": "tenant/scope/pool/epoch, qty, unit, target, device",
+      "rule": "lock pool, aggregate cap and unique allocation; no foreign writer",
+      "owner": "P40/52"
+    },
+    {
+      "id": "stock.reserve",
+      "principal": "verified_order_route",
+      "input": "allocation, order line, epoch, qty",
+      "rule": "same target; bounded cap; idempotent",
+      "owner": "P38–40/52"
+    },
+    {
+      "id": "stock.close",
+      "principal": "stock_writer",
+      "input": "lease, epoch, signed close, cursor/digest, reconciliation",
+      "rule": "expiry alone does not release; no stale replay",
+      "owner": "P52/67"
+    },
+    {
+      "id": "payment.start",
+      "principal": "customer",
+      "input": "checkout, amount, currency, idempotency",
+      "rule": "authorized platform account, hosted/token, unknown blocks new capture",
+      "owner": "P37–38"
+    },
+    {
+      "id": "payment.event",
+      "principal": "hub_service",
+      "input": "provider/connection/attempt/event, signed digest, amount/currency",
+      "rule": "verify scope; global captured cap; atomic journal/outbox",
+      "owner": "P38/46–48/68"
+    },
+    {
+      "id": "payment.refund",
+      "principal": "authorized_order_actor",
+      "input": "allocation, original line, amount, evidence",
+      "rule": "same order/currency cap, reversal, uncertain outcome query",
+      "owner": "P43–48"
+    },
+    {
+      "id": "tariff.projection",
+      "principal": "hub_service",
+      "input": "target/category/version/effective interval, inherited flag, tax rounding evidence",
+      "rule": "one effective version; missing/overlap deny; own PZ cap",
+      "owner": "P45–48/65"
+    },
+    {
+      "id": "tariff.quote",
+      "principal": "verified_seller",
+      "input": "offer/target, independent price, current tariff and cost permissions",
+      "rule": "no auto price; no claim of exact amount if stale",
+      "owner": "P45/53/67"
+    },
+    {
+      "id": "migration.preview",
+      "principal": "verified_source_grant",
+      "input": "source instance/version, method, rights, manifest and row digest",
+      "rule": "read only; no target row on quarantine; no source secrets",
+      "owner": "P24/49–52/66"
+    },
+    {
+      "id": "migration.approve",
+      "principal": "owner",
+      "input": "exact preview digest and current grant revision",
+      "rule": "explicit approval; changed scope/digest invalidates",
+      "owner": "P49–52"
+    },
+    {
+      "id": "migration.apply",
+      "principal": "authorized_import_worker",
+      "input": "approved digest, row namespace, checkpoint, epoch",
+      "rule": "atomic row/receipt/checkpoint, history no new side effect",
+      "owner": "P49–52"
+    },
+    {
+      "id": "migration.cutover",
+      "principal": "stock_writer_owner",
+      "input": "old writer/epoch, freeze, final delta, outstanding reconciliation and approval",
+      "rule": "one atomic new epoch; no double writer",
+      "owner": "P52/67"
+    },
+    {
+      "id": "fiscal.query",
+      "principal": "authorized_local_device",
+      "input": "original operation/device/amount, outcome",
+      "rule": "unknown remains pending; authenticated definitive failure required to retry",
+      "owner": "P58/64/78"
+    },
+    {
+      "id": "archive.read_export",
+      "principal": "local_archive_reader",
+      "input": "local principal, scope, retention",
+      "rule": "no Hub/license dependency; no business mutation",
+      "owner": "P63/64"
+    },
+    {
+      "id": "support.consent",
+      "principal": "local_owner",
+      "input": "scope, principal, expiry, visible revoke",
+      "rule": "no shell/unattended or secret export",
+      "owner": "P63/75"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+name: Specification checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  documents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify exact event head
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          actual_head="$(git rev-parse HEAD)"
+          test "$actual_head" = "$EXPECTED_HEAD"
+          echo "Verified exact head: $actual_head"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/check_specification.py --documents-only
+  specification:
+    name: specification
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify exact event head
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          actual_head="$(git rev-parse HEAD)"
+          test "$actual_head" = "$EXPECTED_HEAD"
+          echo "Verified exact head: $actual_head"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/check_specification.py
+      - name: AC07 isolated architecture contract checks
+        run: python tools/check_session07_contract.py
+      - name: AC07 v0.2 transaction and logical contract checks
+        run: python tools/check_session07_transactions.py
+      - name: AC07 v0.3 scoped design probes
+        run: python tools/check_session07_v03.py
+      - run: python -m pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - name: AC06 isolated browser prototype regressions
+        run: python tools/check_session06_prototype.py
+      - name: AC06 v1.4 retains all 345 baseline checks
+        run: python tools/check_session06_prototype.py prototypes/session06/pazardayiz-v1.4.html
+      - name: AC06 v1.4 new prototype behavior and negative cases
+        run: python tools/check_session06_extension.py
+      - name: AC06 v1.5 retains all 345 baseline checks
+        run: python tools/check_session06_prototype.py prototypes/session06/pazardayiz-v1.5.html
+      - name: AC06 v1.5 retains all 199 extension checks
+        run: python tools/check_session06_extension.py prototypes/session06/pazardayiz-v1.5.html
+      - name: AC06 v1.5 domain flows, accessibility and source-bound screenshots
+        env:
+          PZ_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python tools/check_session06_v15.py --evidence-dir artifacts/session06-v15
+      - name: Upload AC06 v1.5 browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pazardayiz-session06-v15-${{ github.event_name }}-${{ github.run_id }}
+          path: artifacts/session06-v15
+          if-no-files-found: error

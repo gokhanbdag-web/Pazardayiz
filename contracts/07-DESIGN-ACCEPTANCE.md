@@ -1,0 +1,49 @@
+# P07/80 — finite architecture design v0.2 (continuation of 001/852)
+Master v1.7 / plan verified identical. P07 not a production implementation. Baseline 1e17d7fc8331f053cbbb76b644b9ca1e1bee370f; Core 285e3b03080a62ed9fedf0b97969f4eb5c2b391b; Hub 19d61eb35d3e5e9eea6a50d604cc24f65b973cc5; Kuyumcu 20a8aa53d8a4566f7ce5b4741baaccaa253fe377. Supersedes ambiguous phrases in v0.1 without discarding its ten tests. [Logical ERD inventory](07-logical-model.json) has 181 entity candidates, 53 explicit logical relations and domain owners. [Wire design](07-wire-contract.json) has 17 critical operation contracts; full production OpenAPI P13/65–68, not an actual endpoint.
+ 
+## R07-01/02 — authority and boundaries
+PHP8.5/MariaDB InnoDB modular monolith, separate trust zones and DB credentials (identity, public marketplace, private ERP, integration, ops); independent from KodPazar/Kuyumcu DBs. Private ERP storage local/authorized ERP area, not marketplace admin. No shared DB or cross-app direct SQL. Modules communicate via typed application services; intra-zone FK/transactions, inter-zone verified reference and outbox/inbox, no imaginary distributed transaction. Marketplace owns canonical product/variant/offer and own online checkout/order/ledger, KodPazar owns central taxonomy and target tariff distribution and route/adapter/credential. Local SEO and store presentation separate; canonical product eligibility not GTIN alone, all publication routes one authority. Three source paths: own ERP full transition → own ERP writer; web without ERP → authorized KodPazar stock writer; external ERP → source ERP writer. Per tenant/scope exactly one writer, never two. Actor/tenant/branch/store/device/connection/target/capability verified server-side; public and customer principals separate from tenant staff. WPF .NET10 MVVM encrypted SQLite, signed EXE/MSI, no web wrapper; mobile customer only, technology/minimum OS P08. Concept2 unchanged. All 11 sector profiles from SECTOR-REQUIREMENTS.md remain dynamic versioned type/unit/identity/tracking rules; unsupported values quarantine. No final Windows or mobile framework choice. Logical relations across boundaries are verified references, not FK on foreign systems. Physical types, unique/index details and actual DDL P08–10 and domain sessions.
+ 
+## R07-03/04 — common source/wire
+The v0.1 source_kind web label maps to web_integration (K06 source contract); no second protocol. Four access methods api_continuous/api_once/file_once/db_once are independent of read/export/import/sync rights; method, data group and target each need verified grant. A local fixture's own_channel_publish is ERP-native admission, not a blanket denial of approved Master §14 web/external participation through Hub. External ERP has no direct seller API; never cross-own marketplace publication; target category assignment is not sales entitlement. Contract envelope has explicit verified context, issuer/audience/expiry, event + idempotency + digest + epoch/policy version, strict no extra security fields, exact decimal and separate unit/currency. Same scope/event/key + identical digest replay; different payload or key conflict; gap pending; stale policy/authority denied. Server-derived scope, not caller authority. Separate platform payment principal from seller connection; no PAN/CVV or raw secrets returned. Actual cryptographic interoperability, signature verification/key rotation and service identity H02/P65; no shared HMAC production key in P07. No real Hub required for this design.
+ 
+## R07-05–07 — finite transaction contracts
+| Tx | Lock / precondition | Atomic writes and failure |
+|---|---|---|
+| T01 stock grant/reserve | scope writer+epoch then pool+allocation, valid unit/qty; sum disjoint allocation and free reservations <= physical | allocation/reservation+movement+outbox; reject other writer/epoch/cap; lease expiry stops consumption, does not return qty |
+| T02 close/cutover | old epoch+lease, verified contiguous close, freeze old writer, final delta, all open orders/allocations reconciled, owner approval | receipt+released qty or new writer epoch+audit/outbox; no write without proof; failure rollback and retain old writer/frozen state |
+| T03 checkout/finance | customer checkout, seller suborder+order line, provider connection and intent; global captured cap, currency, existing refund caps | allocation+own online ledger+receipt/outbox; no duplicate charge; unknown outcome pending, query original provider before retry; refund original immutable snapshot/reversal; no POS/external commission |
+| T04 tariff | target+category active ancestors, exact one effective tariff at each selected level, explicit inheritance, trusted current evidence, own rate <= 8% before VAT | order-line snapshot incl basis, rate/tax/rounding, version and evidence; immutable, old order not recalculated; missing/overlap deny. Real D22 3-point net target conditional, no automatic loss rate or actual approved tariff |
+| T05 migration | verified instance/version/grant/method/data group, exact approved preview+manifest digest, stable identity namespace, expected epoch | row result+identity/receipt+checkpoint+audit/outbox same tx; conflict/quarantine no invented target; historical sales/receipts/stock no new effect; read-only source, verified final reconciliation before cutover |
+| T06 event | verified principal/route, event/idempotency scope, accepted version+digest | receipt+effect+outbox same local tx; replay returns same result, conflict denies, sequence gap pending, retry only after definite result |
+| T07 fiscal | same device, original operation and amount, verified inquiry, one-use proof | unknown blocks new capture/receipt; only authorized definitive failure permits controlled retry, no duplicate; actual device HD and P58/78 |
+Transactions in P07 are design proofs; MariaDB concurrency/lock order and real distributed semantics P08/P40/P52/P65–68, not claimed by SQLite. D23 manual blank channel prices and explicit Send approval; D24 public exact match only, own store excluded; no automatic price assignment. D18 no price-based punishment. D21 independent free archive with local authorized read/export, retention/legal hold, no mutation. D17 default OFF, legal/user approval mandatory, lease duration/quota not silently approved.
+ 
+## R07-08 — threat register and downstream verification
+| Threat | Control | Required later negative/owner |
+|---|---|---|
+| IDOR/cross-tenant and role escalation | composite scope, server-derived permissions, separate identity | foreign tenant/store/device and stale grant P11–14/75 |
+| forged/replayed webhook or Hub compromise | signature, issuer/audience/expiry, route allowlist, event/idempotency/digest, fail closed | wrong key/target/replay/rotation P13/15/65–68 |
+| oversell/device theft/clock rollback | writer/epoch, cap, signed limited lease, no expiry release | race, reboot, copied device, signed close P40/51–52/64 |
+| duplicate payment/fiscal unknown | provider connection scoped receipt, query original, one-use retry | callback/race/timeout/refund/real device P38/48/58/78 |
+| SSRF, upload and remote executable metadata | allowlisted egress, DNS/IP/redirect checks, bounded parser, declarative field schema only | private IP/redirect, malicious file/schema P14/24/66/75 |
+| cache/search/export/log leakage | field allowlist, tenant key, separate DB role, redact/private deny, retention | cross-tenant search/cache/restore/export P14/63/75 |
+| malicious update/ransomware | signed manifest, dependency SBOM, separate backup/key, immutable offsite restore | tampered installer/restore/revoked grants P50/63/64/75–78 |
+| insider support | separate support principal, visible consent, revoke, no general shell, redaction | expired/revoked/forbidden scope P63/75 |
+| hidden price coordination or forced license | D17 OFF, D18 no price penalty, D23 independent manual, D24 exact verified public data, D21 independent archive | deny automatic price action/legal proof P45/53/75/78 |
+No claim of actual pentest, device or legal approval. RPO/RTO, lease quota, Windows/OS and mobile tech P08 parameters, real restore P63/75–78. Public price/offer projection contains only explicit public fields, platform admin own online order and settlement only. No private CRM/cost/cash/HR or other channel order access.
+ 
+## R07-09/10 — finite acceptance matrix
+| ID | Design deliverable and proof | Scope after design |
+|---|---|---|
+| R07-01 | authority matrix v0.1 + 0.2, all modules and entity zones | P09–16 actual code |
+| R07-02 | logical model and scoped relation tests, tenant/order linkage | physical model, real MariaDB P08–10/domain |
+| R07-03 | three source paths, four method and rights distinction; admission negatives | H02/P65–66 real auth |
+| R07-04 | wire envelope, event/idempotency replay transaction | H02–06/P13/15/65–68 real signature |
+| R07-05 | T01/T02 stock cap, epoch, expiry/close fixture | P40/52 actual concurrency, quota P08 |
+| R07-06 | T03/T04 immutable and scoped tariff/payment design | P45–48 real decimal policy/ledger |
+| R07-07 | T05 migration scope, approval, replay and crash proof | P24/49–52 full readers and cutover |
+| R07-08 | threat table, D17/D21/field allowlist and fiscal unknown proof | P14/58/63/75/78 real security/legal |
+| R07-09 | DLT01–06 in v0.1, Core 15 closure read-only | H01 selective port, real P65–68/K51 |
+| R07-10 | I01 baseline source manifest and F/AC/D/screen traces, CI step | exact new 4/4 log check and residual semantic review |
+AC07 design acceptance requires review of the above plus exact-head 4/4, not a working Hub, full production DDL or provider/device pilot. Do not invent acceptance; P08 remains blocked until recorded. I01 is separate package; baseline file inventory and group trace are not all file-by-file semantic approval. 
