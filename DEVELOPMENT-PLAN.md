@@ -1,5 +1,11 @@
 # Sabit 80 oturumluk yol haritası
 
+## Güncel P07/80 devam — Master v1.7 (13.12.2026)
+Three master/plan copies identical blobs 586aad1768c448fe0290c40896836930207ba3f1/a006f53dd510c330bc1173154c3f90a0e9b6cf5e. P07 parent 1e17d7fc8331f053cbbb76b644b9ca1e1bee370f 4/4 verified (prior four exact checkout logs and 10 tests in both event runs). K06 20a8aa5 4/4 verified, K06 open; Core 285e3b0 new 36 jobs pending at initial query, C15-A open; Hub 19d61eb3 unchanged 0/8. P07 design v0.2: [finite acceptance](contracts/07-DESIGN-ACCEPTANCE.md), 181 logical entities/53 selected relations, 17 critical operation design contracts, 11 new test methods and I01 baseline 60 file manifest. Three stock writers by source, distinct source methods/rights, T01–07, threat and R07-01–10 matrix. This is design, no production SQL/PHP/API, real Windows/Hub/crypto/DB concurrency/device/pilot acceptance. Prior test sources unchanged; new CI pending, no local runtime claimed. I01 full file-level semantic audit remains separately open. AC07 open until exact new 4/4 and design review; P08 not started. 25 historic accepts, 0/852 newly accepted; 877 planning budget. D01–24, 11 profiles, concept2, D17 OFF, WPF .NET10 and 345/199/1080 preserved. Only PZ branch, no main merge/deploy/force/other repo writes.
+
+> Previous records below historical; current PR #1 exact-head evidence controls.
+
+
 Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış kabul yapılmadı.
 
 Oturumlar sıralı ve numaraları sabit. 01–08 hazırlık; 09–16 Core; 17–24 katalog; 25–36 müşteri web; 37–48 finans/sipariş; 49–64 Windows; 65–68 Hub; 69–74 yönetim/mobil; 75–80 pilot ve kabul. Her oturumun eş numaralı AC kriteri ve F gereksinimi bulunur.
@@ -11,8 +17,8 @@ Oturumlar sıralı ve numaraları sabit. 01–08 hazırlık; 09–16 Core; 17–
 | 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Kabul edildi (03/80, 4/4 CI) |
 | 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Kabul edildi (04/80, 4/4 CI) |
 | 05/80 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Kabul edildi (05/80; a5cad407, 4/4 CI) |
-| 06/80 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | v1.4 yerel 544 kontrol PASS; exact-head CI beklenir; AC06 açık |
-| 07/80 | Sunucu mimarisi, veritabanı, modüler yapı ve Universal Hub sözleşmelerinin belirlenmesi | Başlamadı |
+| 06/80 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | Kabul edildi (18da02f3, 4/4; AC06 design only) |
+| 07/80 | Sunucu mimarisi, veritabanı, modüler yapı ve Universal Hub sözleşmelerinin belirlenmesi | Açık — v0.2 design; exact-head CI and review pending |
 | 08/80 | Teknik prototipler, performans hedefleri, test matrisi ve hazırlık aşamasının nihai kabulü | Başlamadı |
 | 09/80 | PHP 8.5 Core altyapısı, modüler yazılım mimarisi ve bağımlılık yönetimi | Başlamadı |
 | 10/80 | Otomatik kurulum, veritabanı migration, sürüm yönetimi, güncelleme ve bakım sistemi | Başlamadı |

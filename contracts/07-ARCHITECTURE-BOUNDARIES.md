@@ -40,3 +40,7 @@ Envelope: app, sector, tenant, actor, device, store, connection, target, capabil
 
 ## Finite AC07 trace
 R07-01 module/authority; R07-02 tenant/target composite relations; R07-03 source/capability deny; R07-04 version/replay; R07-05 stock authority/lease; R07-06 tariff/snapshot; R07-07 migration/quarantine; R07-08 public/private, secrets and D17/D21; R07-09 Core–Hub delta; R07-10 I01 complete requirements/file/test trace and exact-head 4/4. Current fixture covers narrow portions of R07-02–07, not complete AC07. Full ERD/transaction/security/threat review, I01 detailed trace and actual CI open. Working Hub not required for design acceptance; real cross-system P65–68/K51, device and pilot remain mandatory. No P08 before AC07 accepted.
+
+
+## v0.2 superseding design clarification
+See [finite design](07-DESIGN-ACCEPTANCE.md) and [wire contract](07-wire-contract.json). Three source writers and method/rights separation; v0.1 web alias and narrow own ERP admission tests remain historical fixture. Actual Hub E2E P65–68, no production endpoint.
