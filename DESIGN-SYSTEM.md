@@ -15,3 +15,7 @@ C05-01 logo/header/arama/mega menu/mobile nav/footer; C05-02 breadcrumb/filtre/s
 
 ## 06/80 — Üç arayüz ortak tasarım başlangıcı
 C06-01 ortak konsept 2 tokenları, sarı çanta/Manrope hedefi (yerel Arial fallback), E/A masaüstü sidebar + işlem paneli, M dar mobil vitrin + alt nav. C06-02 dense grid, kolon/scroll ve detay; C06-03 rol/şube/cihaz ve durum; C06-04 manuel kanal fiyatı ve onay, salt okunur hakediş/karşılaştırma; C06-05 POS sepet ve ödeme durumları; C06-06 11 sektör profili; C06-07 admin yalnız online projeksiyon; C06-08 mobil teklif/sepet/hesap; C06-09 beş alternatif durum ve güvenli mock; C06-10 klavye/focus/touch/DPI, gerçek WCAG/native test ileri oturum. Gerçek Manrope, ayrıntılı formlar, gerçek veri, WPF/Android/iOS ve kapsamlı görsel inceleme açık. Tasarım seçimi tekrar açılmaz.
+
+
+## EKOSİSTEM-02 / 13.12.2026 — 06/80 ikinci tur (güncel)
+C06-04 tarife sürüm/durum ve manuel fiyat/onay; C06-05 SKU/adet sınırı; C06-07 salt okunur A03/A05; C06-08 mobil teklif-sepet-ödeme sürekliliği. Konsept 2 tokenları, gerektiğinde 320/390 tek kolon, skip link, label association, focus outline, aria-live. Yerel Manrope fallback; tam WCAG/cihaz kabulü açık.

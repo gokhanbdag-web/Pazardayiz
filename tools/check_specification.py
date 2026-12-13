@@ -105,3 +105,13 @@ if '--documents-only' not in sys.argv:
     for i in range(1,25):
         assert re.search(r'\bD'+f'{i:02}'+r'\b',decisions), i
     print('PASS: AC06 first 36 screen groups, components and test trace; native and production acceptance remains open')
+
+    for i in range(11,17):
+        assert f'R06-{i:02}' in tests
+    for name in ('DECISIONS.md','GLOBAL-CATALOG.md','UNIVERSAL-HUB-INTEGRATION.md','FINANCIAL-RULES.md','PRICING-ENGINE.md','DATA-ISOLATION.md','SCREEN-INVENTORY.md','PROJECT-MEMORY.md'):
+        assert 'EKOSİSTEM-02' in (root/name).read_text(encoding='utf-8'), name
+    for term in ('many-to-many','%8 + KDV','f8c96db97489ddc4803a58886624aa5b8fe52715'):
+        assert term in decisions, term
+    for term in ('33/33','18/18','108/108','180/180'):
+        assert term in acceptance, term
+    print('PASS: EKOSISTEM-02 and AC06 v2 evidence trace; runtime and final acceptance remain separate')

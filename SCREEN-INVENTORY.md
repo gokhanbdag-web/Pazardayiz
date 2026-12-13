@@ -87,3 +87,7 @@ D23/D24 yalnız ERP/satıcı 06/53 ve finans/Hub oturumları; müşteri webinde 
 | W06-M09 | Hesabım ve gizlilik | Adres/izin → bildirim/gizlilik → güvenli oturum | F34/F73–75 |
 
 Her ekran normal/loading/empty/error/offline/denied; alternatif durumlarda tablo ve işlem CTA gizli (mock). Üretimde geçerli yerel lease ile izinli offline iş akışları ayrıca korunur. Prototip HTML sohbet teslimidir, üretim kaynak kodu değil; bu envanter kalıcı referans. D14 PNG/checksum şartı yok. D23/D24 fiyat karşılaştırması ve eşit ekonomik kâr gerçek veriye bağlı; sentetik nakit örneği gerçek tarife/kâr değildir. Harici tarife yoksa değer/gönderim kapalı; diğer mağaza fiyatı doğrulanmadığında boş. D17 default OFF; D21 bağımsız arşiv; D15 Hub vekili; ERP özel verisi admin/mobil dışında kalır.
+
+
+## EKOSİSTEM-02 / 13.12.2026 — 06/80 ikinci tur (güncel)
+Aynı 36 grup korunur. E05 tarife v1/doğrudan, v2/açık üst kategori, eksik/eski/iptal, boş fiyat, yeniden onay, kesin ekonomik kâr boş; E10 SKU/adet tahsis sınırı ve mali cihaz kapalı ödeme. A03 yalnız kendi hedef kategori projeksiyonu salt okunur, üst yol/şema/iptal; A05 kendi tarife kaynağı/sürümü ve değişmeyen geçmiş sipariş snapshot, aktivasyon kapalı. M03 iki uygun teklif -> M05 seçili satıcı toplamı -> M06 aynı toplam ve kapalı ödeme; sepet temizleme. Diğer gruplar ilk wireframe; bütün ayrıntılı domain etkileşimleri tamamlandı iddiası yok.

@@ -41,3 +41,7 @@ R04-01 eksik ETBİS/kimlik ve eşik versiyonu → canlı kapalı (21/80); R04-02
 | R06-08 | 36 ekran × 3 referans genişlik, H1/root overflow | 108/108 yerel Chromium PASS; WPF DPI, iOS/Android, gerçek font ve WCAG açık |
 | R06-09 | 36 ekran × 5 alternatif durum; veri tablosu ve mock CTA yok | 180/180 yerel Chromium PASS; gerçek role/tenant ve offline F75/F77 |
 | R06-10 | Gerçek GitHub exact-head dokümantasyon CI, 48/80/F/AC korunması | Yeni head Push/PR 4/4 beklenir; runtime/üretim değildir |
+
+
+## EKOSİSTEM-02 / 13.12.2026 — 06/80 ikinci tur (güncel)
+R06-11 A03 merkezi çoklu hedef ve kendi projeksiyonu; mock eksik parent/şema/iptal deny, gerçek iki kanal/replay/cross-app F17/F19/F65–67/F75. R06-12 E05 valid v1 -> inherited v2, missing/stale/revoked, boş/invalid fiyat ve yeniden onay; 1000 TL örnek nakit 904/940, ekonomik kâr boş; gerçek F45–48/F53/F67/F78. R06-13 A05 tarife değişiminde eski snapshot aynı; gerçek order-line/refund/ledger/cap F45–48/F70/F78. R06-14 E10 SKU/adet/mali onay; M03/M05/M06 toplam ve ödeme kapalı; F35–38/F57–58/F74/F77. R06-15 18 Admin/Mobil render private marker, gerçek F75/F79. R06-16 108/108 layout+label,180/180 alternatif durum,33/33 etkileşim,6 hedefli görsel; exact-head 4/4 belge CI ayrı; native/Manrope/WCAG ve ayrıntılı ekranlar açık.

@@ -99,3 +99,7 @@ AC05 D14: PNG/checksum zorunlu değildir; gerçek görsel kabul, onaylı konsept
 
 
 AC06: W06-E01–E18, W06-A01–A09, W06-M01–M09, C06-01–10, R06-01–10; onaylı konsept 2 ve D01–D24, 48 belge ve 80 oturum. İlk HTML prototip diliminde 108/108 layout ve 180/180 alternatif durum mock kanıtı; D23 boş manuel kanal fiyatı ve açık onay, D24 eksik doğrulanmış kaynakta değer yok, D17 default OFF, D21 arşiv, D15 Hub vekili, özel veri ayrımı. Ayrıntılı tasarım/iş akışı incelemesi ve exact-head Push/PR 4/4 ile kapsam kabulü; üretim WPF/native, erişilebilirlik, gerçek sağlayıcı/cihaz ve hukuki kabul ilgili numaralı oturumlarda. AC06 açık; 07 başlamaz.
+
+
+## EKOSİSTEM-02 / 13.12.2026 — 06/80 ikinci tur (güncel)
+AC06 ikinci tur: R06-01–10 korunur; EKOSİSTEM-02 R06-11–16. 108/108 düzen+label/ID, 180/180 alternatif durum, 33/33 etkileşim, 18/18 Admin/Mobil render private marker kontrolü, 6 hedefli görsel inceleme, 0 JS/network. Yerel sentetik mock, native/gerçek auth/veri güvenliği değildir; diğer ekran gruplarında ayrıntılı iş akışı ve gerçek görsel değerlendirme açık. Yeni exact-head 4/4 ve AC06 kapanışı olmadan 07 yok; gerçek Hub/hukuki/sağlayıcı kabul sonraki sabit oturumlarda.

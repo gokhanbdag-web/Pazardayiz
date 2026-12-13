@@ -12,3 +12,7 @@ D16: Ücretsiz ERP/POS ve entegrasyon, doğrulanmış aktif kendi pazaryeri sat�
 R02-07: sürümlü dinamik form schema (field id/type/required/conditional, secret write-only, OAuth mode, help/validation, status); metadata yetkili Hub'dan, bilinmeyen schema fail closed. Masaüstü sağlayıcı adaptörü veya kalıcı secret içermez; sadece TLS ile aktarım ve maskeli durum. Platform ödeme kimliği satıcı bağlantısından ayrı. Kaynak: COMPETITOR-ANALYSIS.md. Hub Core kabulü ve yeni D15–D17 sözleşme revizyonu bağımlılık, gerçek bağlantı 65–68/78.
 
 R04-07/08/10: D15 Hub vekili yetki/işleme amaç ve alan allowlist, sağlayıcı şartlarına göre aktarım; hiçbir izinsiz fon tutma, kart bilgisi saklama, rakip gizli fiyat verisi paylaşma, fiyat gerekçeli entegrasyon engeli yok. D21 çıkış/arsiv bağımsız. Yasal kayıt/işlem sürümü ve mali durum, yetkili e-belge/ödeme sağlayıcısı; ayrı KodPazar sözleşmesi açık.
+
+
+## EKOSİSTEM-02 / 13.12.2026 — 06/80 ikinci tur (güncel)
+KodPazar multi-target yönetiminin Pazardayız karşılığı salt okunur hedef kapsamlı projeksiyon/health. Verified app/sector/tenant/device/actor/connection/target/capability (katalog olayında doğrulanmış sistem principal), central category/parent/schema/distribution/tariff version, event_id/digest; idempotent inbox, monotonic accepted version, eksik parent/schema/gap -> pending, revoke -> yeni yayın yok, geçmiş korunur. Kategori bağlantısı başka kendi hedefe otomatik satış yetkisi değildir. Gerçek sözleşme 65–68/75/78, finans 45–48; Core/Hub başka çalışma dalında, burada yalnız şartname.
