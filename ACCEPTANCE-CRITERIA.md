@@ -103,3 +103,12 @@ AC06: W06-E01–E18, W06-A01–A09, W06-M01–M09, C06-01–10, R06-01–10; ona
 
 ## EKOSİSTEM-02 / 13.12.2026 — 06/80 ikinci tur (güncel)
 AC06 ikinci tur: R06-01–10 korunur; EKOSİSTEM-02 R06-11–16. 108/108 düzen+label/ID/main/H1, 180/180 alternatif durum, 57/57 işlevsel mock (39 etkileşim/sınır/profil + 18/18 Admin/Mobil private marker render), toplam 345, 0 JS/network. 36 ekran paftası, genel ve hedefli inceleme; üretim, native/gerçek auth/veri güvenliği değil. Diğer ekranlarda ayrıntılı iş akışı, gerçek font, tam klavye/WCAG ve görsel kabul açık. Yeni exact-head 4/4 (mevcut doküman ve yeni browser adımı) ve AC06 kapanışı olmadan 07 yok. Gerçek Hub/hukuk/sağlayıcı kabulü sonraki sabit oturumlarda.
+
+
+## 13.12.2026 — 06/80 yetkili v1.4 geliştirme dilimi
+
+AC06 kapsamında yeni R06-17–23 alt kabul izleri eklenir; AC01–AC80 ve mevcut R06-01–16 değişmez. Bu dilim v1.2'den izlenebilir yeni v1.4 prototipi, E01 üç katılım yolu, E17 kaynak/alan eşleştirme/önizleme, E11 donanım ve mali durum, ayrı Merkez C01 merkezi kategori sözleşmesi gösterimini kapsar. A03/A05 salt okunur, D01–D24, 11 sektör, konsept 2, 48 Markdown ve 80 oturum korunur.
+
+Dilimin kanıtı: eski v1.2 baytları ve bütün 345 kontrol korunmuş; aynı 345 yeni sürümde çalışmış; yeni kapsam için gerçek tarayıcı kontrolleri ve görsel inceleme; son commit için Push/PR CI; kalıcı hafıza ve açık sınırlar. Önceki kişisel v1.3/384 dosyası bulunamadığından yeni v1.4 eski sürümün kurtarılmış kopyası veya eski 384 testin kanıtı sayılamaz.
+
+AC06 genel kabulü halen OPEN. Bu dilimin kod/CI başarısı tek başına kalan 36 ekranın ayrıntılı domain akışı, gerçek font, tam klavye/WCAG ve görsel kabulünü kapatmaz; 07/80 başlamaz. Prototip, gerçek migration/Hub/cihaz/ödeme/sağlayıcı/hukuk/pilot veya üretim kabulü değildir. Yerel gerçek Chromium testleri PASS: v1.2 345/345, v1.4 345/345 korunmuş regresyon + 199/199 yeni kapsam = 544/544. İki sürümde toplam 889 kontrol çalıştırıldı; bu 889 farklı yeni özellik değildir. Yeni commit ve exact-head Push/PR CI commit sonrası doğrulanacak; taban SHA başarısı yeni SHA’ya taşınmaz. Ayrıntılı kanıt TEST-RESULTS.md; AC06 genel kabulü açık kalır.

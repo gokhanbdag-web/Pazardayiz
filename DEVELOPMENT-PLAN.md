@@ -10,8 +10,8 @@ Oturumlar sıralı ve numaraları sabit. 01–08 hazırlık; 09–16 Core; 17–
 | 02/80 | Rakip satıcı kabul şartları, katalog/yayın ve masaüstü bağlantı formu metadata araştırması | Kabul edildi (02/80, 4/4 CI) |
 | 03/80 | Perakende, toptan ticaret, fiziksel mağaza ve sektörel ERP ihtiyaçlarının araştırılması | Kabul edildi (03/80, 4/4 CI) |
 | 04/80 | İş modeli, ücretsiz yazılım politikası, komisyon, yasal yükümlülükler ve satıcı kazanma stratejisi | Kabul edildi (04/80, 4/4 CI) |
-| 05/80 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Hazır; AC05 exact-head CI/PR kabulüne bağlı |
-| 06/80 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | İlk 36 ekran hazır; AC06 açık |
+| 05/80 | Pazardayız müşteri web sitesi, marka kimliği, premium tasarım ve responsive prototipler | Kabul edildi (05/80; a5cad407, 4/4 CI) |
+| 06/80 | Windows ERP/POS, süper yönetim paneli ve mobil uygulama tasarım prototipleri | v1.4 yerel 544 kontrol PASS; exact-head CI beklenir; AC06 açık |
 | 07/80 | Sunucu mimarisi, veritabanı, modüler yapı ve Universal Hub sözleşmelerinin belirlenmesi | Başlamadı |
 | 08/80 | Teknik prototipler, performans hedefleri, test matrisi ve hazırlık aşamasının nihai kabulü | Başlamadı |
 | 09/80 | PHP 8.5 Core altyapısı, modüler yazılım mimarisi ve bağımlılık yönetimi | Başlamadı |
@@ -88,3 +88,10 @@ Oturumlar sıralı ve numaraları sabit. 01–08 hazırlık; 09–16 Core; 17–
 | 80/80 | Nihai proje kabulü, sürüm paketi, üretim hazırlığı ve açık onayla kontrollü canlı dağıtım | Başlamadı |
 
 D20: mevcut 80 oturum/48 belge sabit; pazarlama, backlink, dijital PR operasyonu bu yazılım planının dışında. 04 iş modeli ve satıcı kazanma şartnamesi operasyon yürütme oturumu değildir. D18/D19/D21 ve R03-01–08 mevcut oturumlara dağıtılmıştır.
+
+
+## 13.12.2026 — 06/80 yetkili v1.4 geliştirme dilimi
+
+05/80 kabulünün güncel tarihsel kanıtı `a5cad4077eb2ef18fbeb79ee75fd0c473ae3ec0b`, Push 49083025197 / PR 49083029379 4/4'tür. 06/80 üçüncü yetkili dilim v1.2'den yeni v1.4 prototipi: üç katılım yolu, merkezi kategori sözleşmesi demonstrasyonu, kaynak/alan eşleme/önizleme, donanım ve mali durum ekranları. R06-17–23 mevcut F06/AC06 alt izleridir; yeni ana oturum açılmaz.
+
+06/80 genel kabulü OPEN; 07 başlamadı. Yerel gerçek Chromium testleri PASS: v1.2 345/345, v1.4 345/345 korunmuş regresyon + 199/199 yeni kapsam = 544/544. İki sürümde toplam 889 kontrol çalıştırıldı; bu 889 farklı yeni özellik değildir. Yeni commit ve exact-head Push/PR CI commit sonrası doğrulanacak; taban SHA başarısı yeni SHA’ya taşınmaz. Son kanıt TEST-RESULTS.md’dedir. Üçlü sıra bu Pazardayız diliminden sonra Kuyumcu 06/60, ardından KodPazar açık Core 15/15; Core kabulü öncesi Hub geliştirmesi yok. 15 Core + 8 Hub + 80 Pazardayız + 60 Kuyumcu = 163 sabit ana oturum, ortak v1.6 §16 düzeltilmiş 867 tahmini toplam program. Gerekli gerçek bağımlılıklar kanıt yokken kabul edilmiş sayılmaz.

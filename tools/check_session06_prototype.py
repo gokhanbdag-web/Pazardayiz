@@ -1,15 +1,24 @@
 """AC06 isolated design fixture, not production authentication or finance."""
 from pathlib import Path
+import argparse
+import hashlib
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
-html=(root/'prototypes/session06/pazardayiz-v1.2.html').read_text(encoding='utf-8')
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('html',nargs='?',type=Path,default=root/'prototypes/session06/pazardayiz-v1.2.html')
+parser.add_argument('--browser-executable',help='Optional installed Chromium path for local verification; CI uses the pinned Playwright browser.')
+args=parser.parse_args()
+html_bytes=args.html.read_bytes()
+html=html_bytes.decode('utf-8')
 layout=states=0
 checks=[]
 def check(condition,name):
     assert condition,name
     checks.append(name)
 with sync_playwright() as p:
-    browser=p.chromium.launch(headless=True)
+    browser=p.chromium.launch(headless=True,**({'executable_path':args.browser_executable} if args.browser_executable else {}))
+    print(f'Browser: Chromium {browser.version}; fixture: {args.html.name}')
+    print(f'Fixture SHA256: {hashlib.sha256(html_bytes).hexdigest()}')
     page=browser.new_page(viewport={'width':1440,'height':1000})
     errors=[]
     requests=[]

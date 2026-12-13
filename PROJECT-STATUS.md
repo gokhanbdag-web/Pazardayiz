@@ -1,5 +1,7 @@
 # Proje durumu
 
+> **Güncel durum — 13.12.2026:** 01–05/80 kabulü korunur. v1.4 yerel kod/test dilimi tamam: yeni sürüm 544/544, korunmuş v1.2 345/345; yeni commit ve exact-head Push/PR CI commit sonrası doğrulanacak. AC06 genel kabulü OPEN, 07 başlamadı; sonraki üçlü dilim Kuyumcu 06/60. Aşağıdaki eski durumlar tarihsel; en sondaki v1.4 kaydı ve TEST-RESULTS.md güncel kanıtı esas alınır.
+
 01/80 ACCEPTED: aeefd50c8ef54789322ba2484107f5cba90d92ab 4/4. 02/80 ACCEPTED: 23ff73eb1416b293b7975664217694651ad740d9 4/4. 03/80 ACCEPTED: 9f51f67fde1ffd70433b7f7115558b38be9b1777 4/4. 04/80 ACCEPTED: 4f7e7a7754c6a593d495ac69ea418d6d6ca42e58 Push 49045543960, PR 49045545753, 4/4; ilk 6adb5f4 4/4 tarihsel. 05/80 PREPARED: W05-01–30/C05-01–10/R05-01–10; [PR #1 exact-head CI ve kapanış](https://github.com/gokhanbdag-web/Pazardayiz/pull/1) kabulü belirler. Yerel HTML prototip ve 150 DOM kontrolü, 3 mock state/5 durum; gerçek font, tam route/WCAG/production E2E ve gerçek cihaz/sağlayıcı/hukuk açık. 06–80 başlamadı. D01–D24, D17 default OFF, D22–D24 yalnız Pazardayız, 48 belge, 80 oturum, Public, D14, konsept 2 korunur. KodPazar/Kuyumcu değişmedi, Hub sözleşmesi ayrı. Main merge/üretim/dağıtım yok.
 
 
@@ -13,3 +15,12 @@
 
 ### CI ortamı düzeltmesi — 13.12.2026
 Exact head fb7e04df5cf503dd1f216dcabaa540f12c939661: Push 49095070011, PR 49095074183 toplam 2/4 başarı, iki specification job (151020082207,151020095109) başarısız. Loglarda bütün şartname ve HTML SHA256 denetimleri PASS; Playwright 1.57.0 kurulmuş, fakat ubuntu-latest 26.04 üzerinde `playwright install --with-deps chromium` desteklenmediğinden browser testleri başlamadı. Kök neden runner uyumu: specification job ubuntu-24.04'e sabitlendi, tüm 345 tarayıcı kontrolü/şartname ve Playwright sürümü aynen korunur; documents job değişmedi. Yeni head için Push/PR gerçek 4/4 beklenir, ara head başarısızlık kabul değildir. AC06 açık; 07 yok. Ortak Master v1.2, EKOSİSTEM-01/02, 48/80/11 ve D01–D24 korunur; sıradaki Kuyumcu 06/60.
+
+
+## 13.12.2026 — 06/80 yetkili v1.4 geliştirme dilimi
+
+Güncel kabul durumu: 01–05/80 tarihsel kabul, 06/80 v1.4 yetkili prototip diliminin yerel kod/test çalışması tamam; AC06 genel kabulü OPEN, 07 başlamadı. Yeni v1.4, korunmuş GitHub v1.2'den türetilir; erişilebilir depo/çalışma alanında bulunamayan kişisel v1.3/384 dosyasının kurtarıldığı iddia edilmez. E01 katılım yolları, E17 CSV dry-run/eşleme/önizleme, E11 donanım/mali durum ve ayrı Merkez C01 kategori sözleşmesi kapsamı; A03/A05 salt okunur.
+
+Taban exact head `6eb74798d23559f04b5a14d486e42df7f5813b4c`: [Push 49095160341](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49095160341) 2/2 + [PR 49095164883](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49095164883) 2/2 = 4/4 gerçek job ve browser adımları başarılı. Main `40d86ce296dc4c5813fc99bd7c0c268b901413bd`. Yerel gerçek Chromium testleri PASS: v1.2 345/345, v1.4 345/345 korunmuş regresyon + 199/199 yeni kapsam = 544/544. İki sürümde toplam 889 kontrol çalıştırıldı; bu 889 farklı yeni özellik değildir. Yeni commit ve exact-head Push/PR CI commit sonrası doğrulanacak; taban SHA başarısı yeni SHA’ya taşınmaz.
+
+Ortak master v1.6 blob `744d773df594cc4bf4267a53b4ebaeb5c97d5843` üç depoda eşit. D01–D24/11 sektör/konsept 2/48 Markdown/80 oturum, 163 ana oturum ve 867 tahmini program korunur. Gerçek migration, Hub, cihaz, sağlayıcı, hukuk, native uygulama, pilot ve üretim kabulü yok. Sıradaki üçlü dilim Kuyumcu 06/60; sonra KodPazar açık Core 15/15. Yalnız Pazardayız çalışma dalı; main merge/deploy/force push/diğer repo/canlı aktivasyon/ücretli işlem yasak.

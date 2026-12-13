@@ -16,3 +16,14 @@ R04-07/08/10: D15 Hub vekili yetki/işleme amaç ve alan allowlist, sağlayıcı
 
 ## EKOSİSTEM-02 / 13.12.2026 — 06/80 ikinci tur (güncel)
 KodPazar multi-target yönetiminin Pazardayız karşılığı salt okunur hedef kapsamlı projeksiyon/health. Verified app/sector/tenant/device/actor/connection/target/capability (katalog olayında doğrulanmış sistem principal), central category/parent/schema/distribution/tariff version, event_id/digest; idempotent inbox, monotonic accepted version, eksik parent/schema/gap -> pending, revoke -> yeni yayın yok, geçmiş korunur. Kategori bağlantısı başka kendi hedefe otomatik satış yetkisi değildir. Gerçek sözleşme 65–68/75/78, finans 45–48; Core/Hub başka çalışma dalında, burada yalnız şartname.
+
+
+## 13.12.2026 — 06/80 yetkili v1.4 geliştirme dilimi
+
+Bağlayıcı güncel ortak kaynak [ECOSYSTEM-MASTER-PROMPT.md v1.6](https://github.com/gokhanbdag-web/Pazardayiz/blob/docs/ecosystem-master-prompt/ECOSYSTEM-MASTER-PROMPT.md), üç depoda aynı Git blob `744d773df594cc4bf4267a53b4ebaeb5c97d5843`. §14–15 kaynak istemci kararı, tarihsel yalnız kendi Windows ERP kaynağı kısıtına üstündür: ücretsiz kendi sektör ERP/POS, ücretsiz KodPazar web/SaaS entegrasyonu veya yetkili harici ERP. Her yol doğrulanmış kimlik/tenant/sector/actor/connection/target/capability ile tek KodPazar Hub üzerinden; cihaz varsa cihaz bağlamı da doğrulanır. Pazaryerinin harici ERP'ye doğrudan satıcı entegrasyon API'si, ikinci Hub veya sektör ERP'sinin web kopyası yok.
+
+İşletme stok yazarı açıkça tek seçilir: tam geçişte kendi ERP, harici ERP devamında kaynak ERP, ERP'siz web kullanımında yetkili KodPazar stok yönetimi. Aynı kapsamda çift bağımsız yazar yok; gerçek devir mutabakat ve kontrollü cutover gerektirir. Pazardayız kendi online order/ledger otoritesi; Hub route/adapter/credential ve asgari işlem verisi otoritesidir. Maliyet/cari/fiziksel satış/personel gibi özel ERP verileri işletmenin yetkili alanında kalır.
+
+§13 merkezi kategori sihirbazı yalnız KodPazar süper yöneticisine aittir. v1.4 Merkez C01, Pazardayız prototipi içindeki ayrı sözleşme demonstrasyonudur; merkezde gerçek iş çalıştırmaz. Pazardayız A03/A05 kendi hedef kapsamını salt okunur gösterir. Üst yol ve şema bağımlılıkları, sürümlü önizleme/onay, idempotency ve iptal geçmişi; yerel kategori görsel/SEO/slug/menü alanları korunur. Kategori dağıtımı satıcı yayınına izin vermez.
+
+§15 migration registry/SDK/reader sözleşmeleri ortak KodPazar sorumluluğu, sektörel dönüşüm kendi ERP sorumluluğudur. Bu 06 prototipinde yalnız sınırlı sentetik CSV dry-run/alan eşleştirme gösterimi; gerçek kaynak adaptörü, dosya/DB erişimi, gizli anahtar veya üretim geçişi yok. Tarihsel satıştan yeni sipariş/komisyon, eski mali belgeden yeni yasal belge, geçmiş stoktan ikinci düşüm üretilmez. Core nihai kabulü öncesi Hub geliştirmesi başlamaz; 163 sabit ana oturum ve 867 tahmini toplam program korunur.

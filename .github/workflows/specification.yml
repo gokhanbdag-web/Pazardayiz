@@ -7,6 +7,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify exact event head
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          actual_head="$(git rev-parse HEAD)"
+          test "$actual_head" = "$EXPECTED_HEAD"
+          echo "Verified exact head: $actual_head"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -16,6 +25,15 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify exact event head
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          actual_head="$(git rev-parse HEAD)"
+          test "$actual_head" = "$EXPECTED_HEAD"
+          echo "Verified exact head: $actual_head"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -24,3 +42,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: AC06 isolated browser prototype regressions
         run: python tools/check_session06_prototype.py
+      - name: AC06 v1.4 retains all 345 baseline checks
+        run: python tools/check_session06_prototype.py prototypes/session06/pazardayiz-v1.4.html
+      - name: AC06 v1.4 new prototype behavior and negative cases
+        run: python tools/check_session06_extension.py

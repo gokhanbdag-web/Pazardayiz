@@ -45,3 +45,20 @@ R04-01 eksik ETBİS/kimlik ve eşik versiyonu → canlı kapalı (21/80); R04-02
 
 ## EKOSİSTEM-02 / 13.12.2026 — 06/80 ikinci tur (güncel)
 R06-11 A03 merkezi çoklu hedef ve kendi projeksiyonu; E05 schema uyumsuzluğu ve yetki ret mock; gerçek iki kanal/replay/cross-app F17/F19/F65–67/F75. R06-12 E05 doğrudan %6 T-12 / inherited %4 T-11, missing/stale/overcap/unauthorized/schema, boş/invalid fiyat ve yeniden onay; 1000 TL örnek net 919,67/943,67 ve ekonomik kâr 148,33/168,33; gerçek F45–48/F53/F67/F78. R06-13 A05 eski snapshot ve yeni tarife read-only; gerçek order-line/refund/ledger/cap F45–48/F70/F78. R06-14 E10 SKU/adet sınırı/bekletme/kapalı ödeme, E12 iade miktarı/neden/taslak, M03/M05/M06 toplam ve ödeme fail closed; F35–38/F57–58/F74/F77. R06-15 18/18 Admin/Mobil render private marker; gerçek F75/F79. R06-16 108/108 layout,180/180 durum,57/57 mock functional,36 ekran paftası; exact-head 4/4 belge+browser CI, gerçek native/Manrope/WCAG ve ayrıntılı ekranlar açık.
+
+
+## 13.12.2026 — 06/80 yetkili v1.4 geliştirme dilimi
+
+R06-01–16 ve mevcut 345 tarayıcı kontrolü korunur. v1.2 arşiv dosyası aynı baytlarla saklanır; aynı 345 kontrol v1.4 üzerinde de çalıştırılır. Yeni davranışlar ayrı ek kontrollerle izlenir; yerel sonuç v1.2 345/345 ve v1.4 345/345 + 199/199 olarak TEST-RESULTS.md’de kayıtlıdır. Yeni exact-head CI ayrı doğrulanır.
+
+| ID | Bu dilimde doğrulanacak davranış | Gerçek uygulama / ileri kabul |
+|---|---|---|
+| R06-17 | E01 üç katılım yolu, kaynak değişiminde tek stok yazarı, kendi hedef ve Hub rotası, desktop zorunluluğu olmaması | F21/F49–52/F65–68; gerçek satıcı/istemci kimliği ve yetkilendirme açık |
+| R06-18 | Merkez C01 yetki sınırı; alt ağaç/istisna/üst yol, ad/#ID arama, sayfa/profil sürekliliği, kapsam ve sürüm değişince tekrar onay, retry/iptal/geçmiş ve yerel sunum korunması | F17–24/F65–68/F75; gerçek KodPazar/Hub merkezi uygulaması, büyük katalog ve iki hedef kabulü ayrı |
+| R06-19 | E17 sınırlı CSV dry-run; bozuk/eksik kayıt, mükerrer kimlik, uygunsuz değer ve güvenli metin gösterimi; hataları sessiz atlamama | F24/F49–64/F75; gerçek kaynak adaptörü, dosya/DB güvenlik matrisi, yüksek hacim ve pilot ayrı |
+| R06-20 | E17 alan/profil eşleştirme, önizleme ve karantina, kapsam değişince onay iptali; özel ERP verisini admin/mobil alana taşımama; tarihsel satış yeni sipariş/komisyon yaratmama | F53–62/F65–68; gerçek finans/stok mutabakatı, checkpoint/rollback ve kontrollü cutover ayrı |
+| R06-21 | E11 sentetik cihaz eşleştirme/test/bağlantı durumu ve model/firmware kanıt eksikliği; yerel cihaz çalışması için gereksiz Hub bağımlılığı olmaması | F57–58/F63–64/F77–78 ve HD001–164; gerçek cihaz/üretici/servis kanıtı açık |
+| R06-22 | E11 belirsiz mali işlem sorgusu; pending/unknown iken yeniden tahsilat yok, kart/PAN/CVV alanı ve mali fiş taklidi yok | R04-10; gerçek ödeme/fiş/mutabakat, elektrik/ağ kesintisi ve tekrar güvenliği gerçek cihazla doğrulanır |
+| R06-23 | v1.2 ve v1.4 üzerinde eski 345 kontrol; yeni akışlarda düzen, label/ID, klavye ve hata/çevrimdışı/yetkisiz durumlar; JS/network denetimi | Tam WCAG/native/gerçek veri güvenliği kabulü değildir; exact-head Push/PR CI ayrıca doğrulanır |
+
+Test adımı veya assertion gevşetilmez. Mevcut runner düzeltmesi ubuntu-24.04 ve Playwright 1.57.0 korunur. Test sonucu, kullanılan sürüm/dosya, SHA ve koşum bağıyla kaydedilir; eski SHA'nın kabulü yeni SHA'ya taşınmaz.

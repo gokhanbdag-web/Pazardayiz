@@ -91,3 +91,18 @@ Her ekran normal/loading/empty/error/offline/denied; alternatif durumlarda tablo
 
 ## EKOSİSTEM-02 / 13.12.2026 — 06/80 ikinci tur (güncel)
 Aynı 36 grup korunur. E05 CAT-103 v12 / tarife T-12 doğrudan, T-11 açık üst kategori, eksik/eski/tavan/izinsiz/schema, boş fiyat, yeniden onay, ayrı net nakit ve sentetik ekonomik kâr; E10 SKU/adet tahsis sınırı/bekletme, mali cihaz kapalı ödeme; E12 orijinal fiş, iade miktarı/neden ve taslak (stok/ödeme değişmez). A03 yalnız kendi hedef kategori projeksiyonu salt okunur; multi-target seçim yalnız KodPazar. A05 kendi tarife kaynağı/sürümü ve geçmiş snapshot, aktivasyon kapalı. M03 teklif seçimi -> M05 seçili satıcı toplamı -> M06 aynı toplam ve kapalı ödeme; sepet temizleme. Diğer gruplar ilk wireframe; bütün ayrıntılı domain etkileşimleri tamamlandı iddiası yok.
+
+
+## 13.12.2026 — 06/80 yetkili v1.4 geliştirme dilimi
+
+Mevcut W06-E01–E18 / A01–A09 / M01–M09 envanteri ve 36 ekran kimliği korunur. Yeni alt akışlar `prototypes/session06/pazardayiz-v1.4.html` içinde, GitHub v1.2 kaynak alınarak geliştirilir. Önceki kişisel çalışma alanına ait v1.3/384 kontrol dosyası erişilebilir depo/çalışma alanında bulunamadı; v1.4 onun kurtarılmış veya aynı sürümü değildir.
+
+| Mevcut ekran / ayrı sözleşme gösterimi | Bu dilimin prototip kapsamı | Yetki ve gerçek uygulama sınırı |
+|---|---|---|
+| E01 | Kendi ücretsiz Windows ERP/POS, ücretsiz KodPazar web/SaaS entegrasyonu, yetkili harici ERP; seçime bağlı tek stok yazarı ve hedef özeti | Masaüstü zorunluluğu yok; web entegrasyonu tam sektör ERP'si değildir; gerçek kayıt/aktivasyon yapılmaz |
+| E17 | Kaynak ve veri grubu seçimi; sınırlı yerel CSV örneği; alan eşleştirme/profil; geçerli-hatalı/çakışan kayıt önizleme ve karantina; kapsam onayı | Salt okunur yerel dry-run; özel ERP verileri işletme alanında, sırlar aktarılmaz; gerçek migration/API/DB bağlantısı yok |
+| E11 | Sentetik cihaz profili, eşleştirme/bağlantı testi durumları; model/firmware ve gerçek kanıt eksikliği; mali işlem sorgusu ve belirsiz sonuç | Gerçek cihaz/servis/GİB kabulü yok; belirsiz ödeme/fişte tekrar tahsilat kapalı, mali fiş oluşturulmaz |
+| Merkez C01 | KodPazar yetkisini temsil eden kategori sihirbazı: alt ağaç/istisna/üst yol, Türkçe ad ve #ID arama, sayfa değişiminde seçim, profil, sürümlü önizleme/onay, kısmi aktarım/tekrar ve iptal geçmişi | Ayrı merkez sözleşmesi demonstrasyonu; Pazardayız Admin'e merkezi seçim yetkisi vermez, Hub veya KodPazar deposunda uygulama başlatmaz |
+| A03 / A05 | Kendi hedef kategori ve tarife projeksiyonları salt okunur kalır | Merkezdeki seçim kategori dağıtımıdır; satıcı/tenant/cihaz/yayın yetkisi değildir |
+
+Kategori aktarımı yerel görsel, SEO, açıklama, slug, menü/vitrin sırasını ezmez; iptal geçmiş ürün/sipariş/tarife kayıtlarını silmez. Önizleme kapsam/sürümü değişirse onay yeniden alınır. Başarılı sentetik etkileşim gerçek Hub aktarımı, büyük katalog performansı veya güvenlik kabulü sayılmaz. Konsept 2, 11 sektör ve 80 oturum korunur.

@@ -1,5 +1,7 @@
 # Test sonuçları
 
+> **Güncel durum — 13.12.2026:** 01–05/80 kabulü korunur. v1.4 yerel kod/test dilimi tamam: yeni sürüm 544/544, korunmuş v1.2 345/345; yeni commit ve exact-head Push/PR CI commit sonrası doğrulanacak. AC06 genel kabulü OPEN, 07 başlamadı; sonraki üçlü dilim Kuyumcu 06/60. Aşağıdaki eski durumlar tarihsel; en sondaki v1.4 kaydı ve TEST-RESULTS.md güncel kanıtı esas alınır.
+
 Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış kabul yapılmadı.
 
 GitHub erişim denetimi: Pazardayiz 404; bağlı liste yok. KodPazar PR #9 ve Kuyumcu PR #1 okundu. GitHub commit/PR/Push/PR Actions yok; CI çalışmadı ve başarı oranı hesaplanamaz. Yerel statik doğrulama sonuçları pakette ayrı raporlanır; CI ile aynı şey değildir. Üretim kodu, sağlayıcı, gerçek cihaz, pilot, performans ve yasal kabul yapılmadı.
@@ -39,3 +41,65 @@ Depo erişimi başarılı, Public kullanıcı onaylı. Main başlangıç README 
 
 ### CI ortamı düzeltmesi — 13.12.2026
 Exact head fb7e04df5cf503dd1f216dcabaa540f12c939661: Push 49095070011, PR 49095074183 toplam 2/4 başarı, iki specification job (151020082207,151020095109) başarısız. Loglarda bütün şartname ve HTML SHA256 denetimleri PASS; Playwright 1.57.0 kurulmuş, fakat ubuntu-latest 26.04 üzerinde `playwright install --with-deps chromium` desteklenmediğinden browser testleri başlamadı. Kök neden runner uyumu: specification job ubuntu-24.04'e sabitlendi, tüm 345 tarayıcı kontrolü/şartname ve Playwright sürümü aynen korunur; documents job değişmedi. Yeni head için Push/PR gerçek 4/4 beklenir, ara head başarısızlık kabul değildir. AC06 açık; 07 yok. Ortak Master v1.2, EKOSİSTEM-01/02, 48/80/11 ve D01–D24 korunur; sıradaki Kuyumcu 06/60.
+
+
+## 13.12.2026 — 06/80 yetkili v1.4 geliştirme dilimi
+
+### Yeniden doğrulanan taban
+
+| Kanıt | Exact SHA / koşum | Sonuç |
+|---|---|---|
+| Çalışma başı | `6eb74798d23559f04b5a14d486e42df7f5813b4c` | PR #1 / preparation/master-specification |
+| Push CI | [49095160341](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49095160341) | documents + specification 2/2; browser adımı başarılı |
+| PR CI | [49095164883](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49095164883) | documents + specification 2/2; browser adımı başarılı |
+| Main | `40d86ce296dc4c5813fc99bd7c0c268b901413bd` | Çalışma başında doğrulandı; yazma yetkisi yok |
+| Ortak master | v1.6 / Git blob `744d773df594cc4bf4267a53b4ebaeb5c97d5843` | Üç depoda aynı içerik |
+
+Geçmiş fb7e04d 2/4 runner uyumsuzluğu kaydı korunur. ubuntu-24.04 düzeltmesinden sonraki bu 4/4 yalnız `6eb7479` tabanını kanıtlar; yeni SHA'nın kabulü değildir.
+
+### Kaynak sürüm ve kapsam
+
+GitHub v1.2 `prototypes/session06/pazardayiz-v1.2.html` aynen korunur: blob `aede30e29934e80d01635028492b23bbdfa8c4b4`, SHA256 `5d4478a53ba9fe5124c36dbb6dc6a90579ee559904515abb6f11ff0ccd380540`. Önceki kişisel v1.3/384 kontrol dosyası erişilebilir depo/çalışma alanında bulunamadı. Yeni `prototypes/session06/pazardayiz-v1.4.html`, GitHub v1.2'den türetilmiş ayrı geliştirme sürümüdür; kurtarılmış eski v1.3 veya onun 384 kontrolü sayılmaz.
+
+E01 katılım yolları; E17 sınırlı yerel CSV/mapping/profil/önizleme/karantina; E11 sentetik cihaz ve mali belirsizlik; ayrı Merkez C01 merkezi kategori yetki sözleşmesi. R06-17–23 TEST-PLAN.md'de. Testler eski 345 kontrolü v1.2 ve v1.4 için ayrı çalıştırır; ek kontroller gerçek tarayıcıda 199/199 başarılıdır.
+
+### Bu yeni sürümün yerel doğrulanmış sonuçları / CI sınırı
+
+| Kontrol | Durum |
+|---|---|
+| v1.2 mevcut 345 tarayıcı regresyonu | PASS: 108 düzen + 180 alternatif durum + 57 işlevsel; HTML baytları korunmuş |
+| v1.4 mevcut 345 tarayıcı regresyonu | PASS: aynı 108 + 180 + 57; baseline assertion/check AST düğümleri tabanla aynı |
+| v1.4 yeni kapsam tarayıcı kontrolleri / sayı | PASS: 199 ek kontrol; 0 JS hatası ve 0 HTTP(S) isteği |
+| Yeni kapsam görsel inceleme | 390 px katılım/aktarım/merkez/cihaz ekranları incelendi; dört akışta kök yatay taşma yok; tam WCAG/görsel kabul değildir |
+| 48 Markdown / 80 oturum / F01–80 / AC01–80 şartname denetimi | PASS: mevcut check_specification.py, test gevşetilmedi |
+| Yeni commit SHA ve exact-head Push/PR CI | Commit sonrası doğrulanacak; henüz yeni SHA için CI başarısı iddiası yok |
+
+Yerel sonuç GitHub Actions kabulü değildir. Yeni commit sonrasında Push/PR koşumları ve adım logları exact head ile doğrulanır; o SHA’nın sonucu ayrıca kaydedilir. Prototipteki sentetik veri/durum kontrolü gerçek API yetkisi, veri güvenliği, tam migration, native uygulama, sağlayıcı/cihaz/hukuk/pilot/üretim kabulünü kapatmaz. AC06 genel kabulü OPEN, 07 başlamadı; sonraki üçlü dilim Kuyumcu 06/60. D01–D24, 11 sektör, konsept 2, 48/80, 163 ana oturum ve 867 tahmini toplam program korunur.
+
+### Sürüm, çalışma ortamı ve ek kontrol dağılımı
+
+Test edilen v1.4 SHA256: `a240f98e9602d8e9574d2a58d5688e8671ec00c38aaf6bceeca4dbf99a3106f1`. Yerel gerçek tarayıcı Chromium `143.0.7499.0`, geçici çalışma ortamındaki sürümü sabitlenmiş `@sparticuz/chromium@143.0.4` paketi; Python Playwright `1.57.0`, standart launch parametreleri. CI, ubuntu-24.04 ve Playwright 1.57.0’ın kendi Chromium `143.0.7499.4` kurulumunu kullanmaya devam eder; yerel ve CI tarayıcısının patch sürümü aynı gösterilmez. Geçici yerel tarayıcı paketi uygulama bağımlılığı değildir.
+
+| Ek kontrol grubu | Başarılı kontrol |
+|---|---:|
+| Kategori sihirbazı | 31 |
+| Mali durum | 13 |
+| Donanım | 33 |
+| Düzen | 20 |
+| Alan eşleme | 4 |
+| Veri geçişi önizlemesi | 27 |
+| Dosya akışı | 4 |
+| Negatif senaryolar | 29 |
+| Katılım yolları | 11 |
+| Özel veri görünürlüğü | 20 |
+| JS/network çalışma denetimi | 2 |
+| Alternatif durumlar | 5 |
+| Toplam | 199 |
+
+Yeni v1.4 toplamı 345 + 199 = 544 gerçek tarayıcı kontrolü. Değişmeyen v1.2’nin ayrı 345 regresyonuyla bu dilimde 889 kontrol yürütüldü; bu sayı 889 farklı yeni özellik veya üretim kabulü değildir. Baseline dosyasına yalnız seçilebilir HTML yolu/tarayıcı yürütülebilir dosyası desteği eklendi; 37 mevcut assertion/check AST düğümü taban `6eb7479` ile aynı, tüm 345 koşum şartı korunur. Test edilmiş aynı v1.4 baytları üzerinde baseline ve ek testler geçti.
+
+### Bulunan hatalar ve kök neden düzeltmeleri
+
+Boş CSV satırlarının kayıt sayımından sessiz düşmesi giderildi; kayıt/karantina sayımı tutarlı tutuldu. Eksi işaretiyle başlayan formül benzeri CSV içerikleri ve sır alanı başlıklarının alternatif adları güvenli ret kapsamına alındı. Merkezi kategori ve cihaz işlemlerinin yalnız görsel buton durumuna güvenmesi yerine olay işleyicileri yetki/durum sınırını yeniden doğrular. Mali sorgu, daha önce tüketilmiş tekrar işlem hakkını sıfırlamaz. Asenkron dosya okumasında değişen veri/kapsamın eski onay veya geç dönen sonuçla uygulanması engellendi. İlgili negatif testler korunup genişletildi; başarısızlıkları geçirmek için assertion veya kabul kapısı gevşetilmedi.
+
+KodPazar PR #8 `008b7a00e7b86dc3d5d8e32f707cef1b13cb1307`, PR #9 `19d61eb35d3e5e9eea6a50d604cc24f65b973cc5` ve Kuyumcu PR #1 `5d8b6ceb76550bfa1da3e38a2a751cb5768898ae` salt okunur yeniden incelendi. Core Push 49101787644 / PR 49101791558 36/36, Hub Push 49034985220 / PR 49034988555 36/36, Kuyumcu Push spec 49101213450 + teknik Push 49101213451 + PR spec 49101217254 4/4 gerçek job. Kuyumcu teknik logları MariaDB 154 PASS/154 farklı, Windows 111 PASS/45 farklı; üretim kabulü değil. Bu depolara yazılmadı; yeni Pazardayız SHA’sına bu sonuçlar aktarılmaz.
