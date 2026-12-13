@@ -1,0 +1,2047 @@
+{
+  "version": "0.3",
+  "status": "P07 design only; v0.1 and v0.2 preserved; no production DDL/API",
+  "baseline": "efb9e00caf9adea1e5373409cb617b597fa87fc0",
+  "entities": [
+    {
+      "name": "platform_admin",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "admin_session",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "admin_mfa",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "customer",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "customer_session",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "customer_mfa",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "owner",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "owner_session",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "owner_mfa",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "personnel",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "personnel_session",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "personnel_mfa",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "tenant",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "branch",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "warehouse",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "store",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "device",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "role",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "permission",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "role_grant",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "seller_application",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "verification_document",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "seller_contract",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "activity_profile",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "entitlement",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "device_lease",
+      "module": "identity",
+      "zone": "identity",
+      "owner": "P11–14/21–22/32",
+      "risk": "Separate principals/cookies; tenant+subject/branch/device grant; never infer membership from VKN; scope and expiry."
+    },
+    {
+      "name": "category_projection",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "attribute_projection",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "value_projection",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "brand_projection",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "category_attribute",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "local_category_presentation",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "canonical_product",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "canonical_variant",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "variant_attribute",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "product_identity_evidence",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "product_request",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "moderation_case",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "media_asset",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "variant_media",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "local_sku",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "sector_field_definition",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "sector_field_value",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "unit_conversion",
+      "module": "catalog",
+      "zone": "catalog",
+      "owner": "P17–24/26–30/53–54",
+      "risk": "Central IDs target-scoped; immutable version; local SEO separate; canonical identity independent of GTIN; local SKU not publish permission."
+    },
+    {
+      "name": "stock_authority",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "stock_pool",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "stock_allocation",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "stock_reservation",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "stock_movement",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "serial_item",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "lot",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "stock_location",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "stock_count",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "stock_count_line",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "stock_transfer",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "stock_transfer_line",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "lease_close_receipt",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "stock_reconciliation",
+      "module": "inventory",
+      "zone": "erp_private",
+      "owner": "P40/51–56/57–58",
+      "risk": "Tenant+pool+epoch; writer choice; serial/IMEI unique by tenant; lot SKT/TETT separate; quantity exact, no overlapping allocations."
+    },
+    {
+      "name": "seller_public",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "offer",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "offer_publication",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "offer_price_history",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "buy_box_projection",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "cart",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "cart_line",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "checkout",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "order_header",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "suborder",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "order_line",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "order_status_event",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "shipment",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "shipment_line",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "delivery_proof",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "return_case",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "return_line",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "dispute",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "review",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "question",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "customer_address",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "favorite",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "store_follow",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "price_alert",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "stock_alert",
+      "module": "commerce",
+      "zone": "marketplace",
+      "owner": "P19–20/23/29–36/39–44",
+      "risk": "Offer tenant/store/approved variant, all ingress same publication authority; customer owns cart/order; cross-seller checkout and same-order lines; no private ERP access."
+    },
+    {
+      "name": "platform_payment_connection_ref",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "payment_intent",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "payment_attempt",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "payment_event",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "payment_allocation",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "refund",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "chargeback",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "tariff_projection",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "tariff_snapshot",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "commission_entry",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "settlement",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "settlement_line",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "ledger_account",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "journal",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "journal_entry",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "reconciliation_case",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "tax_policy",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "fee_policy",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "price_quote",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "comparison_evidence",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "channel_price_intent",
+      "module": "finance",
+      "zone": "marketplace",
+      "owner": "P37–38/45–48/70",
+      "risk": "Provider+connection+event unique; captured intent global cap; original snapshot immutable; ledger reversal; exact decimals, D22 cap/conditional target, D23 manual, D24 exact public matches."
+    },
+    {
+      "name": "purchase_order",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "purchase_line",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "goods_receipt",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "goods_receipt_line",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "private_customer",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "private_supplier",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "party_account",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "private_sale",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "private_sale_line",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "private_return",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "private_journal",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "private_journal_entry",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "cash_register",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "cash_shift",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "cash_entry",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "bank_ref",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "bank_entry",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "expense",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "income",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "cost_snapshot",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "loyalty_entry",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "personnel_shift",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "personnel_incentive",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "fiscal_document",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "fiscal_inquiry",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "equipment",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "device_test_evidence",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "archive_manifest",
+      "module": "erp",
+      "zone": "erp_private",
+      "owner": "P49–64",
+      "risk": "Private physical and external operations never create marketplace commission. Supplier/customer/amount/cost/HR private; fiscal unknown blocks retry; local read-only archive."
+    },
+    {
+      "name": "binding",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "connection_ref",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "capability_grant",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "source_profile",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "source_instance",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "source_grant",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "import_manifest",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "import_preview",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "import_approval",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "import_row",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "import_identity",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "import_receipt",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "import_checkpoint",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "cutover_receipt",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "inbox_event",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "outbox_event",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "queue_job",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "sync_cursor",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "channel_route",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "channel_receipt",
+      "module": "integration",
+      "zone": "integration",
+      "owner": "P13/15/24/49–52/65–68",
+      "risk": "No provider secret; source/read/export/import/sync rights independent of method; verified context and signed evidence; row+receipt+cursor same transaction; controlled single writer cutover."
+    },
+    {
+      "name": "cms_page",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "cms_menu",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "banner",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "collection",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "campaign",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "coupon",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "ad_placement",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "seo_policy",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "url_redirect",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "sitemap_manifest",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "merchant_status",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "organic_metric",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "analytics_consent",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "notification_preference",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "notification",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "share_card",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "search_projection",
+      "module": "experience",
+      "zone": "marketplace",
+      "owner": "P25–34/69–74",
+      "risk": "No automatic external price match; eligible public projections, consent and redaction; local SEO not overwritten."
+    },
+    {
+      "name": "audit_event",
+      "module": "operations",
+      "zone": "ops",
+      "owner": "P10/14–16/63/75–80",
+      "risk": "Redacted support, no shell; separate keys/backup; consent & retention; restore cannot revive revoked permissions."
+    },
+    {
+      "name": "diagnostic_event",
+      "module": "operations",
+      "zone": "ops",
+      "owner": "P10/14–16/63/75–80",
+      "risk": "Redacted support, no shell; separate keys/backup; consent & retention; restore cannot revive revoked permissions."
+    },
+    {
+      "name": "support_grant",
+      "module": "operations",
+      "zone": "ops",
+      "owner": "P10/14–16/63/75–80",
+      "risk": "Redacted support, no shell; separate keys/backup; consent & retention; restore cannot revive revoked permissions."
+    },
+    {
+      "name": "support_audit",
+      "module": "operations",
+      "zone": "ops",
+      "owner": "P10/14–16/63/75–80",
+      "risk": "Redacted support, no shell; separate keys/backup; consent & retention; restore cannot revive revoked permissions."
+    },
+    {
+      "name": "release_manifest",
+      "module": "operations",
+      "zone": "ops",
+      "owner": "P10/14–16/63/75–80",
+      "risk": "Redacted support, no shell; separate keys/backup; consent & retention; restore cannot revive revoked permissions."
+    },
+    {
+      "name": "backup_manifest",
+      "module": "operations",
+      "zone": "ops",
+      "owner": "P10/14–16/63/75–80",
+      "risk": "Redacted support, no shell; separate keys/backup; consent & retention; restore cannot revive revoked permissions."
+    },
+    {
+      "name": "restore_case",
+      "module": "operations",
+      "zone": "ops",
+      "owner": "P10/14–16/63/75–80",
+      "risk": "Redacted support, no shell; separate keys/backup; consent & retention; restore cannot revive revoked permissions."
+    },
+    {
+      "name": "retention_policy",
+      "module": "operations",
+      "zone": "ops",
+      "owner": "P10/14–16/63/75–80",
+      "risk": "Redacted support, no shell; separate keys/backup; consent & retention; restore cannot revive revoked permissions."
+    },
+    {
+      "name": "legal_hold",
+      "module": "operations",
+      "zone": "ops",
+      "owner": "P10/14–16/63/75–80",
+      "risk": "Redacted support, no shell; separate keys/backup; consent & retention; restore cannot revive revoked permissions."
+    },
+    {
+      "name": "privacy_request",
+      "module": "operations",
+      "zone": "ops",
+      "owner": "P10/14–16/63/75–80",
+      "risk": "Redacted support, no shell; separate keys/backup; consent & retention; restore cannot revive revoked permissions."
+    },
+    {
+      "name": "incident",
+      "module": "operations",
+      "zone": "ops",
+      "owner": "P10/14–16/63/75–80",
+      "risk": "Redacted support, no shell; separate keys/backup; consent & retention; restore cannot revive revoked permissions."
+    },
+    {
+      "name": "health_metric",
+      "module": "operations",
+      "zone": "ops",
+      "owner": "P10/14–16/63/75–80",
+      "risk": "Redacted support, no shell; separate keys/backup; consent & retention; restore cannot revive revoked permissions."
+    }
+  ],
+  "relations": [
+    {
+      "child": "branch",
+      "parent": "tenant",
+      "key": "tenant_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "warehouse",
+      "parent": "branch",
+      "key": "tenant_id,branch_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "store",
+      "parent": "tenant",
+      "key": "tenant_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "device",
+      "parent": "branch",
+      "key": "tenant_id,branch_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "personnel",
+      "parent": "tenant",
+      "key": "tenant_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "owner",
+      "parent": "tenant",
+      "key": "tenant_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "role_grant",
+      "parent": "role",
+      "key": "tenant_id,role_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "category_projection",
+      "parent": "category_projection",
+      "key": "target,parent_central_id",
+      "kind": "logical_relation",
+      "child_zone": "catalog",
+      "parent_zone": "catalog"
+    },
+    {
+      "child": "value_projection",
+      "parent": "attribute_projection",
+      "key": "target,attribute_id",
+      "kind": "logical_relation",
+      "child_zone": "catalog",
+      "parent_zone": "catalog"
+    },
+    {
+      "child": "category_attribute",
+      "parent": "category_projection",
+      "key": "target,category_id",
+      "kind": "logical_relation",
+      "child_zone": "catalog",
+      "parent_zone": "catalog"
+    },
+    {
+      "child": "local_category_presentation",
+      "parent": "category_projection",
+      "key": "target,category_id",
+      "kind": "logical_relation",
+      "child_zone": "catalog",
+      "parent_zone": "catalog"
+    },
+    {
+      "child": "canonical_variant",
+      "parent": "canonical_product",
+      "key": "product_id",
+      "kind": "logical_relation",
+      "child_zone": "catalog",
+      "parent_zone": "catalog"
+    },
+    {
+      "child": "variant_attribute",
+      "parent": "canonical_variant",
+      "key": "variant_id",
+      "kind": "logical_relation",
+      "child_zone": "catalog",
+      "parent_zone": "catalog"
+    },
+    {
+      "child": "local_sku",
+      "parent": "canonical_variant",
+      "key": "variant_id (nullable until approved)",
+      "kind": "logical_relation",
+      "child_zone": "catalog",
+      "parent_zone": "catalog"
+    },
+    {
+      "child": "stock_pool",
+      "parent": "stock_authority",
+      "key": "tenant_id,scope_id,epoch",
+      "kind": "logical_relation",
+      "child_zone": "erp_private",
+      "parent_zone": "erp_private"
+    },
+    {
+      "child": "stock_allocation",
+      "parent": "stock_pool",
+      "key": "tenant_id,pool_id,epoch",
+      "kind": "logical_relation",
+      "child_zone": "erp_private",
+      "parent_zone": "erp_private"
+    },
+    {
+      "child": "stock_reservation",
+      "parent": "stock_allocation",
+      "key": "tenant_id,allocation_id,epoch",
+      "kind": "logical_relation",
+      "child_zone": "erp_private",
+      "parent_zone": "erp_private"
+    },
+    {
+      "child": "stock_movement",
+      "parent": "stock_pool",
+      "key": "tenant_id,pool_id",
+      "kind": "logical_relation",
+      "child_zone": "erp_private",
+      "parent_zone": "erp_private"
+    },
+    {
+      "child": "serial_item",
+      "parent": "stock_pool",
+      "key": "tenant_id,pool_id",
+      "kind": "logical_relation",
+      "child_zone": "erp_private",
+      "parent_zone": "erp_private"
+    },
+    {
+      "child": "offer",
+      "parent": "store",
+      "key": "tenant_id,store_id",
+      "kind": "verified_reference",
+      "child_zone": "marketplace",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "offer",
+      "parent": "canonical_variant",
+      "key": "variant_id",
+      "kind": "verified_reference",
+      "child_zone": "marketplace",
+      "parent_zone": "catalog"
+    },
+    {
+      "child": "offer_publication",
+      "parent": "offer",
+      "key": "tenant_id,offer_id",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "cart_line",
+      "parent": "cart",
+      "key": "customer_id,cart_id",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "checkout",
+      "parent": "cart",
+      "key": "customer_id,cart_id",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "order_header",
+      "parent": "checkout",
+      "key": "customer_id,checkout_id",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "suborder",
+      "parent": "order_header",
+      "key": "order_id",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "order_line",
+      "parent": "suborder",
+      "key": "tenant_id,suborder_id,order_id",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "shipment_line",
+      "parent": "order_line",
+      "key": "tenant_id,order_id,line_id",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "return_line",
+      "parent": "order_line",
+      "key": "tenant_id,order_id,line_id",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "payment_intent",
+      "parent": "checkout",
+      "key": "checkout_id,currency",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "payment_attempt",
+      "parent": "payment_intent",
+      "key": "intent_id",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "payment_event",
+      "parent": "payment_attempt",
+      "key": "provider,connection,attempt_id",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "payment_allocation",
+      "parent": "suborder",
+      "key": "tenant_id,order_id,suborder_id",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "payment_allocation",
+      "parent": "payment_intent",
+      "key": "intent_id,checkout_id,currency",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "refund",
+      "parent": "payment_allocation",
+      "key": "tenant_id,allocation_id,currency",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "tariff_projection",
+      "parent": "category_projection",
+      "key": "target,category_id",
+      "kind": "verified_reference",
+      "child_zone": "marketplace",
+      "parent_zone": "catalog"
+    },
+    {
+      "child": "tariff_snapshot",
+      "parent": "order_line",
+      "key": "tenant_id,order_id,line_id",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "tariff_snapshot",
+      "parent": "tariff_projection",
+      "key": "target,source_category_id,tariff_version",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "journal_entry",
+      "parent": "journal",
+      "key": "journal_id,currency",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "private_sale_line",
+      "parent": "private_sale",
+      "key": "tenant_id,sale_id",
+      "kind": "logical_relation",
+      "child_zone": "erp_private",
+      "parent_zone": "erp_private"
+    },
+    {
+      "child": "private_journal_entry",
+      "parent": "private_journal",
+      "key": "tenant_id,journal_id,currency",
+      "kind": "logical_relation",
+      "child_zone": "erp_private",
+      "parent_zone": "erp_private"
+    },
+    {
+      "child": "fiscal_inquiry",
+      "parent": "fiscal_document",
+      "key": "tenant_id,device_id,operation_id",
+      "kind": "logical_relation",
+      "child_zone": "erp_private",
+      "parent_zone": "erp_private"
+    },
+    {
+      "child": "source_grant",
+      "parent": "source_instance",
+      "key": "tenant_id,source_instance_id",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "import_manifest",
+      "parent": "source_grant",
+      "key": "tenant_id,grant_id,revision,source_instance_id",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "import_preview",
+      "parent": "import_manifest",
+      "key": "tenant_id,manifest_id,digest",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "import_approval",
+      "parent": "import_preview",
+      "key": "tenant_id,preview_id,digest",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "import_row",
+      "parent": "import_manifest",
+      "key": "tenant_id,manifest_id",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "import_receipt",
+      "parent": "import_row",
+      "key": "tenant_id,manifest_id,row_no",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "import_checkpoint",
+      "parent": "import_manifest",
+      "key": "tenant_id,manifest_id",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "cutover_receipt",
+      "parent": "stock_authority",
+      "key": "tenant_id,scope_id,old_epoch",
+      "kind": "verified_reference",
+      "child_zone": "integration",
+      "parent_zone": "erp_private"
+    },
+    {
+      "child": "connection_ref",
+      "parent": "binding",
+      "key": "tenant_id,binding_id",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "channel_route",
+      "parent": "connection_ref",
+      "key": "tenant_id,connection_id",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "channel_receipt",
+      "parent": "channel_route",
+      "key": "tenant_id,route_id",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "admin_session",
+      "parent": "platform_admin",
+      "key": "admin_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "admin_mfa",
+      "parent": "platform_admin",
+      "key": "admin_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "customer_session",
+      "parent": "customer",
+      "key": "customer_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "customer_mfa",
+      "parent": "customer",
+      "key": "customer_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "owner_session",
+      "parent": "owner",
+      "key": "tenant_id,owner_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "owner_mfa",
+      "parent": "owner",
+      "key": "tenant_id,owner_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "personnel_session",
+      "parent": "personnel",
+      "key": "tenant_id,personnel_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "personnel_mfa",
+      "parent": "personnel",
+      "key": "tenant_id,personnel_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "device_lease",
+      "parent": "device",
+      "key": "tenant_id,branch_id,device_id",
+      "kind": "logical_relation",
+      "child_zone": "identity",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "stock_allocation",
+      "parent": "device_lease",
+      "key": "tenant_id,device_id,lease_id,epoch",
+      "kind": "verified_reference",
+      "child_zone": "erp_private",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "stock_reservation",
+      "parent": "order_line",
+      "key": "tenant_id,order_id,line_id",
+      "kind": "verified_reference",
+      "child_zone": "erp_private",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "offer_publication",
+      "parent": "stock_allocation",
+      "key": "tenant_id,store_id,target,allocation_id,epoch",
+      "kind": "verified_reference",
+      "child_zone": "marketplace",
+      "parent_zone": "erp_private"
+    },
+    {
+      "child": "payment_attempt",
+      "parent": "platform_payment_connection_ref",
+      "key": "provider,platform_connection_id",
+      "kind": "logical_relation",
+      "child_zone": "marketplace",
+      "parent_zone": "marketplace"
+    },
+    {
+      "child": "source_instance",
+      "parent": "source_profile",
+      "key": "profile_id,profile_version",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "source_grant",
+      "parent": "store",
+      "key": "tenant_id,store_id",
+      "kind": "verified_reference",
+      "child_zone": "integration",
+      "parent_zone": "identity"
+    },
+    {
+      "child": "import_identity",
+      "parent": "source_instance",
+      "key": "tenant_id,store_id,source_instance_id",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "import_row",
+      "parent": "import_identity",
+      "key": "tenant_id,store_id,source_instance_id,data_group,source_key",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "capability_grant",
+      "parent": "binding",
+      "key": "tenant_id,binding_id",
+      "kind": "logical_relation",
+      "child_zone": "integration",
+      "parent_zone": "integration"
+    },
+    {
+      "child": "fiscal_inquiry",
+      "parent": "equipment",
+      "key": "tenant_id,device_id,equipment_id",
+      "kind": "logical_relation",
+      "child_zone": "erp_private",
+      "parent_zone": "erp_private"
+    },
+    {
+      "child": "support_audit",
+      "parent": "support_grant",
+      "key": "tenant_id,grant_id",
+      "kind": "logical_relation",
+      "child_zone": "ops",
+      "parent_zone": "ops"
+    }
+  ],
+  "source_kinds": {
+    "own_erp": "pazardayiz_erp",
+    "web_integration": "kodpazar_stock",
+    "external_erp": "source_erp"
+  },
+  "methods": [
+    "api_continuous",
+    "api_once",
+    "file_once",
+    "db_once"
+  ],
+  "rights": [
+    "source_read",
+    "source_export",
+    "source_import",
+    "source_sync"
+  ],
+  "grant_fields": [
+    "app",
+    "sector",
+    "tenant",
+    "actor",
+    "store",
+    "device",
+    "connection",
+    "target",
+    "source_kind",
+    "source_instance",
+    "source_version",
+    "method",
+    "right",
+    "data_group",
+    "revision",
+    "expires",
+    "active"
+  ],
+  "stable_source_identity": [
+    "tenant",
+    "store",
+    "source_instance",
+    "data_group",
+    "source_key"
+  ],
+  "event_scope": [
+    "app",
+    "tenant",
+    "connection",
+    "target",
+    "stream"
+  ],
+  "event_identity": [
+    "event_id",
+    "idempotency_key",
+    "payload_digest",
+    "sequence"
+  ],
+  "operations": [
+    {
+      "id": "catalog.projection",
+      "principal": "hub_service",
+      "input": "target category/version, schema and digest",
+      "rule": "monotonic accepted version; full ancestors; local SEO unaffected",
+      "owner": "P17–18/65"
+    },
+    {
+      "id": "channel.publish",
+      "principal": "verified_channel_route",
+      "input": "approved canonical variant, target, offer, manual price, approval digest",
+      "rule": "same publish service; own_erp or verified authorized web/external source via Hub; no direct ERP API",
+      "owner": "P20/53/65–67"
+    },
+    {
+      "id": "stock.allocate",
+      "principal": "stock_writer",
+      "input": "tenant/scope/pool/epoch, qty, unit, target, device",
+      "rule": "lock pool, aggregate cap and unique allocation; no foreign writer",
+      "owner": "P40/52"
+    },
+    {
+      "id": "stock.reserve",
+      "principal": "verified_order_route",
+      "input": "allocation, order line, epoch, qty",
+      "rule": "same target; bounded cap; idempotent",
+      "owner": "P38–40/52"
+    },
+    {
+      "id": "stock.close",
+      "principal": "stock_writer",
+      "input": "lease, epoch, signed close, cursor/digest, reconciliation",
+      "rule": "expiry alone does not release; no stale replay",
+      "owner": "P52/67"
+    },
+    {
+      "id": "payment.start",
+      "principal": "customer",
+      "input": "checkout, amount, currency, idempotency",
+      "rule": "authorized platform account, hosted/token, unknown blocks new capture",
+      "owner": "P37–38"
+    },
+    {
+      "id": "payment.event",
+      "principal": "hub_service",
+      "input": "provider/connection/attempt/event, signed digest, amount/currency",
+      "rule": "verify scope; global captured cap; atomic journal/outbox",
+      "owner": "P38/46–48/68"
+    },
+    {
+      "id": "payment.refund",
+      "principal": "authorized_order_actor",
+      "input": "allocation, original line, amount, evidence",
+      "rule": "same order/currency cap, reversal, uncertain outcome query",
+      "owner": "P43–48"
+    },
+    {
+      "id": "tariff.projection",
+      "principal": "hub_service",
+      "input": "target/category/version/effective interval, inherited flag, tax rounding evidence",
+      "rule": "one effective version; missing/overlap deny; own PZ cap",
+      "owner": "P45–48/65"
+    },
+    {
+      "id": "tariff.quote",
+      "principal": "verified_seller",
+      "input": "offer/target, independent price, current tariff and cost permissions",
+      "rule": "no auto price; no claim of exact amount if stale",
+      "owner": "P45/53/67"
+    },
+    {
+      "id": "migration.preview",
+      "principal": "verified_source_grant",
+      "input": "source instance/version, method, rights, manifest and row digest",
+      "rule": "read only; no target row on quarantine; no source secrets",
+      "owner": "P24/49–52/66"
+    },
+    {
+      "id": "migration.approve",
+      "principal": "owner",
+      "input": "exact preview digest and current grant revision",
+      "rule": "explicit approval; changed scope/digest invalidates",
+      "owner": "P49–52"
+    },
+    {
+      "id": "migration.apply",
+      "principal": "authorized_import_worker",
+      "input": "approved digest, row namespace, checkpoint, epoch",
+      "rule": "atomic row/receipt/checkpoint, history no new side effect",
+      "owner": "P49–52"
+    },
+    {
+      "id": "migration.cutover",
+      "principal": "stock_writer_owner",
+      "input": "old writer/epoch, freeze, final delta, outstanding reconciliation and approval",
+      "rule": "one atomic new epoch; no double writer",
+      "owner": "P52/67"
+    },
+    {
+      "id": "fiscal.query",
+      "principal": "authorized_local_device",
+      "input": "original operation/device/amount, outcome",
+      "rule": "unknown remains pending; authenticated definitive failure required to retry",
+      "owner": "P58/64/78"
+    },
+    {
+      "id": "archive.read_export",
+      "principal": "local_archive_reader",
+      "input": "local principal, scope, retention",
+      "rule": "no Hub/license dependency; no business mutation",
+      "owner": "P63/64"
+    },
+    {
+      "id": "support.consent",
+      "principal": "local_owner",
+      "input": "scope, principal, expiry, visible revoke",
+      "rule": "no shell/unattended or secret export",
+      "owner": "P63/75"
+    }
+  ],
+  "rules": {
+    "cross_zone": "verified reference, never foreign DB FK or direct SQL",
+    "source_sync": "api_continuous AND explicit source_sync right",
+    "identity": "source version is grant/preview scope, not identity; same digest replay no new effect; quarantine cannot auto-promote",
+    "event": "strict stream sequence, gap pending no effect; atomic receipt/effect/outbox/cursor",
+    "tariff": "explicit inheritance, one effective approved interval, PZ cap 800 bps before VAT",
+    "refund": "pending plus confirmed against original scoped allocation and currency",
+    "fiscal": "authenticated definitive failure, exact device/operation/amount, one-use proof",
+    "cutover": "freeze old writer, current approval, no unresolved quarantine/open operations, reconcile before epoch advance"
+  }
+}

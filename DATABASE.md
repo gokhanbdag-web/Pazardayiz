@@ -1,0 +1,9 @@
+# Mantıksal veri modeli
+
+Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış kabul yapılmadı.
+
+Tablo adları ve migration taslağı 07–10: admin/customer/owner/personnel ayrı kimlikler ve oturumlar; tenant/branch/warehouse/device/grants; global category/attribute/value/brand; product/variant/offer/media; stock pool/movement/allocation/reservation; cart/order/suborder/line/shipment/return; payment attempt/refund/settlement/ledger; CRM/cari/kasa/banka/private cost; provider binding ref/outbox/inbox/audit. Tenant-consistent composite FK ve unique idempotency; transaction ve row lock, indeks, decimal, immutable ledger/history. Ayrı veri sınırları, en az DB yetkisi, backup ve restore. Fiziksel veriler admin sorgusuna girmez. Gerçek SQL/migration henüz yok.
+
+
+## Güncel 001/852 — P07/80, Master v1.7 / 13.12.2026
+Excel 852 benzersiz ID ve ilk 12 sıra doğrulandı; üç master aynı blob 586aad1768c448fe0290c40896836930207ba3f1, [plan özeti](https://github.com/gokhanbdag-web/Pazardayiz/blob/docs/ecosystem-master-prompt/ECOSYSTEM-COMPLETION-PLAN.md) a006f53dd510c330bc1173154c3f90a0e9b6cf5e. AC06 head 18da02f3... kabul, 4/4 ve 1624 prototip kontrolü korunur. Core e69573bd 35/36 (Chromium paket sunucusu 403), Hub 19d61eb3 0/8, Kuyumcu b8c0456c 4/4/K06 açık. P07 tasarım başladı: [mimari/ERD/API/otorite ve DLT01–06 fark matrisi](contracts/07-ARCHITECTURE-BOUNDARIES.md), SQLite ilişki fixture ve 10 Python test metodu (CI bekleniyor). Bunlar üretim API/Hub/DB/cihaz kabulü değildir; I01 tam izlenebilirlik, tam ERD/tehdit review, gerçek wire/transaction ve yeni exact-head 4/4 açık. AC07 açık, P08 başlamadı. Kabul edilen 25 tarihsel, yeni paket 0/852. D01–D24, 11 sektör, konsept2, D17 default OFF ve eski testler korunur. Core/Hub kaynak kodu değişmedi. Yalnız üç ortak docs dalı ve Pazardayız çalışma dalı; main/merge/deploy/force yok.
