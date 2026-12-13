@@ -1,6 +1,6 @@
 # Kalıcı proje hafızası
 
-> **Güncel durum — 13.12.2026:** 01–05/80 kabulü korunur. v1.4 yerel kod/test dilimi tamam: yeni sürüm 544/544, korunmuş v1.2 345/345; yeni commit ve exact-head Push/PR CI commit sonrası doğrulanacak. AC06 genel kabulü OPEN, 07 başlamadı; sonraki üçlü dilim Kuyumcu 06/60. Aşağıdaki eski durumlar tarihsel; en sondaki v1.4 kaydı ve TEST-RESULTS.md güncel kanıtı esas alınır.
+> **Güncel durum — 13.12.2026:** 01–05/80 kabulü korunur. v1.4 uygulama commit’i `3d84b0b` için gerçek Push/PR CI 4/4 ve yeni sürüm 544/544, korunmuş v1.2 345/345 doğrulandı. Bu kanıt kaydı commit’inin güncel head CI’sı ayrıca kontrol edilir. AC06 genel kabulü OPEN, 07 başlamadı; sonraki üçlü dilim Kuyumcu 06/60. Aşağıdaki eski durumlar tarihsel; en sondaki v1.4 kaydı ve TEST-RESULTS.md güncel kanıtı esas alınır.
 
 Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış kabul yapılmadı.
 
@@ -55,3 +55,14 @@ Yerel gerçek Chromium testleri PASS: v1.2 345/345, v1.4 345/345 korunmuş regre
 D01–D24, 48 Markdown, 11 sektör, konsept 2, 80 Pazardayız oturumu, 163 ana oturum, 867 tahmini toplam program korunur. §14 üç katılım yolu eski yalnız kendi ERP kaynak kısıtının güncel istisnasıdır; özel ERP verisi yerel, tek Hub/tek stok yazarı, D17 default OFF ve D21 bağımsız arşiv değişmez. Üçlü sıradaki dilim Kuyumcu 06/60, sonra açık KodPazar Core 15/15. Yalnız Pazardayız çalışma dalına yazma yetkisi; main merge, deploy, force push, diğer depo değişikliği, canlı aktivasyon veya ücretli işlem yok.
 
 Yerel v1.4 SHA256 `a240f98e9602d8e9574d2a58d5688e8671ec00c38aaf6bceeca4dbf99a3106f1`; Chromium 143.0.7499.0 / Playwright 1.57.0 ile 544/544. CI kendi Chromium 143.0.7499.4 sürümüyle ayrıca doğrulanır. CSV boş satır/karantina, formül/sır başlığı negatifleri, merkez/cihaz olay işleyicisi yetki-durum kontrolleri, mali sorguyla tüketilmiş tekrar hakkının yeniden açılması ve asenkron dosya okumasında eski onay yarışı kök nedeninden giderildi; kanıt dağılımı TEST-RESULTS.md.
+
+
+## 13.12.2026 — v1.4 uygulama commit’i için gerçek CI kanıtı
+
+Uygulama commit’i [`3d84b0b250be02c4e8448177a123f78e08ad996b`](https://github.com/gokhanbdag-web/Pazardayiz/commit/3d84b0b250be02c4e8448177a123f78e08ad996b), dal `preparation/master-specification`, PR #1. [Push 49111147037](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49111147037) documents + specification **2/2**, [PR 49111151700](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49111151700) documents + specification **2/2**: toplam **4/4 gerçek job**, bütün job adımları success. İki run’ın `head_sha` alanı ve checkout sonrası `git rev-parse HEAD` çıktısı aynı exact SHA ile doğrulandı; PR merge adayı yanlışlıkla head yerine test edilmedi.
+
+GitHub Chromium **143.0.7499.4** / Playwright **1.57.0** ile her iki specification job’ında korunmuş v1.2 **345/345**, v1.4 baseline **345/345** ve ek **199/199** geçti. v1.4 toplam **544/544**; 0 JS hatası ve 0 HTTP(S) isteği. Loglardaki v1.4 SHA256 `a240f98e9602d8e9574d2a58d5688e8671ec00c38aaf6bceeca4dbf99a3106f1`, yerelde test edilen dosyayla aynı. v1.2 SHA256 `5d4478a53ba9fe5124c36dbb6dc6a90579ee559904515abb6f11ff0ccd380540` değişmedi. Push specification job `151070972793`, PR specification job `151070986717`; ham loglar doğrudan okundu.
+
+Bu kayıt, CI tamamlandıktan sonra yapılan yalnız hafıza/devir belgesi güncellemesidir ve kendi yeni commit SHA’sını oluşturur. Yukarıdaki başarı yalnız uygulama commit’ine aittir; bu kaydı içeren güncel PR head’inin Push/PR koşumları ayrıca doğrulanır. Güncel head için [PR #1](https://github.com/gokhanbdag-web/Pazardayiz/pull/1) ve [Actions](https://github.com/gokhanbdag-web/Pazardayiz/actions) kayıtlarını yeniden oku; sonraki SHA’ya geçmiş başarıyı otomatik taşıma.
+
+Yetkili 06 prototip geliştirme dilimi kod ve gerçek tarayıcı/CI kanıtıyla tamamlandı. **AC06 genel kabulü OPEN**, 07 başlamadı. 48 Markdown, D01–D24, 11 sektör, konsept 2, 80 oturum, 163 ana oturum ve 867 tahmini program korunur. Gerçek büyük katalog/Hub/sağlayıcı/cihaz/hukuk/pilot/üretim, tüm ekranların ayrıntılı kabulü ve tam font/WCAG/native kapıları açık. Üçlü sırada sonraki proje **Kuyumcu 06/60**, ardından açık KodPazar Core 15/15. Main merge, deploy, force push, canlı veya ücretli işlem ve diğer depo değişikliği yapılmadı.

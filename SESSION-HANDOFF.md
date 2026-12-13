@@ -1,6 +1,6 @@
 # Oturum devir kaydı
 
-> **Güncel durum — 13.12.2026:** 01–05/80 kabulü korunur. v1.4 yerel kod/test dilimi tamam: yeni sürüm 544/544, korunmuş v1.2 345/345; yeni commit ve exact-head Push/PR CI commit sonrası doğrulanacak. AC06 genel kabulü OPEN, 07 başlamadı; sonraki üçlü dilim Kuyumcu 06/60. Aşağıdaki eski durumlar tarihsel; en sondaki v1.4 kaydı ve TEST-RESULTS.md güncel kanıtı esas alınır.
+> **Güncel durum — 13.12.2026:** 01–05/80 kabulü korunur. v1.4 uygulama commit’i `3d84b0b` için gerçek Push/PR CI 4/4 ve yeni sürüm 544/544, korunmuş v1.2 345/345 doğrulandı. Bu kanıt kaydı commit’inin güncel head CI’sı ayrıca kontrol edilir. AC06 genel kabulü OPEN, 07 başlamadı; sonraki üçlü dilim Kuyumcu 06/60. Aşağıdaki eski durumlar tarihsel; en sondaki v1.4 kaydı ve TEST-RESULTS.md güncel kanıtı esas alınır.
 
 01/80 ACCEPTED: aeefd50c8ef54789322ba2484107f5cba90d92ab 4/4. 02/80 ACCEPTED: 23ff73eb1416b293b7975664217694651ad740d9 4/4. 03/80 ACCEPTED: 9f51f67fde1ffd70433b7f7115558b38be9b1777 4/4. 04/80 ACCEPTED: 4f7e7a7754c6a593d495ac69ea418d6d6ca42e58 Push 49045543960, PR 49045545753, 4/4; ilk 6adb5f4 4/4 tarihsel. 05/80 PREPARED: W05-01–30/C05-01–10/R05-01–10; [PR #1 exact-head CI ve kapanış](https://github.com/gokhanbdag-web/Pazardayiz/pull/1) kabulü belirler. Yerel HTML prototip ve 150 DOM kontrolü, 3 mock state/5 durum; gerçek font, tam route/WCAG/production E2E ve gerçek cihaz/sağlayıcı/hukuk açık. 06–80 başlamadı. D01–D24, D17 default OFF, D22–D24 yalnız Pazardayız, 48 belge, 80 oturum, Public, D14, konsept 2 korunur. KodPazar/Kuyumcu değişmedi, Hub sözleşmesi ayrı. Main merge/üretim/dağıtım yok.
 
@@ -50,3 +50,14 @@ K01–K14, F01–F27, 95 rekabetçi madde (W01–21/B01–26/C01–30/D01–10/V
 
 Yalnız Kuyumcu çalışma dalına normal commit; main merge, deploy, force push, diğer proje/dal değişikliği, canlı katalog/sağlayıcı/cihaz aktivasyonu, ücretli işlem yasak. Oturum sonunda Kuyumcu kalıcı hafıza/handoff/TEST-RESULTS kayıtlarını gerçek SHA ve CI URL’leriyle güncelle, üç projenin gerçek kabul/açık iş/CI panelini göster ve yalnız sıradaki KodPazar açık Core15/15 için bütün kapsam ve yasakları taşıyan tek devam talimatı sun. Yeni oturuma ait kabul ve CI uydurma.
 ```
+
+
+## 13.12.2026 — v1.4 uygulama commit’i için gerçek CI kanıtı
+
+Uygulama commit’i [`3d84b0b250be02c4e8448177a123f78e08ad996b`](https://github.com/gokhanbdag-web/Pazardayiz/commit/3d84b0b250be02c4e8448177a123f78e08ad996b), dal `preparation/master-specification`, PR #1. [Push 49111147037](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49111147037) documents + specification **2/2**, [PR 49111151700](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49111151700) documents + specification **2/2**: toplam **4/4 gerçek job**, bütün job adımları success. İki run’ın `head_sha` alanı ve checkout sonrası `git rev-parse HEAD` çıktısı aynı exact SHA ile doğrulandı; PR merge adayı yanlışlıkla head yerine test edilmedi.
+
+GitHub Chromium **143.0.7499.4** / Playwright **1.57.0** ile her iki specification job’ında korunmuş v1.2 **345/345**, v1.4 baseline **345/345** ve ek **199/199** geçti. v1.4 toplam **544/544**; 0 JS hatası ve 0 HTTP(S) isteği. Loglardaki v1.4 SHA256 `a240f98e9602d8e9574d2a58d5688e8671ec00c38aaf6bceeca4dbf99a3106f1`, yerelde test edilen dosyayla aynı. v1.2 SHA256 `5d4478a53ba9fe5124c36dbb6dc6a90579ee559904515abb6f11ff0ccd380540` değişmedi. Push specification job `151070972793`, PR specification job `151070986717`; ham loglar doğrudan okundu.
+
+Bu kayıt, CI tamamlandıktan sonra yapılan yalnız hafıza/devir belgesi güncellemesidir ve kendi yeni commit SHA’sını oluşturur. Yukarıdaki başarı yalnız uygulama commit’ine aittir; bu kaydı içeren güncel PR head’inin Push/PR koşumları ayrıca doğrulanır. Güncel head için [PR #1](https://github.com/gokhanbdag-web/Pazardayiz/pull/1) ve [Actions](https://github.com/gokhanbdag-web/Pazardayiz/actions) kayıtlarını yeniden oku; sonraki SHA’ya geçmiş başarıyı otomatik taşıma.
+
+Yetkili 06 prototip geliştirme dilimi kod ve gerçek tarayıcı/CI kanıtıyla tamamlandı. **AC06 genel kabulü OPEN**, 07 başlamadı. 48 Markdown, D01–D24, 11 sektör, konsept 2, 80 oturum, 163 ana oturum ve 867 tahmini program korunur. Gerçek büyük katalog/Hub/sağlayıcı/cihaz/hukuk/pilot/üretim, tüm ekranların ayrıntılı kabulü ve tam font/WCAG/native kapıları açık. Üçlü sırada sonraki proje **Kuyumcu 06/60**, ardından açık KodPazar Core 15/15. Main merge, deploy, force push, canlı veya ücretli işlem ve diğer depo değişikliği yapılmadı.
