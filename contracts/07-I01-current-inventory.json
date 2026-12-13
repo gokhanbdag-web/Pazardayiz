@@ -1,0 +1,374 @@
+{
+  "baseline": "efb9e00caf9adea1e5373409cb617b597fa87fc0",
+  "files": [
+    {
+      "path": ".github/workflows/specification.yml",
+      "blob": "75aa483f1bdbb58e3552e58f9b4fb808702bc11a",
+      "bytes": 2922
+    },
+    {
+      "path": "ACCEPTANCE-CRITERIA.md",
+      "blob": "46d61a45be35a6bcbcbb0b9da7c42720c2e90e7e",
+      "bytes": 27521
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "8adbac4482519c3c8a91ddb4f93f25b95b7ef735",
+      "bytes": 1330
+    },
+    {
+      "path": "ANTI-BYPASS.md",
+      "blob": "6733c9d9daa7b34ef79fd6e5f0ce9da5d29ccaa5",
+      "bytes": 3364
+    },
+    {
+      "path": "API.md",
+      "blob": "166f3818fe69f3c0c4f4831d4bda9b4717830df3",
+      "bytes": 3031
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "blob": "6061eafbd7ea20ed62ed3aad5c9945039c0862cf",
+      "bytes": 2882
+    },
+    {
+      "path": "BUSINESS-MODEL.md",
+      "blob": "0d02ea05161db406ed6aa803706ca832855db74d",
+      "bytes": 5742
+    },
+    {
+      "path": "CHANGELOG.md",
+      "blob": "14935743aab356044aa5951d0a6f62dc58c8496e",
+      "bytes": 9695
+    },
+    {
+      "path": "COMPETITIVE-PARITY.md",
+      "blob": "59f0766beac7bca48f301130c2a0936288c0bd71",
+      "bytes": 1928
+    },
+    {
+      "path": "COMPETITOR-ANALYSIS.md",
+      "blob": "da02a32b6a1bb4f28d93739e83e844db1a653a7d",
+      "bytes": 9116
+    },
+    {
+      "path": "DATA-ISOLATION.md",
+      "blob": "2816e51b7a03e80a0feb03741dbc5215635ed8f0",
+      "bytes": 3267
+    },
+    {
+      "path": "DATABASE.md",
+      "blob": "49bb1e268e43f80638df53d46843dfa90e471f24",
+      "bytes": 1923
+    },
+    {
+      "path": "DECISIONS.md",
+      "blob": "b2ea2ed4728953b994751f905fc3d71be977cd90",
+      "bytes": 8683
+    },
+    {
+      "path": "DESIGN-SYSTEM.md",
+      "blob": "9aac2e444ac1cddf62d7140aa034dd1444d51a6d",
+      "bytes": 9907
+    },
+    {
+      "path": "DESKTOP-SPECIFICATION.md",
+      "blob": "a8b29af7b66f32e548fd89eef4acde7bd4f908e1",
+      "bytes": 2383
+    },
+    {
+      "path": "DEVELOPMENT-PLAN.md",
+      "blob": "ca23ced5fd4cfd39376a9724956720bc4b86e13b",
+      "bytes": 12629
+    },
+    {
+      "path": "DISASTER-RECOVERY.md",
+      "blob": "f7e55e777b0aa59050dd64f6a0f683389a8e26ae",
+      "bytes": 1053
+    },
+    {
+      "path": "DOCUMENT-INDEX.md",
+      "blob": "37a6e24393d79c43b7dcfde4473b74cb85665f3b",
+      "bytes": 3816
+    },
+    {
+      "path": "ERP-SPECIFICATION.md",
+      "blob": "682bbeb31f453aad2d7ba2cc30e37778c43a8b70",
+      "bytes": 7338
+    },
+    {
+      "path": "FEATURES.md",
+      "blob": "37f56c2dac6b177b903c820b5f76fdc0721c7fd1",
+      "bytes": 16500
+    },
+    {
+      "path": "FINANCIAL-RULES.md",
+      "blob": "937767fd3ae11e7e40e2e4f21eb5fe5c12889c3b",
+      "bytes": 2419
+    },
+    {
+      "path": "GLOBAL-CATALOG.md",
+      "blob": "75600552dd22ea2d868f0c717924f8cd2d7ef2ba",
+      "bytes": 4270
+    },
+    {
+      "path": "LEGAL-COMPLIANCE.md",
+      "blob": "eeda4ca92ad4690ab38b8789086903189f469dba",
+      "bytes": 16235
+    },
+    {
+      "path": "MARKETPLACE-SPECIFICATION.md",
+      "blob": "7b39130943652e9535c902e0569ecf8be2e9b56f",
+      "bytes": 5751
+    },
+    {
+      "path": "MASTER-PROMPT.md",
+      "blob": "37d66d3b90634d91c7f8b4ee150151cb6b9c5551",
+      "bytes": 9266
+    },
+    {
+      "path": "MOBILE-SPECIFICATION.md",
+      "blob": "23ad0fb35eb1e17b3ff467b31764d7abdd05d184",
+      "bytes": 1038
+    },
+    {
+      "path": "PAYMENT-INTEGRATION.md",
+      "blob": "8500af5a8732757206304dab055df47205cbaaa1",
+      "bytes": 1961
+    },
+    {
+      "path": "PERFORMANCE.md",
+      "blob": "b524042bbcea29597975b5391c404f097338a52e",
+      "bytes": 1093
+    },
+    {
+      "path": "POS-SPECIFICATION.md",
+      "blob": "efa6bb725993aff663bd65fe70adc951804c1743",
+      "bytes": 4208
+    },
+    {
+      "path": "PRICING-ENGINE.md",
+      "blob": "bf339d6cff0150d84f8769d1502125ab049dd97c",
+      "bytes": 6828
+    },
+    {
+      "path": "PROJECT-CONSTITUTION.md",
+      "blob": "3a36472dad6e4ea2b83e82e70a3c47725621e868",
+      "bytes": 7016
+    },
+    {
+      "path": "PROJECT-MEMORY.md",
+      "blob": "b77d3e49eb2343df542876aeeab8c3a4c0565a9e",
+      "bytes": 32347
+    },
+    {
+      "path": "PROJECT-STATUS.md",
+      "blob": "07b070f6a05499529c9ed71a1d3ccdfe201b7037",
+      "bytes": 19435
+    },
+    {
+      "path": "README.md",
+      "blob": "8b8405a4f650ba5a56a576ca37d95c982bf309b3",
+      "bytes": 696
+    },
+    {
+      "path": "RELEASE-CHECKLIST.md",
+      "blob": "893d991210d64268133fa52d7f822fc4e508ac0c",
+      "bytes": 2644
+    },
+    {
+      "path": "REMOTE-SUPPORT.md",
+      "blob": "6e681a2bab02e49f5c29d64d4be5fba9161336ce",
+      "bytes": 574
+    },
+    {
+      "path": "SCREEN-INVENTORY.md",
+      "blob": "3da483ba377d0f40eb642305b0f6a5d9b9d541d9",
+      "bytes": 24896
+    },
+    {
+      "path": "SDK.md",
+      "blob": "40c1c8395cd0a29564afbea3c0410a4703cb56b1",
+      "bytes": 656
+    },
+    {
+      "path": "SECTOR-REQUIREMENTS.md",
+      "blob": "3bdb6019353e81d7147a1ca91518a8fd87c2f192",
+      "bytes": 5981
+    },
+    {
+      "path": "SECTOR-VALIDATION.md",
+      "blob": "b17396d9b78d3e7381fe342f5c780d20bdebea45",
+      "bytes": 2423
+    },
+    {
+      "path": "SECURITY.md",
+      "blob": "56f346feee82d6da44044d87297a563da7c44f61",
+      "bytes": 3482
+    },
+    {
+      "path": "SESSION-HANDOFF.md",
+      "blob": "afe28eca468993e96e07efa8ce09c1a0cdd1a086",
+      "bytes": 34009
+    },
+    {
+      "path": "SPECIFICATION-AUDIT.md",
+      "blob": "6f9df945bd08de4dcd57537b2ecd0e552a8b098e",
+      "bytes": 3651
+    },
+    {
+      "path": "SYNC-PROTOCOL.md",
+      "blob": "3795270e288dec809f095d97794e0bea4254f424",
+      "bytes": 2518
+    },
+    {
+      "path": "TECHNOLOGY-STACK.md",
+      "blob": "ca2586d16eb59c9c7a26016ca7476dbcd1c0de3a",
+      "bytes": 715
+    },
+    {
+      "path": "TEST-PLAN.md",
+      "blob": "afff1f05c7fcd2ee4531d6ac985621d654d46466",
+      "bytes": 16870
+    },
+    {
+      "path": "TEST-RESULTS.md",
+      "blob": "a1cbafd68c21cb98aa87dc1260748f24794aa4f5",
+      "bytes": 30078
+    },
+    {
+      "path": "THREAT-MODEL.md",
+      "blob": "17be01114b6688cedd6a5c26cbcbd5bb043da555",
+      "bytes": 666
+    },
+    {
+      "path": "UNIVERSAL-HUB-INTEGRATION.md",
+      "blob": "ede2859349bd463d0439e33a848c50fa323cfb8d",
+      "bytes": 7943
+    },
+    {
+      "path": "contracts/07-ARCHITECTURE-BOUNDARIES.md",
+      "blob": "bc9a756ec6103f43132366e7a3dba8b385d302f9",
+      "bytes": 7158
+    },
+    {
+      "path": "contracts/07-DESIGN-ACCEPTANCE.md",
+      "blob": "562b26d352e96e2cf4e23c8d2d2e6f7c0ab4fc33",
+      "bytes": 9873
+    },
+    {
+      "path": "contracts/07-I01-TRACE.md",
+      "blob": "b4511ec1e9b92521e6185144c7503ab5f578ab62",
+      "bytes": 15857
+    },
+    {
+      "path": "contracts/07-logical-model.json",
+      "blob": "51e2bb2ee128cfd1b3ce4ecab04d1b528bb11701",
+      "bytes": 63983
+    },
+    {
+      "path": "contracts/07-relational-fixture.sql",
+      "blob": "332c05e1661a360445c853203774ab79d338d0ff",
+      "bytes": 1865
+    },
+    {
+      "path": "contracts/07-wire-contract.json",
+      "blob": "4273995f0f7cbc250da807b0b7a85cff72e11b60",
+      "bytes": 5833
+    },
+    {
+      "path": "prototypes/session06/pazardayiz-v1.2.html",
+      "blob": "aede30e29934e80d01635028492b23bbdfa8c4b4",
+      "bytes": 33176
+    },
+    {
+      "path": "prototypes/session06/pazardayiz-v1.4.html",
+      "blob": "f18cd0c34e653a7bffbf5649af4cc7e9cda07619",
+      "bytes": 76138
+    },
+    {
+      "path": "prototypes/session06/pazardayiz-v1.5-evidence.json",
+      "blob": "95e17c7229e1bafe86b756c400438783c82bfa4e",
+      "bytes": 158997
+    },
+    {
+      "path": "prototypes/session06/pazardayiz-v1.5.html",
+      "blob": "5431568f8767df72ee1eae1c9c18fc0dbbbf7946",
+      "bytes": 381113
+    },
+    {
+      "path": "tools/check_session06_extension.py",
+      "blob": "1f7e92899c05b4d013665f2cd30dbb4b5cc36738",
+      "bytes": 26397
+    },
+    {
+      "path": "tools/check_session06_prototype.py",
+      "blob": "94acce261cb85106dc16af19cb348fdb183da1ef",
+      "bytes": 8178
+    },
+    {
+      "path": "tools/check_session06_v15.py",
+      "blob": "03ea3abceeb522f544802afb471e83af84d399ce",
+      "bytes": 79046
+    },
+    {
+      "path": "tools/check_session07_contract.py",
+      "blob": "1e360a2a44445abfa61fcc4afa3076169ca67329",
+      "bytes": 5041
+    },
+    {
+      "path": "tools/check_session07_transactions.py",
+      "blob": "cf747f5f663340fd0aa8ca2faeb6e91dc95a8c48",
+      "bytes": 11209
+    },
+    {
+      "path": "tools/check_specification.py",
+      "blob": "1d52b662584b1d38030d990805ede09fe212d647",
+      "bytes": 8475
+    }
+  ],
+  "previous_trace": "contracts/07-I01-TRACE.md",
+  "semantic_review_this_slice": [
+    "contracts/07-DESIGN-ACCEPTANCE.md",
+    "contracts/07-ARCHITECTURE-BOUNDARIES.md",
+    "contracts/07-I01-TRACE.md",
+    "contracts/07-logical-model.json",
+    "contracts/07-wire-contract.json",
+    "tools/check_session07_transactions.py",
+    "tools/check_session07_contract.py",
+    ".github/workflows/specification.yml",
+    "tools/check_specification.py",
+    "ACCEPTANCE-CRITERIA.md",
+    "UNIVERSAL-HUB-INTEGRATION.md",
+    "SYNC-PROTOCOL.md",
+    "DATA-ISOLATION.md",
+    "DATABASE.md",
+    "THREAT-MODEL.md",
+    "ARCHITECTURE.md",
+    "API.md",
+    "AGENTS.md"
+  ],
+  "not_full_semantic_audit": true,
+  "parent_ci": [
+    {
+      "run": 49157016565,
+      "event": "push",
+      "jobs": [
+        151216821762,
+        151216821953
+      ],
+      "head": "efb9e00caf9adea1e5373409cb617b597fa87fc0",
+      "success": 2
+    },
+    {
+      "run": 49157020572,
+      "event": "pull_request",
+      "jobs": [
+        151216835299,
+        151216835421
+      ],
+      "head": "efb9e00caf9adea1e5373409cb617b597fa87fc0",
+      "success": 2
+    }
+  ]
+}

@@ -42,6 +42,8 @@ jobs:
         run: python tools/check_session07_contract.py
       - name: AC07 v0.2 transaction and logical contract checks
         run: python tools/check_session07_transactions.py
+      - name: AC07 v0.3 scoped design probes
+        run: python tools/check_session07_v03.py
       - run: python -m pip install playwright==1.57.0
       - run: python -m playwright install --with-deps chromium
       - name: AC06 isolated browser prototype regressions
