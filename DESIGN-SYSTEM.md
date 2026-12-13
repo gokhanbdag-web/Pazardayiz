@@ -19,3 +19,26 @@ C06-01 ortak konsept 2 tokenları, sarı çanta/Manrope hedefi (yerel Arial fall
 
 ## EKOSİSTEM-02 / 13.12.2026 — 06/80 ikinci tur (güncel)
 C06-04 tarife sürüm/durum ve manuel fiyat/onay; C06-05 SKU/adet sınırı; C06-07 salt okunur A03/A05; C06-08 mobil teklif-sepet-ödeme sürekliliği. Konsept 2 tokenları, gerektiğinde 320/390 tek kolon, skip link, label association, focus outline, aria-live. Yerel Manrope fallback; tam WCAG/cihaz kabulü açık.
+
+## 13.12.2026 — 06/80 v1.5: sınırlı prototip kabul kaydı
+
+Konsept 2 yeniden seçilmez. Eski Arial fallback ve “gerçek Manrope açık” kayıtları v1.5 için aşağıdaki kanıt durumuyla değerlendirilir; kaynak/lisans/performance açısından sonraki canlı asset kabulü ayrıca korunur. Font kaynak/lisans/hash: [KodPazar 6af39258 Manrope dosyası](https://github.com/gokhanbdag-web/Kodpazar/blob/6af392581b7a342765e5f8aa8b9e91c8d6ee8e2d/assets/fonts/manrope-75274da.ttf), 164.700 bayt, SHA256 `3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6`; SIL Open Font License 1.1 tam metni HTML içinde. Gerçek browser load sonucu: Chromium 143.0.7499.0 içinde 1 Manrope face, 200–800 ağırlığı loaded; body Manrope, Arial, sans-serif; 0 dış istek. Bu yeni prototip varlığı eski görsel seçimini değiştirmez.
+
+| Mevcut bileşen izi | Sonlu 06 prototip kontrolü |
+|---|---|
+| C06-01 | Konsept 2, logo/renk/type ve gömülü fontun gerçek tarayıcıda yüklenmesi; font kaynak/lisans izi. |
+| C06-02 | İşlem paneli, grid/tablo ve okunur kaydırma; 320px kök taşması ve gerçek uzun içerik kontrolü. |
+| C06-03 | Kayıt/rol/şube/cihaz kapsamı ile alan bazlı ret; demo rol seçimi sunucu auth sayılmaz. |
+| C06-04 | D23 boş manuel fiyat ve açık onay; D24 doğrulanmış kaynak yoksa değer yok. |
+| C06-05 | POS/ödemede aynı sepet ve tutar; miktar/izin/unknown/pending/duplicate engelleri. |
+| C06-06 | 11 sektörün seçenek ve somut alan/negatif doğrulama kapsamı. |
+| C06-07 | Admin yalnız kendi online projeksiyonu; A03/A05 select-only, read-only ve değişmez snapshot. |
+| C06-08 | Mobil keşif/teklif/sepet/hesap akışı; kendi müşteri kapsamı, opt-in ve iade miktarı. |
+| C06-09 | 36 ekranın beş alternatif durumu, hata güvenliği, kaynak/değer değişiminde onay iptali ve replay reddi. |
+| C06-10 | Gerçek prototip klavye/focus/label-hata/44px hedef/ölçülen kontrast/reflow/görsel kontrolü; tam WCAG/native cihaz testi ileri oturum. |
+
+Ölçülen sonuçlar: Gerçek tarayıcıda Manrope yüklendi; 36 ekran için ölçülen kontrast, 44px hedef ve 320px reflow kontrolleri; 38 klavye/focus, 104 ilişkili alan-hata ve 6 route/focus kontrolü PASS. 108 normal düzen ve 180 alternatif durum kontrolü PASS; kapsamlı üretim WCAG sertifikası veya fiziksel cihaz kanıtı değildir. Görsel inceleme kapsamı ve sınırı: 324 PNG üretildi ve hash/boyut/çözümleme doğrulandı: 108 normal + 180 alternatif + 36 geçerli önizleme. ERP 162, Admin 81, Mobil 27 normal ve Mobil 45 alternatif + 9 önizleme görüntüsü gerçekten incelendi. Bu 324 görüntüde somut yerleşim engeli bulunmadı; inceleme yalnız belirtilen sentetik HTML ekranları, genişlikleri ve durumları kapsar, kullanıcı veya üretim kabulü değildir. Sınırlı görsel bulgular: bazı 768px mobil select alanlarında uzun seçeneğin sonu kısalır (M06 işlem, M08 orijinal sipariş, M09 hak talebi); karar öneki/etiket ve tam seçenek/önizleme korunur. ERP önizlemelerinde central/second, owner/profit ve pazardayiz/orders gibi iç sözleşme değerleri görünür. Bunlar kayıtlı prototip metin/yerleşim iyileştirmeleridir; sıfır görsel kusur veya tam WCAG/native uygunluk iddiası yoktur. D14 uyarınca PNG/checksum bir kullanıcı tasarım onay şartı değildir; üretilen artifact hashleri yalnız bu test çıktısının gerçek source-head/run bağı için kullanılır.
+
+AC06, 36 W06 ekranı (E01–E18/A01–A09/M01–M09), C06-01–10 ortak bileşeni ve R06-01–23 prototip/test izini kapsar. Yeni oturum veya özellik numarası açılmaz. Bu kapsamın ayrıntılı sentetik etkileşim, görsel/erişilebilirlik kontrolleri ve güncel Push/PR kanıtı tamamlandığında 06 prototip kabulü kapanabilir. Üretim WPF/Android/iOS, tam WCAG uygunluğu, gerçek Hub/sağlayıcı/cihaz, hukuki uzman görüşü, gerçek verili migration ve pilot kabulleri kendi mevcut numaralı oturumlarında açık kalır; bunlar 06 prototipinin tekrar tekrar çalıştırılmasını gerektiren yeni kapanış şartları değildir.
+
+Sınırlı görsel bulgular: bazı 768px mobil select alanlarında uzun seçeneğin sonu kısalır (M06 işlem, M08 orijinal sipariş, M09 hak talebi); karar öneki/etiket ve tam seçenek/önizleme korunur. ERP önizlemelerinde central/second, owner/profit ve pazardayiz/orders gibi iç sözleşme değerleri görünür. Bunlar kayıtlı prototip metin/yerleşim iyileştirmeleridir; sıfır görsel kusur veya tam WCAG/native uygunluk iddiası yoktur.

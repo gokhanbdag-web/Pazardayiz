@@ -1,5 +1,7 @@
 # Test sonuçları
 
+> **Güncel kayıt — 13.12.2026 / v1.5:** 01–05/80 tarihsel kabulü korunur. 06/80 için sonlu 36 ekran + 10 bileşen + 23 test izi yerel prototip kanıtıyla ele alındı: v1.5 **1624/1624**, HTML SHA256 `0795a1aaec460c897272691611689568af54262824fb2d82be864cbbbac15838`. Görsel inceleme 324/324; yeni commit’in **exact-head Push/PR 4/4 kanıtı bekleniyor**. Nihai 06 kabulünü [PR #1 güncel head kanıtı](https://github.com/gokhanbdag-web/Pazardayiz/pull/1) belirler; eski SHA kabulü taşınmaz ve bu dosyanın kendi SHA’sı için yeni kanıt commit döngüsü kurulmaz. 07 başlamadı. Üretim/native/sağlayıcı/cihaz/hukuk/pilot kapıları kendi mevcut ileri oturumlarında açıktır. Sıradaki yetkili üçlü dilim **Kuyumcu 06/60**. Aşağıdaki eski durum başlıkları tarihsel kayıttır.
+
 > **Güncel durum — 13.12.2026:** 01–05/80 kabulü korunur. v1.4 uygulama commit’i `3d84b0b` için gerçek Push/PR CI 4/4 ve yeni sürüm 544/544, korunmuş v1.2 345/345 doğrulandı. Bu kanıt kaydı commit’inin güncel head CI’sı ayrıca kontrol edilir. AC06 genel kabulü OPEN, 07 başlamadı; sonraki üçlü dilim Kuyumcu 06/60. Aşağıdaki eski durumlar tarihsel; en sondaki v1.4 kaydı ve TEST-RESULTS.md güncel kanıtı esas alınır.
 
 Durum: 01/80 hazırlık şartname taslağı — 2026-12-12. Uygulama ve dış kabul yapılmadı.
@@ -114,3 +116,49 @@ GitHub Chromium **143.0.7499.4** / Playwright **1.57.0** ile her iki specificati
 Bu kayıt, CI tamamlandıktan sonra yapılan yalnız hafıza/devir belgesi güncellemesidir ve kendi yeni commit SHA’sını oluşturur. Yukarıdaki başarı yalnız uygulama commit’ine aittir; bu kaydı içeren güncel PR head’inin Push/PR koşumları ayrıca doğrulanır. Güncel head için [PR #1](https://github.com/gokhanbdag-web/Pazardayiz/pull/1) ve [Actions](https://github.com/gokhanbdag-web/Pazardayiz/actions) kayıtlarını yeniden oku; sonraki SHA’ya geçmiş başarıyı otomatik taşıma.
 
 Yetkili 06 prototip geliştirme dilimi kod ve gerçek tarayıcı/CI kanıtıyla tamamlandı. **AC06 genel kabulü OPEN**, 07 başlamadı. 48 Markdown, D01–D24, 11 sektör, konsept 2, 80 oturum, 163 ana oturum ve 867 tahmini program korunur. Gerçek büyük katalog/Hub/sağlayıcı/cihaz/hukuk/pilot/üretim, tüm ekranların ayrıntılı kabulü ve tam font/WCAG/native kapıları açık. Üçlü sırada sonraki proje **Kuyumcu 06/60**, ardından açık KodPazar Core 15/15. Main merge, deploy, force push, canlı veya ücretli işlem ve diğer depo değişikliği yapılmadı.
+
+## 13.12.2026 — 06/80 v1.5: sınırlı prototip kabul kaydı
+
+AC06, 36 W06 ekranı (E01–E18/A01–A09/M01–M09), C06-01–10 ortak bileşeni ve R06-01–23 prototip/test izini kapsar. Yeni oturum veya özellik numarası açılmaz. Bu kapsamın ayrıntılı sentetik etkileşim, görsel/erişilebilirlik kontrolleri ve güncel Push/PR kanıtı tamamlandığında 06 prototip kabulü kapanabilir. Üretim WPF/Android/iOS, tam WCAG uygunluğu, gerçek Hub/sağlayıcı/cihaz, hukuki uzman görüşü, gerçek verili migration ve pilot kabulleri kendi mevcut numaralı oturumlarında açık kalır; bunlar 06 prototipinin tekrar tekrar çalıştırılmasını gerektiren yeni kapanış şartları değildir.
+
+v1.5, GitHub v1.4 üzerinden yeni izlenebilir geliştirme sürümüdür. v1.2 ve v1.4 HTML baytları korunur; önceki kişisel v1.3/384 dosyası erişilebilir depo ve çalışma alanında bulunamadı, kurtarıldığı veya eski 384 kontrolün yeniden doğrulandığı iddia edilmez. v1.4 kaynak SHA256: `a240f98e9602d8e9574d2a58d5688e8671ec00c38aaf6bceeca4dbf99a3106f1`; yeni v1.5 SHA256: `0795a1aaec460c897272691611689568af54262824fb2d82be864cbbbac15838`.
+
+**Yeni yerel kanıt:** `0795a1aaec460c897272691611689568af54262824fb2d82be864cbbbac15838` hashli v1.5 üzerinde Yerel Chromium 143.0.7499.0 / Playwright 1.57.0: v1.2 345/345; v1.4 544/544 (345+199); aynı final v1.5 HTML üzerinde 1624/1624 (korunan 345+199 ve yeni 1080). Üç sürüm toplamı 2513 kontrol yürütümüdür; 2513 ayrı yeni ürün şartı değildir. JS pageerror, HTTP(S) isteği ve console error: 0. Makinece okunabilir iz: [prototypes/session06/pazardayiz-v1.5-evidence.json](prototypes/session06/pazardayiz-v1.5-evidence.json); yerel screenshot manifest SHA256 `05eb9d5a226adba90c31bf82baea3aab22329bfa22d4d63296a50a584abda19e`. Yeni exact-head Push/PR kanıtı bekleniyor. Bu kayıt yalnız yukarıdaki HTML hashinin yerel sonucunu kesinleştirir. Bu kaydı taşıyan son çalışma dalı commit’inin literal checkout SHA, Push/PR run ve dört zorunlu job sonucu [PR #1 güncel kapanış kaydına](https://github.com/gokhanbdag-web/Pazardayiz/pull/1) yazılacaktır. Bu metnin kendi commit hashini içermesi için yeni kanıt commit döngüsü kurulmaz; kabul kararı güncel PR head ile aynı SHA üzerinde 4/4 gerçek başarı ve görsel kapsam tamamlanması koşuluna bağlıdır.
+
+D01–D24, D17 default OFF, D15 tek Hub vekili, D19 merkezi ürün/varyant kimliği, D21 bağımsız salt okunur arşiv, 11 sektör, konsept 2, 48 bağlayıcı Markdown, 80 Pazardayız oturumu, 163 sabit ana oturum ve 867 tahmini toplam program korunur. Master v1.6 §§13–16 uyarınca üç katılım yolu ve kaynak başına tek stok yazarı; eski yalnız masaüstü/yalnız kendi ERP kısıtlamasının tarihsel metni güncel yetki kuralı değildir. Başka projede çalışma, main merge, deploy, force push, canlı aktivasyon veya ücretli işlem yapılmaz.
+
+### Bu head için ayrı kanıt satırları
+
+| Kanıt | Kaynak / ölçüm | Sonuç |
+|---|---|---|
+| 48 şartnamenin tam okuması | Kaynak b46143c54e2297d7ee9e1d7970376beebe1a4232; 48/48; 291.710 bayt; manifest SHA256 c6243741b2450b8d81267a0f1e70b5727d28fa1eb9b5aa889ff6004edc6f8e31 | Tam okuma kaydı; ürün testi değildir |
+| Arşiv v1.2 HTML / 345 kontrol | HTML `5d4478a53ba9fe5124c36dbb6dc6a90579ee559904515abb6f11ff0ccd380540`; ana test `45396f8f14e9ee474809ada71c131c4b1dd43e071373855af4ca82bc0a6bb53a`, baytları değişmedi | Yerel 345/345 PASS |
+| Arşiv v1.4 HTML / 345+199 kontrol | HTML `a240f98e9602d8e9574d2a58d5688e8671ec00c38aaf6bceeca4dbf99a3106f1`; ek test `1b11bf11906befccc8239ce42d8b7dafcd6a9e59422052b94b1e10bd74e250b9`, baytları değişmedi | Yerel 544/544 PASS; 345+199 |
+| v1.5 / eski 345 kontrol | 0795a1aaec460c897272691611689568af54262824fb2d82be864cbbbac15838 | Yerel 345/345 PASS |
+| v1.5 / eski 199 ek kontrol | Aynı HTML hash | Yerel 199/199 PASS |
+| v1.5 / yeni domain/a11y/negatif kontroller | `tools/check_session06_v15.py` / `d942f2200553bd6ee1d0ed91c6f9ea2b81c63120a7c016a38deecb17751c1cc5` | Yerel 1080/1080 PASS; 1624 toplam v1.5 |
+| Görsel kayıt / inceleme | Yerel 324 PNG; manifest `05eb9d5a226adba90c31bf82baea3aab22329bfa22d4d63296a50a584abda19e`; GitHub artifact ID henüz oluşmadı | 324 PNG üretildi ve hash/boyut/çözümleme doğrulandı: 108 normal + 180 alternatif + 36 geçerli önizleme. ERP 162, Admin 81, Mobil 27 normal ve Mobil 45 alternatif + 9 önizleme görüntüsü gerçekten incelendi. Bu 324 görüntüde somut yerleşim engeli bulunmadı; inceleme yalnız belirtilen sentetik HTML ekranları, genişlikleri ve durumları kapsar, kullanıcı veya üretim kabulü değildir. Sınırlı görsel bulgular: bazı 768px mobil select alanlarında uzun seçeneğin sonu kısalır (M06 işlem, M08 orijinal sipariş, M09 hak talebi); karar öneki/etiket ve tam seçenek/önizleme korunur. ERP önizlemelerinde central/second, owner/profit ve pazardayiz/orders gibi iç sözleşme değerleri görünür. Bunlar kayıtlı prototip metin/yerleşim iyileştirmeleridir; sıfır görsel kusur veya tam WCAG/native uygunluk iddiası yoktur. |
+| Exact-head Push | [PR #1](https://github.com/gokhanbdag-web/Pazardayiz/pull/1) yeni head kanıtı; mevcut eski Push 49111336259 yeni sürüme ait değil | Yeni commit’te 2/2 job ve literal checkout doğrulaması bekleniyor |
+| Exact-head PR | [PR #1](https://github.com/gokhanbdag-web/Pazardayiz/pull/1) yeni head kanıtı; mevcut eski PR 49111341543 yeni sürüme ait değil | Yeni commit’te 2/2 job ve literal checkout doğrulaması bekleniyor |
+
+Yerel çalıştırıcı/browser sürümü: Python 3.12.16 / Playwright 1.57.0 / Chromium 143.0.7499.0; yerel geçici Chromium paketi kullanıldı. CI çalıştırıcı/browser sürümü: Playwright 1.57.0 ve mevcut Ubuntu 24.04 kapısı korundu; yeni CI’daki gerçek Chromium patch sürümü logdan ayrıca doğrulanacak. Gerçek JS exception / HTTP(S) isteği sonucu: Yeni son yerel koşuda 0 JS pageerror / 0 HTTP(S) isteği / 0 console error. Farklı sürümlerde tekrar edilen 345 veya 199 kontroller farklı yeni ürün şartları gibi toplanmaz; toplam çağrı ve benzersiz kapsam sayıları ayrı etiketlenir. Node üzerinde geliştirici sözleşme önkontrolü ayrıca 104/104 idi; bu kayıt gerçek tarayıcı ve CI kanıtının yerine geçmez ve ana ürün kontrol toplamına eklenmez.
+
+### Giderilen kök nedenler
+
+- Yalnız genel işlem bildirimi üreten ekranlar, 36 ekrana özgü alan/önizleme/negatif doğrulama ve sayfa hafızası taslaklarıyla tamamlandı; A03/A05 düzenleme yetkisi almadı.
+- Önizleme, onay ve uygulama aynı ekran/kapsam/kaynak/değer sürümüne bağlandı; alan veya kaynak değişince onay düşer. Ayrılmış eski handler, zorla enabled düğme, onaysız uygulama ve aynı planı tekrar tüketme reddedilir.
+- Mobil sepet/satıcı/tutar ve orijinal iade miktarı korunur; unknown/pending ödeme veya mali sonuç tahsilata/tekrara izin vermez, yeni sorgu tüketilmiş tek tekrar planını yeniden açmaz.
+- Geçersiz mobil alanın başlıktaki kaydırma altında kalması, ilgili alana focus ve merkeze görünür kaydırma ile giderildi; son hash üzerinde ilgili kontroller yeniden çalıştırıldı.
+- Arial fallback ile kalan tipografi yerine lisans metniyle gömülü gerçek Manrope yüklenir; ilişkili alan hataları, görünür klavye odağı, aktif hedef boyutu ve ölçülen kontrast aynı tarayıcı koşusunda doğrulandı.
+
+Eski 345/199 test dosyaları ve v1.2/v1.4 HTML baytları değiştirilmedi; yeni kontrol başarısı için eski kontroller gevşetilmedi.
+
+### Kapanış sınırı
+
+AC06, 36 W06 ekranı (E01–E18/A01–A09/M01–M09), C06-01–10 ortak bileşeni ve R06-01–23 prototip/test izini kapsar. Yeni oturum veya özellik numarası açılmaz. Bu kapsamın ayrıntılı sentetik etkileşim, görsel/erişilebilirlik kontrolleri ve güncel Push/PR kanıtı tamamlandığında 06 prototip kabulü kapanabilir. Üretim WPF/Android/iOS, tam WCAG uygunluğu, gerçek Hub/sağlayıcı/cihaz, hukuki uzman görüşü, gerçek verili migration ve pilot kabulleri kendi mevcut numaralı oturumlarında açık kalır; bunlar 06 prototipinin tekrar tekrar çalıştırılmasını gerektiren yeni kapanış şartları değildir.
+
+Sınırlı görsel bulgular: bazı 768px mobil select alanlarında uzun seçeneğin sonu kısalır (M06 işlem, M08 orijinal sipariş, M09 hak talebi); karar öneki/etiket ve tam seçenek/önizleme korunur. ERP önizlemelerinde central/second, owner/profit ve pazardayiz/orders gibi iç sözleşme değerleri görünür. Bunlar kayıtlı prototip metin/yerleşim iyileştirmeleridir; sıfır görsel kusur veya tam WCAG/native uygunluk iddiası yoktur.
+
+Yeni 1080 kontrol dağılımı: archive1,async-source3,chart-a11y2,consent136,contrast36,domain70,domain-branch13,domain-negative103,domain-order1,external-context7,fiscal-context3,font2,guard34,job-state2,keyboard38,layout108,payment-state4,privacy22,readonly2,reflow36,replay68,return-state1,route-focus6,runtime4,sector11,sector-negative11,stale-context36,state180,target-size36,validation-a11y104. Gruplar test iddiası sayılarıdır; aynı iş kuralının negatif/tekrar/durum kombinasyonları farklı ürün özellikleri olarak sayılmaz.
+
+Tam 36 W + 10 C + 23 R eşlemesinin kalıcı makine kaydı: [prototypes/session06/pazardayiz-v1.5-evidence.json](prototypes/session06/pazardayiz-v1.5-evidence.json). R06-10, yeni exact-head 4/4 kapısını taşır; bütün ileri üretim programını AC06’ya ekleyen sınırsız bir liste değildir.

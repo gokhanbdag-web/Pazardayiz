@@ -62,3 +62,48 @@ R06-01–16 ve mevcut 345 tarayıcı kontrolü korunur. v1.2 arşiv dosyası ayn
 | R06-23 | v1.2 ve v1.4 üzerinde eski 345 kontrol; yeni akışlarda düzen, label/ID, klavye ve hata/çevrimdışı/yetkisiz durumlar; JS/network denetimi | Tam WCAG/native/gerçek veri güvenliği kabulü değildir; exact-head Push/PR CI ayrıca doğrulanır |
 
 Test adımı veya assertion gevşetilmez. Mevcut runner düzeltmesi ubuntu-24.04 ve Playwright 1.57.0 korunur. Test sonucu, kullanılan sürüm/dosya, SHA ve koşum bağıyla kaydedilir; eski SHA'nın kabulü yeni SHA'ya taşınmaz.
+
+## 13.12.2026 — 06/80 v1.5: sınırlı prototip kabul kaydı
+
+R06-01–23 matrisinin mevcut satırları korunur. v1.5 aynı sonlu prototip kapsamını tamamlar; yeni R06 numarası veya oturum açmaz. Doğrulama planı:
+
+- v1.2 HTML ve v1.4 HTML korunmuş baytlarla; 345 ana assertion ve 199 v1.4 assertion gevşetilmeden çalışır. Aynı temel/ek testler v1.5’e de uygulanır.
+- Her 36 alan akışı için bağımsız geçerli örnek ve alan bazlı negatif beklenen sonuç; A03/A05 hiçbir input/apply yetkisi almayan salt okunur seçicilerdir.
+- Önizlemesiz/zorla enabled kayıt, onaysız kayıt, alan/kaynak değişimi, eski ayrılmış handler, duplicate onay ve farklı kapsam reddi; bilinmeyen mali sonuçta tekrar yok.
+- 11 sektörün gerçek alanları, D23/D24, merkezi kategori kapsamı ve v1.4 migration/device akışları regresyon kapsamında kalır.
+- Gerçek tarayıcı font yükleme, klavye/focus, ilişkili alan hatası, 44px hedef, aktif metin/UI sınırı kontrastı, 320px reflow; alt nav içerik örtmesi ve uzun içerik.
+- Her 36 ekranın normal/alternatif durumları ve referans genişliklerinde source/hash bağlı görsel kayıt; doğrudan görsel incelemenin hangi ekran/durumları kapsadığı açık yazılır.
+- Browser context genel JS hatası ve dış HTTP(S) isteği yokluğu; private marker render/ağ/log sınırları sentetik örnek sınırında test edilir. Gerçek backend yetkilendirme olarak sunulmaz.
+- Final Push ve PR literal checkout SHA kontrolü, zorunlu job ve browser adımı sonuçları. Kabul eski SHA/run’dan kopyalanmaz.
+
+AC06, 36 W06 ekranı (E01–E18/A01–A09/M01–M09), C06-01–10 ortak bileşeni ve R06-01–23 prototip/test izini kapsar. Yeni oturum veya özellik numarası açılmaz. Bu kapsamın ayrıntılı sentetik etkileşim, görsel/erişilebilirlik kontrolleri ve güncel Push/PR kanıtı tamamlandığında 06 prototip kabulü kapanabilir. Üretim WPF/Android/iOS, tam WCAG uygunluğu, gerçek Hub/sağlayıcı/cihaz, hukuki uzman görüşü, gerçek verili migration ve pilot kabulleri kendi mevcut numaralı oturumlarında açık kalır; bunlar 06 prototipinin tekrar tekrar çalıştırılmasını gerektiren yeni kapanış şartları değildir.
+
+Gerçek sonuç ve kapsam adetleri TEST-RESULTS.md yeni kaydında yer alır; bu planın varlığı PASS kanıtı değildir.
+
+### Mevcut 23 test izinin sonlu kapanış eşlemesi
+
+| İz | Bu sürümde somut kanıt | Durum |
+|---|---|---|
+| R06-01 | 36 alan akışı; 108 düzen, 180 durum, 70 domain ve 103 domain-negative kontrolü | Yerel PASS; görsel kapsam ayrıca aşağıda |
+| R06-02 | Korunan 345: D23 boş manuel fiyat, net/kâr ayrımı ve açık yeniden onay | Yerel PASS |
+| R06-03 | Korunan 345 + external-context7: D24 eksik/eski tarife veya kaynakta gönderim engeli | Yerel PASS |
+| R06-04 | 11 gerçek sektör alanı ve11 sektör negatif doğrulaması | Yerel PASS |
+| R06-05 | Korunan private-marker ve yeni privacy22; Admin/Mobil özel ERP kaydı kullanmaz | Yerel PASS; backend auth kabulü değil |
+| R06-06 | archive1, guard34 ve E18: D17 OFF, bağımsız arşiv, dar destek/offline önizlemesi | Yerel PASS |
+| R06-07 | Korunan ödeme/fiscal; payment-state4, fiscal-context3, domain-negative | Yerel PASS; gerçek tahsilat yok |
+| R06-08 | 108 normal düzen +36 reflow; yeni sonuçlar, uzun içerik, referans genişlikler | Yerel PASS; görsel notlar korunur |
+| R06-09 | 180 alternatif durum ve36 stale-context; yeni işlem alanı durum engelini aşamaz | Yerel PASS |
+| R06-10 | Yeni son commit literal checkout SHA; Push 2 + PR 2 zorunlu job ve CI artifact bağı | Yeni exact-head 4/4 bekleniyor; PR #1 kanıtı belirler |
+| R06-11 | Korunan category 31; A03/A05 salt okunur own-target ve schema/yetki retleri | Yerel PASS |
+| R06-12 | Korunan 345 fiyat/net/kâr ve sentetik %6/%4 örnekleri | Yerel PASS; gerçek tarife değil |
+| R06-13 | readonly2 + A05 orijinal T-10/T-12 snapshot/iadeye bağlı hesap | Yerel PASS; geçmiş tarife değişmez |
+| R06-14 | Korunan POS/iade/teklif/sepet kimlikleri; domain-order1 ve yeni sınırlar | Yerel PASS |
+| R06-15 | Korunan özel veri işaretleri +privacy22; yeni sonuç/geçmiş ve kaçırılmış metin | Yerel PASS; HTML sentetik veri kaynağı güvenlik sınırı değil |
+| R06-16 | Eski test baytları korundu; 324 source/hash bağlı PNG ve sınırlı gerçek görsel inceleme | 324/324 incelendi; yeni CI kanıtı ayrıca bekleniyor |
+| R06-17 | Korunan participation 11 + E01 başvuru ve üç yol/tek stok yazarı | Yerel PASS; gerçek üyelik aktivasyonu yok |
+| R06-18 | Korunan category 31: merkez sihirbazı/search/page/version/partial retry/history | Yerel PASS; merkezi üretim yetkisi verilmez |
+| R06-19 | Korunan migration 27 +mapping4 +file4 +negative29 | Yerel PASS; sınırlı yerel CSV dry-run |
+| R06-20 | Kaynak/kapsam/mapping ve onay bağı; async-source3; özel geçmiş yeni işlem oluşturmaz | Yerel PASS; gerçek cutover yok |
+| R06-21 | Korunan hardware 33 + E11 vardiya/mutabakat önizlemesi | Yerel PASS; gerçek donanım testi değil |
+| R06-22 | Korunan fiscal 13 +fiscal-context3/payment-state4; tüketilmiş tekrar planı açılmaz | Yerel PASS; gerçek ödeme/sağlayıcı kapalı |
+| R06-23 | v1.2 345; v1.4 544; aynı v1.5 hashinde345+199+1080=1624 | Yerel PASS; final CI ayrı |

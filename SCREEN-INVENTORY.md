@@ -106,3 +106,50 @@ Mevcut W06-E01–E18 / A01–A09 / M01–M09 envanteri ve 36 ekran kimliği koru
 | A03 / A05 | Kendi hedef kategori ve tarife projeksiyonları salt okunur kalır | Merkezdeki seçim kategori dağıtımıdır; satıcı/tenant/cihaz/yayın yetkisi değildir |
 
 Kategori aktarımı yerel görsel, SEO, açıklama, slug, menü/vitrin sırasını ezmez; iptal geçmiş ürün/sipariş/tarife kayıtlarını silmez. Önizleme kapsam/sürümü değişirse onay yeniden alınır. Başarılı sentetik etkileşim gerçek Hub aktarımı, büyük katalog performansı veya güvenlik kabulü sayılmaz. Konsept 2, 11 sektör ve 80 oturum korunur.
+
+## 13.12.2026 — 06/80 v1.5: sınırlı prototip kabul kaydı
+
+Aşağıdaki kayıtlar mevcut 36 W06 ekranın v1.5 somut prototip davranışıdır; yeni W06 kimliği/ekran sayısı oluşturmaz. Eski wireframe tabloları ve F izleri korunur. Ayrı Merkez C01 gösterimi KodPazar merkezi yetkisinin sözleşme örneği olarak kalır.
+
+| Mevcut ekran | v1.5 prototip davranışı |
+|---|---|
+| E01 | Firma türü, temsil/iletişim, belge/sözleşme ve üç katılım yoluna bağlı inceleme taslağı; gerçek hesap/lisans aktivasyonu yok. |
+| E02 | Yetkili şube/depo kapsamı ve yerel operasyon göstergesi; başka işletme kapsamı reddi. |
+| E03 | Yerel SKU ve merkezi varyant ayrımı; belirsiz eşleşme yayına kapalı; ürün taslağı. |
+| E04 | 11 sektör ve profile özgü alan doğrulaması; fiziksel alış/satış ve ürün nitelik taslağı. |
+| E05 | Eski manuel kanal fiyatı, tarife sürümü/net hesap/karşılaştırma ve açık onay korunur; gerçek yayın yok. |
+| E06 | Stok/depo/raf ve ayrık tahsis sınırlarıyla yerel hareket önizlemesi; tek stok otoritesi. |
+| E07 | Sayım/transfer, kaynak-hedef ve transit/kabul taslağı; mükerrer stok yazımı yok. |
+| E08 | Satın alma, kısmi mal kabul ve belge/izleme bilgisi taslağı; gerçek satın alma yok. |
+| E09 | Seri/lot/SKT/birim ve barkod kimliğinin sınırı; etiket/izlenebilirlik önizlemesi. |
+| E10 | Korunan POS sepeti, miktar ve indirim yetkisi; bekletme taslağı; gerçek ödeme kapalı. |
+| E11 | Kasa/vardiya ve mutabakat taslağı; korunmuş cihaz/mali sorgu, unknown/pending yeniden tahsilat yasağı. |
+| E12 | Orijinal satır/miktar/ödeme-mali referanslı iade taslağı; gerçek iade ve stok etkisi yok. |
+| E13 | Yetkili müşteri/cari, vade ve tahsilat taslağı; özel verinin ERP alanında kalması. |
+| E14 | Tedarikçi/belge/vade ve ödeme taslağı; yetkisiz/uygunsuz kapsamın reddi. |
+| E15 | Kasa/banka/gelir-gider, özel maliyet-kâr ve sentetik fiş taslağı; resmi defter iddiası yok. |
+| E16 | Personel/rol/şube/kasa ve rapor kapsamı; yetki yükseltme veya başka işletme verisi yok. |
+| E17 | Korunan CSV dry-run/eşleme/karantina ve kaynak onayı; yetkili Hub bağlantı/capability durum önizlemesi; gerçek API/DB bağlantısı yok. |
+| E18 | D17 OFF, offline lease/tahsis sınırı, bağımsız arşiv/backup/export ve kullanıcı başlatmalı destek taslağı. |
+| A01 | Yalnız Pazardayız online sentetik kayıtlarında dönem/durum filtresi; bekleyen ödeme tahsilat sayılmaz. |
+| A02 | Belge/temsil kanıtı, gerekçeli başvuru/eksik/itiraz taslağı; hesap/lisans aktivasyonu yok. |
+| A03 | Salt okunur kendi hedef kategori/aday görünümü; schema uyumsuzluğu ve belirsiz eşleşme bekler; merkezi düzenleme yok. |
+| A04 | Kendi online sipariş/paket/iade inceleme taslağı; ödeme belirsizken gönderi veya iade işlemi açılamaz. |
+| A05 | Salt okunur orijinal T-10/T-12 tarife snapshot ve kısmi iade örneği; yeni tarife geçmişi değiştirmez. |
+| A06 | Atanmış destek/rol/gerekçe ve maskeli teknik görünüm; özel ERP verisi veya yetki yükseltme yok. |
+| A07 | Sentetik tarih/fiyat geçmişi, sponsor etiketi veya kupon koşuluyla yayımlanmamış kampanya taslağı. |
+| A08 | Başlık/slug/menü sırası/kapsam; canonical/noindex önizlemesi, canlı sitemap/feed/yayın yok. |
+| A09 | Maskeli kendi hedef iş durumu; yalnız kesin başarısız işe bir tekrar planı, unknown/completed yeniden yürütülemez. |
+| M01 | Kamu kategorisi/ürün filtresi; doğrulanmamış merkezi ürün adayı keşfe kapalı; boş sonuç açıklaması. |
+| M02 | Türkçe arama, kategori/fiyat aralığı/sıralama ve temizleme; ürün sonuçları özel veri içermez. |
+| M03 | Korunan seçili satıcı teklifi ile merkezi varyant/güncel fiyat-stok incelemesi; aynı örnek sepet. |
+| M04 | Ürün/kanal/hedef fiyat bazlı ayrı opt-in alarm taslağı ve iptal; varsayılan izin kapalı, gerçek mesaj yok. |
+| M05 | Aynı seçili sepet, sentetik adres/teslimat/fiyat-stok ve ön bilgi; stale/offline durumda onay yok. |
+| M06 | Aynı sepet kapsamına bağlı durum sorgusu; kesin ret sorgusu sonrası tek tekrar planı; yeni query tüketimi sıfırlamaz; gerçek ödeme kapalı. |
+| M07 | Yalnız müşterinin sipariş/paket/zaman çizgisi ve doğrulanmamış belge durumu; başka müşteri kaydı yok. |
+| M08 | Orijinal satır ve kalan miktara bağlı cayma/kusur ya da destek taslağı; ikinci iade talebi miktarı aşamaz. |
+| M09 | Kendi tercih/adres/veri hakkı taslağı; ticari ileti/push varsayılan kapalı, gerçek silme/mesaj/gönderim yok. |
+
+Gerçek browser/görsel sonucu: Yerel Chromium 143.0.7499.0 / Playwright 1.57.0: v1.2 345/345; v1.4 544/544 (345+199); aynı final v1.5 HTML üzerinde 1624/1624 (korunan 345+199 ve yeni 1080). Üç sürüm toplamı 2513 kontrol yürütümüdür; 2513 ayrı yeni ürün şartı değildir. Gerçek tarayıcıda Manrope yüklendi; 36 ekran için ölçülen kontrast, 44px hedef ve 320px reflow kontrolleri; 38 klavye/focus, 104 ilişkili alan-hata ve 6 route/focus kontrolü PASS. 108 normal düzen ve 180 alternatif durum kontrolü PASS; kapsamlı üretim WCAG sertifikası veya fiziksel cihaz kanıtı değildir. Eski generic işlem bildiriminin bir ekranın ayrıntılı domain uygulaması sayılması yerine yukarıdaki sonlu örnek davranış ve negatif sınır değerlendirilir.
+
+AC06, 36 W06 ekranı (E01–E18/A01–A09/M01–M09), C06-01–10 ortak bileşeni ve R06-01–23 prototip/test izini kapsar. Yeni oturum veya özellik numarası açılmaz. Bu kapsamın ayrıntılı sentetik etkileşim, görsel/erişilebilirlik kontrolleri ve güncel Push/PR kanıtı tamamlandığında 06 prototip kabulü kapanabilir. Üretim WPF/Android/iOS, tam WCAG uygunluğu, gerçek Hub/sağlayıcı/cihaz, hukuki uzman görüşü, gerçek verili migration ve pilot kabulleri kendi mevcut numaralı oturumlarında açık kalır; bunlar 06 prototipinin tekrar tekrar çalıştırılmasını gerektiren yeni kapanış şartları değildir.

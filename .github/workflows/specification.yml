@@ -46,3 +46,18 @@ jobs:
         run: python tools/check_session06_prototype.py prototypes/session06/pazardayiz-v1.4.html
       - name: AC06 v1.4 new prototype behavior and negative cases
         run: python tools/check_session06_extension.py
+      - name: AC06 v1.5 retains all 345 baseline checks
+        run: python tools/check_session06_prototype.py prototypes/session06/pazardayiz-v1.5.html
+      - name: AC06 v1.5 retains all 199 extension checks
+        run: python tools/check_session06_extension.py prototypes/session06/pazardayiz-v1.5.html
+      - name: AC06 v1.5 domain flows, accessibility and source-bound screenshots
+        env:
+          PZ_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python tools/check_session06_v15.py --evidence-dir artifacts/session06-v15
+      - name: Upload AC06 v1.5 browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pazardayiz-session06-v15-${{ github.event_name }}-${{ github.run_id }}
+          path: artifacts/session06-v15
+          if-no-files-found: error

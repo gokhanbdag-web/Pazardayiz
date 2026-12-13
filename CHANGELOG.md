@@ -31,3 +31,27 @@ Taban `6eb74798d23559f04b5a14d486e42df7f5813b4c` Push 49095160341 + PR 490951648
 ### v1.4 CI kanıt kaydı — 13.12.2026
 
 Uygulama `3d84b0b250be02c4e8448177a123f78e08ad996b` için [Push 49111147037](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49111147037) ve [PR 49111151700](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49111151700) toplam 4/4; Chromium143.0.7499.4 üzerinde v1.2 345 ve v1.4 544 gerçek kontrol başarılı. Hafıza/devir kanıtı ayrı commit ile yazıldı; onun güncel head CI’sı ayrıca doğrulanır. AC06 OPEN, 07 yok; sıradaki Kuyumcu06/60.
+
+## 13.12.2026 — 06/80 v1.5: sınırlı prototip kabul kaydı
+
+v1.5, GitHub v1.4 üzerinden yeni izlenebilir geliştirme sürümüdür. v1.2 ve v1.4 HTML baytları korunur; önceki kişisel v1.3/384 dosyası erişilebilir depo ve çalışma alanında bulunamadı, kurtarıldığı veya eski 384 kontrolün yeniden doğrulandığı iddia edilmez. v1.4 kaynak SHA256: `a240f98e9602d8e9574d2a58d5688e8671ec00c38aaf6bceeca4dbf99a3106f1`; yeni v1.5 SHA256: `0795a1aaec460c897272691611689568af54262824fb2d82be864cbbbac15838`.
+
+- 36 ekran grubuna alana özgü geçerli/olumsuz örnek, önizleme ve sayfa hafızasında kayıt; A03/A05 salt okunur.
+- İncelenen değer/kaynak/kapsam değişince onayı iptal eden ortak motor; açık ayrı onay, eski event handler ve tekrar planı engelleri.
+- Aynı mobil sepet/tutar, kendi sipariş ve orijinal iade sınırı; varsayılan kapalı izinler ve kamu/özel veri ayrımı.
+- Konsept 2 ve 11 sektör korunarak gerçek font ve ölçülebilir prototip erişilebilirliği/görsel kanıtı için çalışma.
+- Eski v1.2/v1.4 ve 345/199 regresyonların korunması; yeni test/kanıt sayılarını gerçek çıktıyla tamamlama.
+
+### Giderilen kök nedenler
+
+- Yalnız genel işlem bildirimi üreten ekranlar, 36 ekrana özgü alan/önizleme/negatif doğrulama ve sayfa hafızası taslaklarıyla tamamlandı; A03/A05 düzenleme yetkisi almadı.
+- Önizleme, onay ve uygulama aynı ekran/kapsam/kaynak/değer sürümüne bağlandı; alan veya kaynak değişince onay düşer. Ayrılmış eski handler, zorla enabled düğme, onaysız uygulama ve aynı planı tekrar tüketme reddedilir.
+- Mobil sepet/satıcı/tutar ve orijinal iade miktarı korunur; unknown/pending ödeme veya mali sonuç tahsilata/tekrara izin vermez, yeni sorgu tüketilmiş tek tekrar planını yeniden açmaz.
+- Geçersiz mobil alanın başlıktaki kaydırma altında kalması, ilgili alana focus ve merkeze görünür kaydırma ile giderildi; son hash üzerinde ilgili kontroller yeniden çalıştırıldı.
+- Arial fallback ile kalan tipografi yerine lisans metniyle gömülü gerçek Manrope yüklenir; ilişkili alan hataları, görünür klavye odağı, aktif hedef boyutu ve ölçülen kontrast aynı tarayıcı koşusunda doğrulandı.
+
+Eski 345/199 test dosyaları ve v1.2/v1.4 HTML baytları değiştirilmedi; yeni kontrol başarısı için eski kontroller gevşetilmedi.
+
+**Yeni yerel kanıt:** `0795a1aaec460c897272691611689568af54262824fb2d82be864cbbbac15838` hashli v1.5 üzerinde Yerel Chromium 143.0.7499.0 / Playwright 1.57.0: v1.2 345/345; v1.4 544/544 (345+199); aynı final v1.5 HTML üzerinde 1624/1624 (korunan 345+199 ve yeni 1080). Üç sürüm toplamı 2513 kontrol yürütümüdür; 2513 ayrı yeni ürün şartı değildir. JS pageerror, HTTP(S) isteği ve console error: 0. Makinece okunabilir iz: [prototypes/session06/pazardayiz-v1.5-evidence.json](prototypes/session06/pazardayiz-v1.5-evidence.json); yerel screenshot manifest SHA256 `05eb9d5a226adba90c31bf82baea3aab22329bfa22d4d63296a50a584abda19e`. Yeni exact-head Push/PR kanıtı bekleniyor. Bu kayıt yalnız yukarıdaki HTML hashinin yerel sonucunu kesinleştirir. Bu kaydı taşıyan son çalışma dalı commit’inin literal checkout SHA, Push/PR run ve dört zorunlu job sonucu [PR #1 güncel kapanış kaydına](https://github.com/gokhanbdag-web/Pazardayiz/pull/1) yazılacaktır. Bu metnin kendi commit hashini içermesi için yeni kanıt commit döngüsü kurulmaz; kabul kararı güncel PR head ile aynı SHA üzerinde 4/4 gerçek başarı ve görsel kapsam tamamlanması koşuluna bağlıdır.
+
+AC06, 36 W06 ekranı (E01–E18/A01–A09/M01–M09), C06-01–10 ortak bileşeni ve R06-01–23 prototip/test izini kapsar. Yeni oturum veya özellik numarası açılmaz. Bu kapsamın ayrıntılı sentetik etkileşim, görsel/erişilebilirlik kontrolleri ve güncel Push/PR kanıtı tamamlandığında 06 prototip kabulü kapanabilir. Üretim WPF/Android/iOS, tam WCAG uygunluğu, gerçek Hub/sağlayıcı/cihaz, hukuki uzman görüşü, gerçek verili migration ve pilot kabulleri kendi mevcut numaralı oturumlarında açık kalır; bunlar 06 prototipinin tekrar tekrar çalıştırılmasını gerektiren yeni kapanış şartları değildir.
