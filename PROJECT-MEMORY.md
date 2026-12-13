@@ -1,5 +1,11 @@
 # Kalıcı proje hafızası
 
+## Güncel 001/852 — P07/80, Master v1.7 / 13.12.2026
+Excel 852 benzersiz ID ve ilk 12 sıra doğrulandı; üç master aynı blob 586aad1768c448fe0290c40896836930207ba3f1, [plan özeti](https://github.com/gokhanbdag-web/Pazardayiz/blob/docs/ecosystem-master-prompt/ECOSYSTEM-COMPLETION-PLAN.md) a006f53dd510c330bc1173154c3f90a0e9b6cf5e. AC06 head 18da02f3... kabul, 4/4 ve 1624 prototip kontrolü korunur. Core e69573bd 35/36 (Chromium paket sunucusu 403), Hub 19d61eb3 0/8, Kuyumcu b8c0456c 4/4/K06 açık. P07 tasarım başladı: [mimari/ERD/API/otorite ve DLT01–06 fark matrisi](contracts/07-ARCHITECTURE-BOUNDARIES.md), SQLite ilişki fixture ve 10 Python test metodu (CI bekleniyor). Bunlar üretim API/Hub/DB/cihaz kabulü değildir; I01 tam izlenebilirlik, tam ERD/tehdit review, gerçek wire/transaction ve yeni exact-head 4/4 açık. AC07 açık, P08 başlamadı. Kabul edilen 25 tarihsel, yeni paket 0/852. D01–D24, 11 sektör, konsept2, D17 default OFF ve eski testler korunur. Core/Hub kaynak kodu değişmedi. Yalnız üç ortak docs dalı ve Pazardayız çalışma dalı; main/merge/deploy/force yok.
+
+> Önceki kayıtlar tarihsel; güncel PR kanıtı esas.
+
+
 > **Güncel kayıt — 13.12.2026 / v1.5:** 01–05/80 tarihsel kabulü korunur. 06/80 için sonlu 36 ekran + 10 bileşen + 23 test izi yerel prototip kanıtıyla ele alındı: v1.5 **1624/1624**, HTML SHA256 `0795a1aaec460c897272691611689568af54262824fb2d82be864cbbbac15838`. Görsel inceleme 324/324; yeni commit’in **exact-head Push/PR 4/4 kanıtı bekleniyor**. Nihai 06 kabulünü [PR #1 güncel head kanıtı](https://github.com/gokhanbdag-web/Pazardayiz/pull/1) belirler; eski SHA kabulü taşınmaz ve bu dosyanın kendi SHA’sı için yeni kanıt commit döngüsü kurulmaz. 07 başlamadı. Üretim/native/sağlayıcı/cihaz/hukuk/pilot kapıları kendi mevcut ileri oturumlarında açıktır. Sıradaki yetkili üçlü dilim **Kuyumcu 06/60**. Aşağıdaki eski durum başlıkları tarihsel kayıttır.
 
 > **Güncel durum — 13.12.2026:** 01–05/80 kabulü korunur. v1.4 uygulama commit’i `3d84b0b` için gerçek Push/PR CI 4/4 ve yeni sürüm 544/544, korunmuş v1.2 345/345 doğrulandı. Bu kanıt kaydı commit’inin güncel head CI’sı ayrıca kontrol edilir. AC06 genel kabulü OPEN, 07 başlamadı; sonraki üçlü dilim Kuyumcu 06/60. Aşağıdaki eski durumlar tarihsel; en sondaki v1.4 kaydı ve TEST-RESULTS.md güncel kanıtı esas alınır.

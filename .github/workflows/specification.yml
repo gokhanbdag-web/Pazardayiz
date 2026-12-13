@@ -38,6 +38,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/check_specification.py
+      - name: AC07 isolated architecture contract checks
+        run: python tools/check_session07_contract.py
       - run: python -m pip install playwright==1.57.0
       - run: python -m playwright install --with-deps chromium
       - name: AC06 isolated browser prototype regressions
