@@ -112,6 +112,10 @@ if '--documents-only' not in sys.argv:
         assert 'EKOSİSTEM-02' in (root/name).read_text(encoding='utf-8'), name
     for term in ('many-to-many','%8 + KDV','f8c96db97489ddc4803a58886624aa5b8fe52715'):
         assert term in decisions, term
-    for term in ('33/33','18/18','108/108','180/180'):
+    for term in ('57/57','18/18','108/108','180/180','345'):
         assert term in acceptance, term
     print('PASS: EKOSISTEM-02 and AC06 v2 evidence trace; runtime and final acceptance remain separate')
+
+    import hashlib
+    assert hashlib.sha256((root/'prototypes/session06/pazardayiz-v1.2.html').read_bytes()).hexdigest()=='5d4478a53ba9fe5124c36dbb6dc6a90579ee559904515abb6f11ff0ccd380540'
+    print('PASS: exact tested HTML bytes; browser execution separate')
