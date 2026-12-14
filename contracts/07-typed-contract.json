@@ -1,0 +1,261 @@
+{
+  "status": "Finite P07 design candidate; no live endpoint or cryptographic acceptance. Local archive/support use separate locally authenticated context, not mandatory Hub availability.",
+  "envelope": {
+    "app": "id",
+    "sector": "id",
+    "tenant": "id",
+    "actor": "id",
+    "device": "nullable_id",
+    "store": "id",
+    "connection": "id",
+    "target": "id",
+    "capability": "id",
+    "source_kind": "source_kind",
+    "event_id": "id",
+    "idempotency_key": "id",
+    "version": "positive",
+    "authority_epoch": "positive",
+    "policy_revision": "positive",
+    "payload_digest": "digest",
+    "stream": "id",
+    "sequence": "positive"
+  },
+  "operations": {
+    "catalog.projection": {
+      "principal": "hub_service",
+      "owner": "P17–18/65",
+      "fields": {
+        "category": "id",
+        "parent": "nullable_id",
+        "distribution_version": "positive",
+        "schema_version": "positive",
+        "schema_digest": "digest",
+        "ancestor_ids": "ids"
+      }
+    },
+    "channel.publish": {
+      "principal": "verified_channel_route",
+      "owner": "P20/53/65–67",
+      "fields": {
+        "variant": "id",
+        "offer": "id",
+        "price": "money",
+        "currency": "currency",
+        "approval_digest": "digest"
+      }
+    },
+    "stock.allocate": {
+      "principal": "stock_writer",
+      "owner": "P40/52",
+      "fields": {
+        "scope": "id",
+        "pool": "id",
+        "allocation": "id",
+        "unit": "id",
+        "quantity": "quantity",
+        "lease_expires": "positive"
+      }
+    },
+    "stock.reserve": {
+      "principal": "verified_order_route",
+      "owner": "P38–40/52",
+      "fields": {
+        "allocation": "id",
+        "order_line": "id",
+        "quantity": "quantity",
+        "unit": "id"
+      }
+    },
+    "stock.close": {
+      "principal": "stock_writer",
+      "owner": "P52/67",
+      "fields": {
+        "allocation": "id",
+        "lease": "id",
+        "final_cursor": "nonnegative",
+        "close_digest": "digest",
+        "reconciliation_digest": "digest"
+      }
+    },
+    "payment.start": {
+      "principal": "customer",
+      "owner": "P37–38",
+      "fields": {
+        "checkout": "id",
+        "amount": "money",
+        "currency": "currency"
+      }
+    },
+    "payment.event": {
+      "principal": "hub_service",
+      "owner": "P38/46–48/68",
+      "fields": {
+        "provider": "id",
+        "attempt": "id",
+        "provider_event": "id",
+        "outcome": "payment_outcome",
+        "amount": "money",
+        "currency": "currency",
+        "evidence_digest": "digest"
+      }
+    },
+    "payment.refund": {
+      "principal": "authorized_order_actor",
+      "owner": "P43–48",
+      "fields": {
+        "allocation": "id",
+        "order_line": "id",
+        "amount": "money",
+        "currency": "currency",
+        "evidence_digest": "digest"
+      }
+    },
+    "tariff.projection": {
+      "principal": "hub_service",
+      "owner": "P45–48/65",
+      "fields": {
+        "category": "id",
+        "tariff_version": "positive",
+        "valid_from": "nonnegative",
+        "valid_to": "nullable_positive",
+        "inherit": "bool",
+        "rate_bps": "bps",
+        "tax_policy": "id",
+        "rounding_policy": "id",
+        "evidence_digest": "digest"
+      }
+    },
+    "tariff.quote": {
+      "principal": "verified_seller",
+      "owner": "P45/53/67",
+      "fields": {
+        "offer": "id",
+        "category": "id",
+        "manual_price": "money",
+        "currency": "currency",
+        "tariff_version": "positive"
+      }
+    },
+    "migration.preview": {
+      "principal": "verified_source_grant",
+      "owner": "P24/49–52/66",
+      "fields": {
+        "source_instance": "id",
+        "source_version": "id",
+        "method": "method",
+        "rights": "rights",
+        "data_group": "id",
+        "manifest_digest": "digest",
+        "rows_digest": "digest"
+      }
+    },
+    "migration.approve": {
+      "principal": "owner",
+      "owner": "P49–52",
+      "fields": {
+        "preview": "id",
+        "preview_digest": "digest",
+        "grant_revision": "positive"
+      }
+    },
+    "migration.apply": {
+      "principal": "authorized_import_worker",
+      "owner": "P49–52",
+      "fields": {
+        "preview": "id",
+        "approval": "id",
+        "approved_digest": "digest",
+        "data_group": "id",
+        "source_key": "id",
+        "row_digest": "digest",
+        "checkpoint": "positive"
+      }
+    },
+    "migration.cutover": {
+      "principal": "stock_writer_owner",
+      "owner": "P52/67",
+      "fields": {
+        "approval": "id",
+        "approved_digest": "digest",
+        "scope": "id",
+        "old_writer": "writer",
+        "new_writer": "writer",
+        "freeze_digest": "digest",
+        "final_delta_digest": "digest",
+        "reconciliation_digest": "digest"
+      }
+    },
+    "fiscal.query": {
+      "principal": "authorized_local_device",
+      "owner": "P58/64/78",
+      "fields": {
+        "operation": "id",
+        "amount": "money",
+        "currency": "currency"
+      }
+    },
+    "archive.read_export": {
+      "principal": "local_archive_reader",
+      "owner": "P63/64",
+      "fields": {
+        "archive": "id",
+        "action": "archive_action",
+        "retention_policy": "id"
+      }
+    },
+    "support.consent": {
+      "principal": "local_owner",
+      "owner": "P63/75",
+      "fields": {
+        "support_principal": "id",
+        "allowed_scope": "ids",
+        "expires_at": "positive",
+        "action": "consent_action"
+      }
+    }
+  },
+  "results": {
+    "accepted": "APPLIED_OR_REPLAY",
+    "pending": "SEQUENCE_GAP_OR_OUTCOME_UNKNOWN",
+    "denied": "INVALID_OR_UNAUTHORIZED",
+    "conflict": "IDENTITY_OR_VERSION_CONFLICT",
+    "reconcile": "RECONCILIATION_REQUIRED"
+  },
+  "enums": {
+    "payment_outcome": [
+      "captured",
+      "definitive_failure",
+      "unknown"
+    ],
+    "archive_action": [
+      "read",
+      "export"
+    ],
+    "consent_action": [
+      "grant",
+      "revoke"
+    ],
+    "method": [
+      "api_continuous",
+      "api_once",
+      "file_once",
+      "db_once"
+    ],
+    "right": [
+      "source_read",
+      "source_export",
+      "source_import",
+      "source_sync"
+    ],
+    "source_kind": [
+      "own_erp",
+      "web_integration",
+      "external_erp"
+    ],
+    "writer": [
+      "pazardayiz_erp",
+      "kodpazar_stock",
+      "source_erp"
+    ]
+  }
+}
