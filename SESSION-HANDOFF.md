@@ -1,4 +1,22 @@
-# Oturum devir kaydı
+# Oturum devri
+
+[852 oturumluk plan](ECOSYSTEM-COMPLETION-PLAN.md) · [Ortak anayasa](ECOSYSTEM-MASTER-PROMPT.md)
+
+## Güncel kayıt
+
+**001 · Pazardayız teknik tasarımı · Kabul bekliyor**
+
+14 Aralık 2026 UTC · Projenin 07/80 çalışması. 01–06 önceki plana aittir. Son ortak kayıtta önce [KodPazar 006](https://github.com/gokhanbdag-web/Kodpazar/blob/main/SESSION-HANDOFF.md) tamamlanacak.
+
+Sıra bu projeye geldiğinde [tasarım incelemesindeki](contracts/07-DESIGN-REVIEW-V03.md) veri modeli, API ve Hub sorumluluklarını güncel kaynak ve testlerle karşılaştır. Tasarım onayı açık olduğu sürece prototipe geçme. Kabul sonrası kullanıcı geçişiyle [Kuyumcular Çarşısı 002](https://github.com/gokhanbdag-web/Kuyumcu/blob/main/SESSION-HANDOFF.md) gelir.
+
+## Bu depoda kabul edilen plan oturumları
+
+Henüz yok. Yeni kabulde bu bölüme yalnız oturum numarasını, tarihi ve kanıt bağlantısını ekle. Güncel kaydı yerinde güncelle.
+
+## Tarihsel kayıtlar
+
+Aşağıdaki eski yönlendirmelerin yerine üstteki güncel kaydı ve ortak planı kullan.
 
 ## 13.12.2026 — P07/80 continuation, Master v1.8 / v0.3
 Authorized draft PR1 preparation/master-specification; start efb9e00caf9adea1e5373409cb617b597fa87fc0, main 40d86ce296dc4c5813fc99bd7c0c268b901413bd. Three common docs refs af69cc34/7499c19a/bc2e0019, identical Master 5e64c6f47b4c22ee9421e1a937b37620a8221287 and plan a006f53dd510c330bc1173154c3f90a0e9b6cf5e. Parent Push49157016565 and PR49157020572 all four actual checkout logs verified; 10+11 P07 test methods and AC06 345/199/1080 regressions passed. AC06 historical accepted at 18da02f3 remains valid. Core 15e248b C15-A accepted on 285e3b0, current B01 CI failure; actual job151225004398 SQLSTATE HY000 1364 Field description doesn't have a default value, fix only in next authorized Core turn. Hub 19d61eb3 0/8; K06 28ed973 4/4 recorded PR evidence, unresolved reconciliation. 25 historical +1/852 new =26/877, AC07 open.
