@@ -4,17 +4,21 @@
 
 ## Güncel kayıt
 
-**001 · Pazardayız teknik tasarımı · Güncel aday / CI ve kabul bekliyor**
+**001 · Pazardayız teknik tasarımı · TAMAMLANDI / KABUL EDİLDİ**
 
-14 Aralık 2026 UTC · Taban main `08a1bf712a3e5ce9b4fc687bf78158d258d13c04`, çalışma dalı `feature/001-architecture-acceptance`. KodPazar 006 kabulü ve son main 18/18 doğrulandı. Eski PR #1 birleştirilmiş; 001 henüz sayılmadı.
+14 Aralık 2026 UTC · [PR #4 kesin kabul kaydı](https://github.com/gokhanbdag-web/Pazardayiz/pull/4#issuecomment-7699743037). Teknik tasarım kaynağı `2baf7180526e6abade82aa7adb25eec89f76d6df`, birleşmiş main `33a6a407c0ea98cd18ffe26848ddcf8a53cfaa2f`; birebir tree `2f5c66d28264ccebbd698a80ee987c4c3952f2bb`. [Push](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49287022277) 2/2 + [PR](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49287032981) 2/2, dört ham log exact kaynak ve sıfır Actions error. İki specification job 40/40 (10+11+10+9) teknik test, Chromium 143.0.7499.4 ve önceki AC06 tarayıcı regresyonları başarılı. Node20 action deprecation uyarısı var, başarısızlık yok. [Birleşmiş main CI](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49292112953) bu kayıt sırasında documents başarılı, specification çalışıyor; sonucu ayrıca kontrol edilir.
 
-[Teknik tasarım kapanış adayı](contracts/07-DESIGN-FINAL.md), [17 tipli işlem](contracts/07-typed-contract.json), [izole negatif ve durum testleri](tools/check_session07_final.py). Mevcut 181 varlık/73 ilişki/17 işlem, 31 eski P07 test metodu ve AC06 regresyonları korunur. T01/T02 stok/close, T04 tarife aralık/kalıtım, T05 onay/freeze/cutover, sahiplik ve tehdit sorumluları tanımlandı. Yeni testler gerçek API/cihaz/MariaDB/Hub kabulü değildir. Yeni exact-head Push+PR 4/4 ham logları ve sonlu tasarım incelemesi açık; P08 başlamadı. I01 tam semantik inceleme ayrı. Kabul sonrası kullanıcı geçişiyle Kuyumcu 002, ardından Core 009.
+[Kapanış tasarımı](contracts/07-DESIGN-FINAL.md), [17 tipli işlem](contracts/07-typed-contract.json), [izole testler](tools/check_session07_final.py): 181 varlık, 73 ilişki, 17 işlem; R07-01–10 sonlu tasarım incelemesi, stok/close, tarife aralık/kalıtım, preview/onay/rollback/freeze/cutover ve güvenlik sorumluları. Önceki 31 test ve AC06 kabulü korunur. Bu tasarım kabulüdür; gerçek kriptografi/digest bağlama, MariaDB fiziksel model ve concurrency, Hub E2E, cihaz/sağlayıcı/hukuk/pilot ve I01 tam semantik denetimi mevcut sonraki oturumlarına aittir. P08 başlamadı. Yeni main regresyonu çıkarsa aynı kapsamda giderilir. Ayrı dağıtım yapılmadı.
 
-Tamamlanan / Toplam / Kalan: **2 / 852 / 850**.
+**Sıradaki somut eylem:** Kullanıcı geçişiyle [Kuyumcu 002](https://github.com/gokhanbdag-web/Kuyumcu/blob/main/SESSION-HANDOFF.md), sonra KodPazar 009. 001 yeniden açılmaz, somut regresyon hariç. Bu salt kalıcı kabul kaydı yeni oturum veya yeni teknik kabul kapısı değildir.
+
+Tamamlanan / Toplam / Kalan: **3 / 852 / 849**.
 
 ## Bu depoda kabul edilen plan oturumları
 
-Henüz yok. Yeni kabulde bu bölüme yalnız oturum numarasını, tarihi ve kanıt bağlantısını ekle. Güncel kaydı yerinde güncelle.
+| Oturum | Tarih | İş ve kanıt |
+|---|---|---|
+| 001 | 14 Aralık 2026 | [Teknik tasarım, 40 test ve exact-head 4/4 CI](https://github.com/gokhanbdag-web/Pazardayiz/pull/4#issuecomment-7699743037) |
 
 ## Tarihsel kayıtlar
 
