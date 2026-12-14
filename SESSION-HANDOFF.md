@@ -4,11 +4,13 @@
 
 ## Güncel kayıt
 
-**001 · Pazardayız teknik tasarımı · Kabul bekliyor**
+**001 · Pazardayız teknik tasarımı · Güncel aday / CI ve kabul bekliyor**
 
-14 Aralık 2026 UTC · Projenin 07/80 çalışması. 01–06 önceki plana aittir. Son ortak kayıtta önce [KodPazar 006](https://github.com/gokhanbdag-web/Kodpazar/blob/main/SESSION-HANDOFF.md) tamamlanacak.
+14 Aralık 2026 UTC · Taban main `08a1bf712a3e5ce9b4fc687bf78158d258d13c04`, çalışma dalı `feature/001-architecture-acceptance`. KodPazar 006 kabulü ve son main 18/18 doğrulandı. Eski PR #1 birleştirilmiş; 001 henüz sayılmadı.
 
-Sıra bu projeye geldiğinde [tasarım incelemesindeki](contracts/07-DESIGN-REVIEW-V03.md) veri modeli, API ve Hub sorumluluklarını güncel kaynak ve testlerle karşılaştır. Tasarım onayı açık olduğu sürece prototipe geçme. Kabul sonrası kullanıcı geçişiyle [Kuyumcular Çarşısı 002](https://github.com/gokhanbdag-web/Kuyumcu/blob/main/SESSION-HANDOFF.md) gelir.
+[Teknik tasarım kapanış adayı](contracts/07-DESIGN-FINAL.md), [17 tipli işlem](contracts/07-typed-contract.json), [izole negatif ve durum testleri](tools/check_session07_final.py). Mevcut 181 varlık/73 ilişki/17 işlem, 31 eski P07 test metodu ve AC06 regresyonları korunur. T01/T02 stok/close, T04 tarife aralık/kalıtım, T05 onay/freeze/cutover, sahiplik ve tehdit sorumluları tanımlandı. Yeni testler gerçek API/cihaz/MariaDB/Hub kabulü değildir. Yeni exact-head Push+PR 4/4 ham logları ve sonlu tasarım incelemesi açık; P08 başlamadı. I01 tam semantik inceleme ayrı. Kabul sonrası kullanıcı geçişiyle Kuyumcu 002, ardından Core 009.
+
+Tamamlanan / Toplam / Kalan: **2 / 852 / 850**.
 
 ## Bu depoda kabul edilen plan oturumları
 
