@@ -8,6 +8,7 @@ try {
     if (!$dir || !str_starts_with($dir,'/')) { throw new RuntimeException('Absolute state directory required'); }
     $maintenance=new Maintenance($dir);
     $command=$argv[1]??'';
+    $maintenance->synchronized(true, function() use ($command,$maintenance): void {
     if ($command==='maintenance:on') { $maintenance->enable(); }
     else {
         $db=Database::connect();
@@ -19,6 +20,7 @@ try {
             default=>throw new RuntimeException('Unknown lifecycle command'),
         };
     }
+    });
 } catch (Throwable $e) {
     fwrite(STDERR,"Lifecycle operation failed; check controlled operator logs and migration journal.\n");
     exit(1);
