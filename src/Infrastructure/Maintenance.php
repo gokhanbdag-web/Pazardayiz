@@ -9,6 +9,17 @@ final class Maintenance
     {
         if (!is_dir($directory) || is_link($directory)) { throw new RuntimeException('Invalid maintenance directory'); }
     }
+    public function synchronized(bool $exclusive, callable $operation): mixed
+    {
+        $path=$this->directory.'/lifecycle.lock';
+        if (is_link($path)) { throw new RuntimeException('Invalid lifecycle lock'); }
+        $fp=fopen($path,'c+');
+        if ($fp===false) { throw new RuntimeException('Cannot open lifecycle lock'); }
+        try {
+            if (!flock($fp,($exclusive?LOCK_EX:LOCK_SH)|LOCK_NB)) { throw new RuntimeException('Lifecycle busy'); }
+            return $operation();
+        } finally { fclose($fp); }
+    }
     public function active(): bool { return file_exists($this->directory.'/maintenance.flag') || is_link($this->directory.'/maintenance.flag'); }
     public function enable(): void
     {
