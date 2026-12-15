@@ -31,6 +31,7 @@ final class Migrator
     }
     public function migrate(): void
     {
+        if ($this->db->inTransaction() || (int)$this->db->query('SELECT @@autocommit')->fetchColumn()!==1) { throw new RuntimeException('Migration requires autocommit'); }
         $lock=$this->lockName();
         $q=$this->db->prepare('SELECT GET_LOCK(?,0)');$q->execute([$lock]);
         if ((int)$q->fetchColumn()!==1) { throw new RuntimeException('Migration locked'); }
