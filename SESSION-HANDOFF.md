@@ -180,3 +180,5 @@ Yalnız Kuyumcu yetkili çalışma dalına normal commit ve gerçek kalıcı haf
 ```
 
 010 ek CI kaydı: 1b085f91 OLS Push/PR imaj indirildi ancak HTTP bağlantısı exit 7; 8 başarılı, 2 specification çalışıyor. Kesin kök neden henüz kanıtlanmadı. LSWS kontrol betiği ile başlangıç, config test, container state ve durmuş container logları eklendi; doğrulanmış imaj digest sabitlendi. Yeni exact-head 12/12 ve main 6/6 şartı korunur.
+
+010 OLS 67e032a7: Push/PR config test exit 1, unsupported serverRoot; custom minimal server config replaced with extension of vendor image defaults, dedicated listener/vhost and LSAPI unchanged. Exact-head retest required; acceptance open.
