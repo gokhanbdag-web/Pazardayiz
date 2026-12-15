@@ -6,7 +6,7 @@
 
 **010 · Kurulum, migration, güncelleme ve bakım (P10) · IN_PROGRESS / CI_PENDING**
 
-15 Aralık 2026 UTC. Taban `f4eaaca77cf8516945d18333545339d01944e1af`; dal `feature/010-installation-lifecycle`. 001/004/007 ve Kuyumcu 008 kabulü korunur; sayaç 9/852/843. Ortak plan ve master üç depoda eşit. CLI lifecycle, sıralı checksum migration ve durable dirty marker, sürüm kontrolü, bakım kilidi ve HTTP fail-closed, gerçek MariaDB upgrade/replay/restore ve HTTP testleri eklendi. İlk migration yalnız kurulum metadata; domain şemaları kendi oturumlarında. Tek sunucu kilit kapsamı; gerçek OpenLiteSpeed SAPI ve canlı dağıtım kanıtı yok. CI ve kabul açık; 011 ve 012 başlatılmaz.
+15 Aralık 2026 UTC. Taban `f4eaaca77cf8516945d18333545339d01944e1af`; dal `feature/010-installation-lifecycle`. 001/004/007 ve Kuyumcu 008 kabulü korunur; sayaç 9/852/843. Ortak plan ve master üç depoda eşit. CLI lifecycle, sıralı checksum migration ve durable dirty marker, sürüm kontrolü, bakım kilidi ve HTTP fail-closed, gerçek MariaDB upgrade/replay/restore ve HTTP testleri eklendi. İlk migration yalnız kurulum metadata; domain şemaları kendi oturumlarında. Tek sunucu kilit kapsamı; gerçek OpenLiteSpeed SAPI ve canlı dağıtım kanıtı yok. İlk aday d89e4bd0 Push/PR 8/10; iki Foundation lint hatası public/index.php namespace escaping, iki ham logda doğrulandı; düzeltildi. Restore SQL shell quoting de düzeltildi. Yeni exact-head CI ve gerçek OpenLiteSpeed SAPI kanıtı açık; 011 ve 012 başlatılmaz.
 
 ### Önceki kabul (007)
 
