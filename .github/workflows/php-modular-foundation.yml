@@ -1,0 +1,58 @@
+name: PHP modular foundation
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: ci-root-only-password
+          MARIADB_DATABASE: pz007_ci
+          MARIADB_USER: pz007
+          MARIADB_PASSWORD: ci-runtime-only-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      PZ_DB_HOST: 127.0.0.1
+      PZ_DB_NAME: pz007_ci
+      PZ_DB_USER: pz007
+      PZ_DB_PASSWORD: ci-runtime-only-password
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Exact head
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_mysql
+          coverage: none
+      - name: Lint and integration
+        run: |
+          php -v
+          php -l bootstrap.php
+          find src public tests/integration -name '*.php' -print0 | xargs -0 -n1 php -l
+          php tests/integration/foundation.php
+      - name: Real HTTP front controller
+        run: |
+          php -S 127.0.0.1:8097 -t public public/index.php > /tmp/pz007-http.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8097/health | grep -F '{"status":"ok"}'
+          test "$(curl -s -o /tmp/pz007-response -w '%{http_code}' -X POST http://127.0.0.1:8097/health)" = 405
+          test "$(curl -s -o /tmp/pz007-response -w '%{http_code}' http://127.0.0.1:8097/not-found)" = 404
+          echo 'PASS real HTTP front controller'

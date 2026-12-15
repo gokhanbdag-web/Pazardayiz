@@ -4,6 +4,12 @@
 
 ## Güncel kayıt
 
+**007 · PHP 8.5 modüler uygulama temeli (P09) · IN_PROGRESS / CI_PENDING**
+
+15 Aralık 2026 UTC. Taban `6f902193c22e9e956fc90494eb580f6798c23d2a`; dal `feature/007-php-modular-foundation`. 004/001 ve Kuyumcu 005 kabulü korunur; sayaç 7/852/845. Üç ortak Master/plan blob eşitliği önceki turda doğrulandı. Yeni PHP bootstrap/autoload, PDO/UnitOfWork, HTTP front controller, Router/Response, Module/Kernel/HealthModule ve güvenli hata yönetimi; gerçek MariaDB commit/rollback, nested transaction, yapılandırma, rota/modül reddi ve gerçek HTTP testleri CI'ya eklendi. Önceki prototip/testler değiştirilmedi. Yeni exact-head CI ve kabul açık; 010 kurulum/migrasyon kapsamı başlatılmaz. Ayrı deploy yok.
+
+### Önceki kabul (004)
+
 **004 · Pazardayız çalışan teknik prototip ve performans · TAMAMLANDI / KABUL EDİLDİ**
 
 15 Aralık 2026 UTC. [Kesin kabul kaydı](https://github.com/gokhanbdag-web/Pazardayiz/pull/6#issuecomment-7727410174). Uygulama kaynağı `f5d4191ddda1cf6721b6cb0d717dbac605ee53e1`, birleşmiş main `f5e61f5390508c57f53699774f8dfb213bfa74a4`; source→main files=[], kayıp yok. [Push 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49488638347) + [PR 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49488644150) + [main 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49489123119); 12 ham log exact SHA ve sıfır Actions error. İlk adayın MariaDB DECIMAL JSON tipi hatası giderildi; eşikler ve önceki testler korundu.
