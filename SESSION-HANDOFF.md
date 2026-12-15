@@ -4,6 +4,18 @@
 
 ## Güncel kayıt
 
+**010 · Kurulum, migration, güncelleme ve bakım (P10) · TAMAMLANDI / KABUL EDİLDİ · accepted=true**
+
+15 Aralık 2026 UTC. [PR #9](https://github.com/gokhanbdag-web/Pazardayiz/pull/9) merged; başlangıç main `f4eaaca77cf8516945d18333545339d01944e1af`, kabul edilen kaynak `28d61f651419308a1c204e2df5cb926873ee246c`, birleşmiş ve test edilen main `cfed65617a52cad17ebb29d5e26bae6ef13480f4`. Kaynak→main dosya farkı sıfır, 40 geliştirme commit'i, 11 değişen dosya. CLI lifecycle, sıralı checksum migration, durable dirty marker, sürüm ve bakım kilidi, HTTP fail-closed, gerçek MariaDB upgrade/replay ve disposable backup/restore, HTTP bakım/resume kabul edildi. İlk migration kurulum metadata; domain şemaları ve gerçek dış ERP veri geçişi kendi planlı oturumlarında. Tek sunucu kilit kapsamı.
+
+Exact-head [Push regresyon 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49524654315), [Push foundation 1/1](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49524654533), [PR regresyon 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49524665932), [PR foundation 1/1](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49524665754), [Main regresyon 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49527639997), [Main foundation 1/1](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49527639078). 15/15 gerçek CI ham logu exact-head; sıfır Actions error. Her event 1667 Specification +36 Foundation +4 PHP/MariaDB +1 WPF/SQLite +1 Documents =1709 PASS; toplam 5127 PASS çıktısı (tekrar koşumlar dahil). Önceki kabul ve regresyonlar korunur.
+
+Bağlayıcı kullanıcı altyapı bağımsızlığı kararı: ortak anayasa üç docs dalında aynı blob `71485bf0994695df0eab04f4cf1b1e66a87617ba`; 852 planı değişmedi `be3e9f7a7fc815c282c14c769bc862dfa27d7a89`. Özel OLS CI kaldırıldı, 15/15 kabul kapısı uygulandı. Gerçek hedef sunucu/SAPI/routing/izin/migration/bakım/worker/backup-restore ilk dağıtım ve altyapı değişikliği kabul kapısı; canlı dağıtım yok, OLS veya tüm sunucularda üretim kabulü iddia edilmez.
+
+**Ekosistem: tamamlanan 10 / toplam 852 / kalan 842 (10/852/842). Sıradaki Kuyumcu 011 — MFA, cihaz ve destek kimlikleri (K09); ardından Universal Hub 012 (H01).** 010 bölünmedi. 011 kullanıcı geçişi olmadan başlamaz. Bu kabul commit'i yalnız dokümantasyon; kendi SHA'sının CI sonucu bu kayıtta iddia edilmez.
+
+### 010 tarihsel geliştirme kayıtları (kabul öncesi, artık geçerli kapı değildir)
+
 **15 Aralık 2026 — bağlayıcı kullanıcı kararı:** Altyapı bağımsızlığı; ortak anayasa üç docs dalında blob `71485bf0994695df0eab04f4cf1b1e66a87617ba`, plan değişmedi `be3e9f7a7fc815c282c14c769bc862dfa27d7a89`. P10 özel OLS CI kaldırıldı; gerçek hedef sunucu/SAPI/routing/izin/migration/bakım/worker/backup-restore doğrulaması ilk dağıtım ve altyapı değişikliği kabul kapısıdır. Canlı dağıtım yok. Uygulama kaynakları ve önceki 5+5+5 CI korunur. Aşağıdaki OLS aday kayıtları tarihsel; 18/18 şartı bu kullanıcı kararıyla 15/15 olarak değiştirilmiştir. Nihai kabul açık; sayaç 9/852/843.
 
 **010 · Kurulum, migration, güncelleme ve bakım (P10) · IN_PROGRESS / CI_PENDING**
@@ -39,6 +51,7 @@ Exact-head [Push regresyon 4/4](https://github.com/gokhanbdag-web/Pazardayiz/act
 | 001 | 14 Aralık 2026 | [Teknik tasarım, 40 test ve exact-head 4/4 CI](https://github.com/gokhanbdag-web/Pazardayiz/pull/4#issuecomment-7699743037) |
 | 004 | 15 Aralık 2026 | [AC08 teknik prototip ve 12/12 exact-head CI](https://github.com/gokhanbdag-web/Pazardayiz/pull/6#issuecomment-7727410174) |
 | 007 | 15 Aralık 2026 | [PR #8](https://github.com/gokhanbdag-web/Pazardayiz/pull/8), PHP8.5 modüler temel ve 15/15 exact-head CI |
+| 010 | 15 Aralık 2026 | [PR #9](https://github.com/gokhanbdag-web/Pazardayiz/pull/9), kurulum/migration/güncelleme/bakım, 15/15 exact-head CI |
 
 ## Tarihsel kayıtlar
 
