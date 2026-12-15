@@ -113,3 +113,16 @@ Gerçek sonuç ve kapsam adetleri TEST-RESULTS.md yeni kaydında yer alır; bu p
 | R06-21 | Korunan hardware 33 + E11 vardiya/mutabakat önizlemesi | Yerel PASS; gerçek donanım testi değil |
 | R06-22 | Korunan fiscal 13 +fiscal-context3/payment-state4; tüketilmiş tekrar planı açılmaz | Yerel PASS; gerçek ödeme/sağlayıcı kapalı |
 | R06-23 | v1.2 345; v1.4 544; aynı v1.5 hashinde345+199+1080=1624 | Yerel PASS; final CI ayrı |
+
+## 004 / AC08 — Teknik prototip ve zorunlu test matrisi
+
+| Kapı | Gerçek 004 kanıtı | İleri üretim sahibi |
+|---|---|---|
+| Eski şartname/AC06/AC07 | Mevcut documents + specification ve tüm browser/40 contract kontrolleri aynen | 79 |
+| PHP 8.5/MariaDB 10.11 | disposable InnoDB schema, prepared statements, gerçek HTTP/parallel, scope/replay/stock/outbox, performans | 09–16/40/76 |
+| .NET10 Windows | gerçek WPF build, grid ölçümü, SQLite offline durable replay, AES-GCM sentetik payload | 49–64/77; tam DB şifreleme, DPAPI, install, signing |
+| Mobil | AC06 responsive browser regression; PWA öncelik, native müşteri .NET MAUI aday | 73–74 gerçek Android/iOS build, device, store |
+| Hub/ödeme/kargo/donanım | 001 contract regressions; hiçbir sahte canlı provider veya doğrudan ERP bypass yok | 65–68/77–78 |
+| Güvenlik/performans | scope ve unauthorized negatif, final fixture metrics; üretim secrets/veri yok | 75/76/80 |
+
+Push ve PR başına 4 zorunlu job = 8/8; main 4/4. Önceki iki job ve tüm testler korunur. Exact SHA gerçek log, hiçbir skipped/cancelled başarı değildir. Ölçülen değerler ve hata detayları PR kaydında; başarısızsa aynı 004 düzeltilir. AC08 teknik hazırlık; gerçek üretim Core/Android/iOS, Windows MSI, gerçek sağlayıcı/cihaz, hukuk/pilot ve canlı deployment kendi oturumlarında.

@@ -4,15 +4,13 @@
 
 ## Güncel kayıt
 
-**001 · Pazardayız teknik tasarımı · TAMAMLANDI / KABUL EDİLDİ**
+**004 · Pazardayız çalışan teknik prototip ve performans · Uygulama adayı / CI bekliyor**
 
-14 Aralık 2026 UTC · [PR #4 kesin kabul kaydı](https://github.com/gokhanbdag-web/Pazardayiz/pull/4#issuecomment-7699743037). Teknik tasarım kaynağı `2baf7180526e6abade82aa7adb25eec89f76d6df`, birleşmiş main `33a6a407c0ea98cd18ffe26848ddcf8a53cfaa2f`; birebir tree `2f5c66d28264ccebbd698a80ee987c4c3952f2bb`. [Push](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49287022277) 2/2 + [PR](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49287032981) 2/2, dört ham log exact kaynak ve sıfır Actions error. İki specification job 40/40 (10+11+10+9) teknik test, Chromium 143.0.7499.4 ve önceki AC06 tarayıcı regresyonları başarılı. Node20 action deprecation uyarısı var, başarısızlık yok. [Birleşmiş main CI](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49292112953) bu kayıt sırasında documents başarılı, specification çalışıyor; sonucu ayrıca kontrol edilir.
+15 Aralık 2026 UTC. 001 teknik tasarım [kabulü](https://github.com/gokhanbdag-web/Pazardayiz/pull/4#issuecomment-7699743037) ve birleşmiş main 2/2 korunur. KodPazar 009 Core 1.0.3 [54/54 nihai kabul](https://github.com/gokhanbdag-web/Kodpazar/pull/19#issuecomment-7709402141), kalıcı hafıza PR20 merged d2de497b; Kuyumcu 002 kabul. Taban `dc34d2206e1ec22d0e8536b4292d94c72b6b8e56`, dal `feature/004-technical-prototype`. 004 = eski P08/AC08/F08, yeni alt oturum yok. [Teknik prototip](prototypes/session08/README.md) gerçek PHP 8.5/MariaDB HTTP/stock race/queue ve .NET10 WPF/SQLite offline fixture, [performans](PERFORMANCE.md), [test matrisi](TEST-PLAN.md), [teknoloji](TECHNOLOGY-STACK.md). Mevcut 48 belge/80 plan, F/AC, D01–24, 11 profil, AC06/07 testleri korunur. Yeni Push4 + PR4 = 8/8 ve main4/4 ham log/ölçüm gereklidir. Yerel PHP 8.4 yalnız, MariaDB ve Windows yok; yeni sonuçlar henüz doğrulanmadı. Üretim DB/Windows full DB encryption/installer/cihaz, native mobil, gerçek Hub ve provider/pilot kendi plan kapılarında. 007/P09 başlamadı.
 
-[Kapanış tasarımı](contracts/07-DESIGN-FINAL.md), [17 tipli işlem](contracts/07-typed-contract.json), [izole testler](tools/check_session07_final.py): 181 varlık, 73 ilişki, 17 işlem; R07-01–10 sonlu tasarım incelemesi, stok/close, tarife aralık/kalıtım, preview/onay/rollback/freeze/cutover ve güvenlik sorumluları. Önceki 31 test ve AC06 kabulü korunur. Bu tasarım kabulüdür; gerçek kriptografi/digest bağlama, MariaDB fiziksel model ve concurrency, Hub E2E, cihaz/sağlayıcı/hukuk/pilot ve I01 tam semantik denetimi mevcut sonraki oturumlarına aittir. P08 başlamadı. Yeni main regresyonu çıkarsa aynı kapsamda giderilir. Ayrı dağıtım yapılmadı.
+İlk aday cc963593 Push 49488355550 / PR 49488391360: PHP8.5.13, MariaDB10.11.20, gerçek 20.000 teklif; her iki logda scope ve 1/19 son stok yarışı PASS, exact reservation/outbox PASS; Push arama p95/p99 6.45/8.62 ms, rezervasyon 12.11/27.95 ms; PR arama 6.84/7.97 ms, rezervasyon 16.37/28.30 ms, 5xx=0. İki PHP job FAIL: MariaDB TIMESTAMPDIFF /1000 DECIMAL değerinin JSON string olarak dönmesi Python TypeError; worker yaş metriği JSON number'a dönüştürüldü, eşik/işlev/assertion azaltılmadı. Windows Push gerçek .NET10.0.16 WPF 10k satır measure/arrange 294 ms, fixture 565 ms PASS. Bunlar önceki SHA kanıtı, yeni head'e aktarılmaz.
 
-**Sıradaki somut eylem:** Kullanıcı geçişiyle [Kuyumcu 002](https://github.com/gokhanbdag-web/Kuyumcu/blob/main/SESSION-HANDOFF.md), sonra KodPazar 009. 001 yeniden açılmaz, somut regresyon hariç. Bu salt kalıcı kabul kaydı yeni oturum veya yeni teknik kabul kapısı değildir.
-
-Tamamlanan / Toplam / Kalan: **3 / 852 / 849**.
+**Tek sonraki eylem:** aynı 004'ün 8/8 CI ve gerçek ölçümlerini doğrula, hata varsa düzelt; kabul ve main kanıtından sonra 005 Kuyumcu. Tamamlanan / Toplam / Kalan: **5 / 852 / 847**.
 
 ## Bu depoda kabul edilen plan oturumları
 
