@@ -1,0 +1,1 @@
+CREATE TABLE pz_installation (id TINYINT UNSIGNED PRIMARY KEY, installation_id CHAR(32) NOT NULL UNIQUE, created_at DATETIME(6) NOT NULL) ENGINE=InnoDB;
