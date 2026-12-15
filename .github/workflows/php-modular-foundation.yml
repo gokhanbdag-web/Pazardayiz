@@ -22,6 +22,7 @@ jobs:
           --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=10s --health-timeout=5s --health-retries=10
     env:
+      PZ_STATE_DIR: /tmp/pz010-state
       PZ_DB_HOST: 127.0.0.1
       PZ_DB_NAME: pz007_ci
       PZ_DB_USER: pz007
@@ -47,6 +48,13 @@ jobs:
           php -l bootstrap.php
           find src public tests/integration -name '*.php' -print0 | xargs -0 -n1 php -l
           php tests/integration/foundation.php
+          php -l bin/lifecycle.php
+          php tests/integration/lifecycle.php
+          mkdir -m 700 "$PZ_STATE_DIR"
+          php bin/lifecycle.php maintenance:on
+          php bin/lifecycle.php install
+          php bin/lifecycle.php status
+          php bin/lifecycle.php maintenance:off
       - name: Real HTTP front controller
         run: |
           php -S 127.0.0.1:8097 -t public public/index.php > /tmp/pz007-http.log 2>&1 &
@@ -56,3 +64,9 @@ jobs:
           test "$(curl -s -o /tmp/pz007-response -w '%{http_code}' -X POST http://127.0.0.1:8097/health)" = 405
           test "$(curl -s -o /tmp/pz007-response -w '%{http_code}' http://127.0.0.1:8097/not-found)" = 404
           echo 'PASS real HTTP front controller'
+          php bin/lifecycle.php maintenance:on
+          test "$(curl -s -o /tmp/pz010-response -w '%{http_code}' http://127.0.0.1:8097/health)" = 503
+          grep -F 'service_unavailable' /tmp/pz010-response
+          php bin/lifecycle.php maintenance:off
+          curl -fsS http://127.0.0.1:8097/health | grep -F '{"status":"ok"}'
+          echo 'PASS HTTP maintenance and resume'
