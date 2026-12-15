@@ -22,6 +22,7 @@ jobs:
           --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=10s --health-timeout=5s --health-retries=10
     env:
+      PZ_STATE_DIR: /tmp/pz010-state
       PZ_DB_HOST: 127.0.0.1
       PZ_DB_NAME: pz007_ci
       PZ_DB_USER: pz007
@@ -47,6 +48,24 @@ jobs:
           php -l bootstrap.php
           find src public tests/integration -name '*.php' -print0 | xargs -0 -n1 php -l
           php tests/integration/foundation.php
+          php -l bin/lifecycle.php
+          php tests/integration/lifecycle.php
+          mkdir -m 700 "$PZ_STATE_DIR"
+          php bin/lifecycle.php maintenance:on
+          php bin/lifecycle.php install
+          php bin/lifecycle.php status
+          php bin/lifecycle.php maintenance:off
+      - name: Disposable MariaDB backup and restore
+        run: |
+          sudo apt-get update && sudo apt-get install -y mariadb-client
+          export MYSQL_PWD=ci-root-only-password
+          mariadb-dump -h 127.0.0.1 -u root --single-transaction pz007_ci > /tmp/pz010.sql
+          mariadb -h 127.0.0.1 -u root -e 'CREATE DATABASE pz010_restore'
+          mariadb -h 127.0.0.1 -u root pz010_restore < /tmp/pz010.sql
+          test "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz007_ci.pz_installation')" = "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz010_restore.pz_installation')"
+          test "$(mariadb -h 127.0.0.1 -u root -N -e "SELECT COUNT(*) FROM pz010_restore.pz_migration_history WHERE state='applied'")" = 2
+          rm /tmp/pz010.sql
+          echo 'PASS disposable backup restore identity and migration history'
       - name: Real HTTP front controller
         run: |
           php -S 127.0.0.1:8097 -t public public/index.php > /tmp/pz007-http.log 2>&1 &
@@ -56,3 +75,9 @@ jobs:
           test "$(curl -s -o /tmp/pz007-response -w '%{http_code}' -X POST http://127.0.0.1:8097/health)" = 405
           test "$(curl -s -o /tmp/pz007-response -w '%{http_code}' http://127.0.0.1:8097/not-found)" = 404
           echo 'PASS real HTTP front controller'
+          php bin/lifecycle.php maintenance:on
+          test "$(curl -s -o /tmp/pz010-response -w '%{http_code}' http://127.0.0.1:8097/health)" = 503
+          grep -F 'service_unavailable' /tmp/pz010-response
+          php bin/lifecycle.php maintenance:off
+          curl -fsS http://127.0.0.1:8097/health | grep -F '{"status":"ok"}'
+          echo 'PASS HTTP maintenance and resume'
