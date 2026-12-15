@@ -69,3 +69,78 @@ jobs:
           name: pazardayiz-session06-v15-${{ github.event_name }}-${{ github.run_id }}
           path: artifacts/session06-v15
           if-no-files-found: error
+
+  technical-server:
+    name: AC08 PHP 8.5 MariaDB HTTP prototype
+    runs-on: ubuntu-24.04
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: fixture-root-only
+          MARIADB_DATABASE: pz08_fixture
+          MARIADB_USER: pz08
+          MARIADB_PASSWORD: fixture-only-password
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=10s --health-timeout=5s --health-retries=15
+    env:
+      PZ08_FIXTURE: '1'
+      PZ08_DB_PASSWORD: fixture-only-password
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify exact event head
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          actual_head="$(git rev-parse HEAD)"
+          test "$actual_head" = "$EXPECTED_HEAD"
+          echo "Verified exact head: $actual_head"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_mysql
+          coverage: none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run actual server fixture and measured concurrent HTTP probes
+        run: |
+          set -euo pipefail
+          php -r 'if(PHP_MAJOR_VERSION!==8||PHP_MINOR_VERSION!==5||!extension_loaded("pdo_mysql"))exit(1);'
+          php -l prototypes/session08/server.php
+          export PZ08_TOKEN_1="$(php -r 'echo bin2hex(random_bytes(32));')"
+          export PZ08_TOKEN_2="$(php -r 'echo bin2hex(random_bytes(32));')"
+          php prototypes/session08/server.php seed
+          setsid env PHP_CLI_SERVER_WORKERS=8 php -S 127.0.0.1:8088 prototypes/session08/server.php > /tmp/pz08-http.log 2>&1 &
+          server=$!
+          trap 'kill -- -"$server" 2>/dev/null || true; tail -n 20 /tmp/pz08-http.log' EXIT
+          for i in $(seq 1 30); do if curl -fsS -H "Authorization: Bearer $PZ08_TOKEN_1" http://127.0.0.1:8088/state >/dev/null; then break; fi; sleep 1; done
+          python prototypes/session08/probe.py
+  technical-windows:
+    name: AC08 .NET 10 WPF SQLite prototype
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify exact event head
+        shell: pwsh
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          $actual = git rev-parse HEAD
+          if ($actual -ne $env:EXPECTED_HEAD) { throw "source mismatch" }
+          Write-Host "Verified exact head: $actual"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and run native WPF and offline SQLite fixture
+        shell: pwsh
+        run: |
+          dotnet --info
+          dotnet build prototypes/session08/windows/Prototype.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project prototypes/session08/windows/Prototype.csproj -c Release --no-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
