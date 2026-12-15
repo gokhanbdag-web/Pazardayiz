@@ -81,3 +81,18 @@ jobs:
           php bin/lifecycle.php maintenance:off
           curl -fsS http://127.0.0.1:8097/health | grep -F '{"status":"ok"}'
           echo 'PASS HTTP maintenance and resume'
+  openlitespeed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Exact head
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+      - name: Real OpenLiteSpeed LSAPI lifecycle
+        run: bash tests/ols/run.sh
