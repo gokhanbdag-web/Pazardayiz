@@ -11,6 +11,14 @@ final class Installation
     public function apply(): void
     {
         if (!$this->maintenance->active()) { throw new RuntimeException('Maintenance required'); }
+        // Check a previously installed release before any DDL.
+        $exists=$this->db->query("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='pz_installation' AND COLUMN_NAME='release_version'")->fetchColumn();
+        if ((int)$exists===1) {
+            $prior=$this->db->query('SELECT release_version FROM pz_installation WHERE id=1')->fetchColumn();
+            if ($prior!==false && (!preg_match('/\\A[0-9]+\\.[0-9]+\\.[0-9]+\\z/D',(string)$prior) || version_compare((string)$prior,self::RELEASE,'>'))) {
+                throw new RuntimeException('Invalid release or downgrade refused');
+            }
+        }
         $this->migrator->migrate();
         // Never overwrite an existing installation identity.
         $q=$this->db->prepare("INSERT INTO pz_installation(id,installation_id,created_at,release_version) VALUES (1,?,UTC_TIMESTAMP(6),?) ON DUPLICATE KEY UPDATE id=id");
