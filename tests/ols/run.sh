@@ -33,7 +33,7 @@ chmod -R a+rX "$work/app" "$work/conf"
 chmod 755 "$work"
 sudo chown 65534:65534 "$work/state"
 chmod 700 "$work/state" || sudo chmod 700 "$work/state"
-docker run -d --name pz010-ols --network "$network" -p 127.0.0.1:8098:8088   -v "$work/app:/srv/pz:ro" -v "$work/state:/srv/state"   -v "$work/conf/httpd_config.conf:/usr/local/lsws/conf/httpd_config.conf:ro"   -v "$work/conf/vhconf.conf:/usr/local/lsws/conf/vhosts/pz010/vhconf.conf:ro"   --entrypoint /bin/sh "$image" -ec 'mkdir -p /tmp/lshttpd; /usr/local/lsws/bin/openlitespeed -t; /usr/local/lsws/bin/lswsctrl start; sleep 2; /usr/local/lsws/bin/lswsctrl status; exec tail -F /usr/local/lsws/logs/error.log'
+docker run -d --name pz010-ols --network "$network" -p 127.0.0.1:8098:8088   -v "$work/app:/srv/pz:ro" -v "$work/state:/srv/state"   -v "$work/conf:/srv/ci-conf:ro"   --entrypoint /bin/sh "$image" -ec 'mkdir -p /tmp/lshttpd /usr/local/lsws/conf/vhosts/pz010; cp /srv/ci-conf/httpd_config.conf /usr/local/lsws/conf/httpd_config.conf; cp /srv/ci-conf/vhconf.conf /usr/local/lsws/conf/vhosts/pz010/vhconf.conf; test -s /usr/local/lsws/conf/mime.properties; /usr/local/lsws/bin/openlitespeed -t; /usr/local/lsws/bin/lswsctrl start; sleep 2; /usr/local/lsws/bin/lswsctrl status; exec tail -F /usr/local/lsws/logs/error.log'
 docker image inspect "$image" --format '{{json .RepoDigests}}'
 url=http://127.0.0.1:8098
 for i in $(seq 1 30); do
