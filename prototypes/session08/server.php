@@ -30,7 +30,7 @@ function drain(PDO $d): void {
     $s=$d->prepare('UPDATE outbox SET done_at=CURRENT_TIMESTAMP(6) WHERE tenant=? AND request_key=? AND done_at IS NULL');
     foreach($rows as $row) $s->execute([$row['tenant'],$row['request_key']]);
     $d->commit();
-    echo json_encode(['drained'=>count($rows),'max_age_ms'=>max([0,...array_column($rows,'age_ms')]),'pending'=>(int)$d->query('SELECT COUNT(*) FROM outbox WHERE done_at IS NULL')->fetchColumn()],JSON_THROW_ON_ERROR).PHP_EOL;
+    echo json_encode(['drained'=>count($rows),'max_age_ms'=>max([0.0,...array_map('floatval',array_column($rows,'age_ms'))]),'pending'=>(int)$d->query('SELECT COUNT(*) FROM outbox WHERE done_at IS NULL')->fetchColumn()],JSON_THROW_ON_ERROR).PHP_EOL;
 }
 $d=db();
 if(PHP_SAPI==='cli'){
