@@ -4,6 +4,12 @@
 
 ## Güncel kayıt
 
+**010 · Kurulum, migration, güncelleme ve bakım (P10) · IN_PROGRESS / CI_PENDING**
+
+15 Aralık 2026 UTC. Taban `f4eaaca77cf8516945d18333545339d01944e1af`; dal `feature/010-installation-lifecycle`. 001/004/007 ve Kuyumcu 008 kabulü korunur; sayaç 9/852/843. Ortak plan ve master üç depoda eşit. CLI lifecycle, sıralı checksum migration ve durable dirty marker, sürüm kontrolü, bakım kilidi ve HTTP fail-closed, gerçek MariaDB upgrade/replay/restore ve HTTP testleri eklendi. İlk migration yalnız kurulum metadata; domain şemaları kendi oturumlarında. Tek sunucu kilit kapsamı; gerçek OpenLiteSpeed SAPI ve canlı dağıtım kanıtı yok. CI ve kabul açık; 011 ve 012 başlatılmaz.
+
+### Önceki kabul (007)
+
 **007 · PHP 8.5 modüler uygulama temeli (P09) · TAMAMLANDI / KABUL EDİLDİ**
 
 15 Aralık 2026 UTC. [PR #8](https://github.com/gokhanbdag-web/Pazardayiz/pull/8); başlangıç main `6f902193c22e9e956fc90494eb580f6798c23d2a`, kabul edilen kaynak `ebd9e086ac38732d31a473e972c86e8fcdcf9274`, birleşmiş main `d5eb7cd7841ad28937713b9a7b9e01796782ee16`. Kaynak/main dosya farkı sıfır; 12 geliştirme commit'i, 12 değişen dosya. PHP8.5 bootstrap/autoload, MariaDB PDO yapılandırması, UnitOfWork commit/rollback, Router/Response, Kernel/Module/HealthModule, HTTP front controller ve güvenli hata yönetimi; gerçek MariaDB ve HTTP entegrasyon testleri başarılı. 001/004 prototipleri ve önceki testler korunur.
