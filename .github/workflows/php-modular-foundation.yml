@@ -55,6 +55,17 @@ jobs:
           php bin/lifecycle.php install
           php bin/lifecycle.php status
           php bin/lifecycle.php maintenance:off
+      - name: Disposable MariaDB backup and restore
+        run: |
+          sudo apt-get update && sudo apt-get install -y mariadb-client
+          export MYSQL_PWD=ci-root-only-password
+          mariadb-dump -h 127.0.0.1 -u root --single-transaction pz007_ci > /tmp/pz010.sql
+          mariadb -h 127.0.0.1 -u root -e 'CREATE DATABASE pz010_restore'
+          mariadb -h 127.0.0.1 -u root pz010_restore < /tmp/pz010.sql
+          test "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz007_ci.pz_installation')" = "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz010_restore.pz_installation')"
+          test "$(mariadb -h 127.0.0.1 -u root -N -e \"SELECT COUNT(*) FROM pz010_restore.pz_migration_history WHERE state=\\\"applied\\\"\")" = 2
+          rm /tmp/pz010.sql
+          echo 'PASS disposable backup restore identity and migration history'
       - name: Real HTTP front controller
         run: |
           php -S 127.0.0.1:8097 -t public public/index.php > /tmp/pz007-http.log 2>&1 &
