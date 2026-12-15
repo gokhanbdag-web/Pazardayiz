@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
-image=litespeedtech/openlitespeed:1.9.5-lsphp85
+image=litespeedtech/openlitespeed:1.9.5-lsphp85@sha256:3fb5ed1249ade26447d1c7f3f453a66acb9642f92f184e9d612df7eb117444bc
 network=pz010-ci
 work=$(mktemp -d)
 cleanup() {
+  docker inspect pz010-ols --format '{{json .State}}' || true
+  docker cp pz010-ols:/usr/local/lsws/logs/error.log "$work/ols-error.log" 2>/dev/null && tail -100 "$work/ols-error.log" || true
   docker logs pz010-ols 2>&1 | tail -80 || true
   docker exec pz010-ols tail -80 /usr/local/lsws/logs/error.log 2>/dev/null || true
   docker rm -f pz010-ols pz010-db >/dev/null 2>&1 || true
@@ -31,10 +33,15 @@ chmod -R a+rX "$work/app" "$work/conf"
 chmod 755 "$work"
 sudo chown 65534:65534 "$work/state"
 chmod 700 "$work/state" || sudo chmod 700 "$work/state"
-docker run -d --name pz010-ols --network "$network" -p 127.0.0.1:8098:8088   -v "$work/app:/srv/pz:ro" -v "$work/state:/srv/state"   -v "$work/conf/httpd_config.conf:/usr/local/lsws/conf/httpd_config.conf:ro"   -v "$work/conf/vhconf.conf:/usr/local/lsws/conf/vhosts/pz010/vhconf.conf:ro"   --entrypoint /usr/local/lsws/bin/openlitespeed "$image" -n
+docker run -d --name pz010-ols --network "$network" -p 127.0.0.1:8098:8088   -v "$work/app:/srv/pz:ro" -v "$work/state:/srv/state"   -v "$work/conf/httpd_config.conf:/usr/local/lsws/conf/httpd_config.conf:ro"   -v "$work/conf/vhconf.conf:/usr/local/lsws/conf/vhosts/pz010/vhconf.conf:ro"   --entrypoint /bin/sh "$image" -ec 'mkdir -p /tmp/lshttpd; /usr/local/lsws/bin/openlitespeed -t; /usr/local/lsws/bin/lswsctrl start; sleep 2; /usr/local/lsws/bin/lswsctrl status; exec tail -F /usr/local/lsws/logs/error.log'
 docker image inspect "$image" --format '{{json .RepoDigests}}'
 url=http://127.0.0.1:8098
-curl --retry 30 --retry-all-errors --retry-delay 2 -fsS "$url/ci-sapi.php" > "$work/sapi.json"
+for i in $(seq 1 30); do
+  test "$(docker inspect pz010-ols --format '{{.State.Running}}')" = true
+  if curl -fsS "$url/ci-sapi.php" > "$work/sapi.json"; then break; fi
+  sleep 2
+done
+curl -fsS "$url/ci-sapi.php" > "$work/sapi.json"
 python3 - "$work/sapi.json" <<'PY'
 import json,sys
 p=json.load(open(sys.argv[1]))
