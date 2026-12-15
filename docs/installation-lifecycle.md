@@ -1,0 +1,9 @@
+# P10 installation and release lifecycle
+
+PHP 8.5, MariaDB 10.11, CLI only. Provision a database and dedicated credentials outside the application; the document root is public/. Create a private absolute PZ_STATE_DIR outside the document root, writable by the authorized deployment account and accessible to the PHP worker for the lifecycle lock. The same directory must be used by both. Single-host local filesystem lock only; multi-host rollout requires external traffic drain and deployment coordination. Do not deploy with a publicly accessible state directory or untrusted migration source.
+
+Set PZ_DB_HOST, PZ_DB_NAME, PZ_DB_USER, PZ_DB_PASSWORD, optionally PZ_DB_PORT. Use protected environment configuration, not command-line passwords.
+
+Run php bin/lifecycle.php maintenance:on, then php bin/lifecycle.php install, then php bin/lifecycle.php status. Only if ready, run php bin/lifecycle.php maintenance:off. For upgrades, enable maintenance and drain requests, take a verified protected backup of database and previous application release, deploy trusted reviewed release files, run upgrade and status, then resume. No automatic arbitrary remote download or executable upload. Each migration is numbered, immutable, checksummed and journaled. DDL cannot be transactionally rolled back on MariaDB; dirty or unknown history requires reviewed repair or restore from backup, never blind replay. Restore the previous compatible code and database as a pair under maintenance; reconcile external effects separately. No production restore, signed distribution, or live OpenLiteSpeed deployment is implied.
+
+The initial migrations create installation/release metadata, not the full domain schema. Domain tables are introduced in their scheduled implementation packages. Existing prototypes are not production migration sources. Real external ERP data migration remains in its planned scope.
