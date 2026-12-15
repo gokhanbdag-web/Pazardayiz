@@ -4,19 +4,22 @@
 
 ## Güncel kayıt
 
-**004 · Pazardayız çalışan teknik prototip ve performans · Uygulama adayı / CI bekliyor**
+**004 · Pazardayız çalışan teknik prototip ve performans · TAMAMLANDI / KABUL EDİLDİ**
 
-15 Aralık 2026 UTC. 001 teknik tasarım [kabulü](https://github.com/gokhanbdag-web/Pazardayiz/pull/4#issuecomment-7699743037) ve birleşmiş main 2/2 korunur. KodPazar 009 Core 1.0.3 [54/54 nihai kabul](https://github.com/gokhanbdag-web/Kodpazar/pull/19#issuecomment-7709402141), kalıcı hafıza PR20 merged d2de497b; Kuyumcu 002 kabul. Taban `dc34d2206e1ec22d0e8536b4292d94c72b6b8e56`, dal `feature/004-technical-prototype`. 004 = eski P08/AC08/F08, yeni alt oturum yok. [Teknik prototip](prototypes/session08/README.md) gerçek PHP 8.5/MariaDB HTTP/stock race/queue ve .NET10 WPF/SQLite offline fixture, [performans](PERFORMANCE.md), [test matrisi](TEST-PLAN.md), [teknoloji](TECHNOLOGY-STACK.md). Mevcut 48 belge/80 plan, F/AC, D01–24, 11 profil, AC06/07 testleri korunur. Yeni Push4 + PR4 = 8/8 ve main4/4 ham log/ölçüm gereklidir. Yerel PHP 8.4 yalnız, MariaDB ve Windows yok; yeni sonuçlar henüz doğrulanmadı. Üretim DB/Windows full DB encryption/installer/cihaz, native mobil, gerçek Hub ve provider/pilot kendi plan kapılarında. 007/P09 başlamadı.
+15 Aralık 2026 UTC. [Kesin kabul kaydı](https://github.com/gokhanbdag-web/Pazardayiz/pull/6#issuecomment-7727410174). Uygulama kaynağı `f5d4191ddda1cf6721b6cb0d717dbac605ee53e1`, birleşmiş main `f5e61f5390508c57f53699774f8dfb213bfa74a4`; source→main files=[], kayıp yok. [Push 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49488638347) + [PR 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49488644150) + [main 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49489123119); 12 ham log exact SHA ve sıfır Actions error. İlk adayın MariaDB DECIMAL JSON tipi hatası giderildi; eşikler ve önceki testler korundu.
 
-İlk aday cc963593 Push 49488355550 / PR 49488391360: PHP8.5.13, MariaDB10.11.20, gerçek 20.000 teklif; her iki logda scope ve 1/19 son stok yarışı PASS, exact reservation/outbox PASS; Push arama p95/p99 6.45/8.62 ms, rezervasyon 12.11/27.95 ms; PR arama 6.84/7.97 ms, rezervasyon 16.37/28.30 ms, 5xx=0. İki PHP job FAIL: MariaDB TIMESTAMPDIFF /1000 DECIMAL değerinin JSON string olarak dönmesi Python TypeError; worker yaş metriği JSON number'a dönüştürüldü, eşik/işlev/assertion azaltılmadı. Windows Push gerçek .NET10.0.16 WPF 10k satır measure/arrange 294 ms, fixture 565 ms PASS. Bunlar önceki SHA kanıtı, yeni head'e aktarılmaz.
+[Çalışan teknik prototip](prototypes/session08/README.md), [performans](PERFORMANCE.md), [test matrisi](TEST-PLAN.md), [teknoloji](TECHNOLOGY-STACK.md). Main PHP8.5.13/MariaDB10.11.20, 20.000 teklif, 8 eşzamanlı istemci: arama P95/P99 5,96/6,48 ms, rezervasyon 23,18/27,33 ms; 0 HTTP 5xx, son stok 1 kabul/19 ret, scoped replay, 82 outbox işlenmiş, 0 bekleyen/0 tekrar, kuyruk yaşı 246,44 ms. Windows .NET10.0.16 gerçek WPF 10.000 grid measure/arrange 285 ms, fixture 550 ms, SQLite durable replay ve 0 derleme hatası. 48 belge, 80 F/AC, 40 AC07 test ve önceki AC06 Chromium regresyonu (1080 ek kontrol) PASS. 001 [kabulü](https://github.com/gokhanbdag-web/Pazardayiz/pull/4#issuecomment-7699743037) korunur. Üç ortak master/plan hash'leri eşit; KodPazar 009 Core 1.0.3 tamam, kalıcı hafıza PR20 merged ve main 18/18. AC08/F08 teknik hazırlık kabulü; gerçek üretim yükü, tam DB şifreleme/installer/imza, mobil native, OpenLiteSpeed, Hub/sağlayıcı/cihaz, hukuk/pilot/üretim kapıları mevcut oturumlarında, ayrı canlı dağıtım yok.
 
-**Tek sonraki eylem:** aynı 004'ün 8/8 CI ve gerçek ölçümlerini doğrula, hata varsa düzelt; kabul ve main kanıtından sonra 005 Kuyumcu. Tamamlanan / Toplam / Kalan: **5 / 852 / 847**.
+**Tek sonraki eylem:** Kullanıcı geçişiyle [Kuyumcu 005](https://github.com/gokhanbdag-web/Kuyumcu/blob/main/SESSION-HANDOFF.md), sonra Pazardayız 007; ortak plan bağımlılıkları korunur. 004 yeniden açılmaz, somut regresyon hariç. Kalıcı kabul belgesi yalnız dokümantasyon kaydıdır, yeni oturum değildir.
+
+Tamamlanan / Toplam / Kalan: **6 / 852 / 846**.
 
 ## Bu depoda kabul edilen plan oturumları
 
 | Oturum | Tarih | İş ve kanıt |
 |---|---|---|
 | 001 | 14 Aralık 2026 | [Teknik tasarım, 40 test ve exact-head 4/4 CI](https://github.com/gokhanbdag-web/Pazardayiz/pull/4#issuecomment-7699743037) |
+| 004 | 15 Aralık 2026 | [AC08 teknik prototip ve 12/12 exact-head CI](https://github.com/gokhanbdag-web/Pazardayiz/pull/6#issuecomment-7727410174) |
 
 ## Tarihsel kayıtlar
 

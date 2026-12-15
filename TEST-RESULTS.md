@@ -1,5 +1,9 @@
 # Test sonuçları
 
+## 15.12.2026 — 004 / AC08 nihai kabul
+
+[Kesin kabul ve tüm ham log bağlantıları](https://github.com/gokhanbdag-web/Pazardayiz/pull/6#issuecomment-7727410174). Kaynak f5d4191ddda1cf6721b6cb0d717dbac605ee53e1; main f5e61f5390508c57f53699774f8dfb213bfa74a4; 12/12 CI exact SHA. Main ölçümleri: 20k teklif/8 istemci, P95/P99 arama 5,96/6,48 ms, rezervasyon 23,18/27,33 ms; 0 5xx, 1/19 last stock, 82/82 outbox, 246,44 ms queue age, 0 replay/pending; .NET10 WPF 10k grid 285 ms, fixture 550 ms, SQLite durable replay; 40 AC07 ve 1080 ek AC06 kontrolleri PASS. Gerçek üretim kabulü değildir. 004 tamamlandı; 6/852/846.
+
 ## 15.12.2026 — 004 / AC08 ilk gerçek koşum
 
 İlk aday cc963593 Push 49488355550 / PR 49488391360: PHP8.5.13, MariaDB10.11.20, gerçek 20.000 teklif; her iki logda scope ve 1/19 son stok yarışı PASS, exact reservation/outbox PASS; Push arama p95/p99 6.45/8.62 ms, rezervasyon 12.11/27.95 ms; PR arama 6.84/7.97 ms, rezervasyon 16.37/28.30 ms, 5xx=0. İki PHP job FAIL: MariaDB TIMESTAMPDIFF /1000 DECIMAL değerinin JSON string olarak dönmesi Python TypeError; worker yaş metriği JSON number'a dönüştürüldü, eşik/işlev/assertion azaltılmadı. Windows Push gerçek .NET10.0.16 WPF 10k satır measure/arrange 294 ms, fixture 565 ms PASS. Bunlar önceki SHA kanıtı, yeni head'e aktarılmaz.
