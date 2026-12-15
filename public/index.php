@@ -9,15 +9,15 @@ try {
     try {
         $state=getenv('PZ_STATE_DIR');
         if (!$state || !str_starts_with($state,'/')) { throw new RuntimeException('State unavailable'); }
-        $maintenance=new \\Pazardayiz\\Infrastructure\\Maintenance($state);
+        $maintenance=new \Pazardayiz\Infrastructure\Maintenance($state);
         $response=$maintenance->synchronized(false,function() use ($maintenance,$kernel,$method,$uri) {
-            $db=\\Pazardayiz\\Infrastructure\\Database::connect();
-            $installation=new \\Pazardayiz\\Infrastructure\\Installation($db,new \\Pazardayiz\\Infrastructure\\Migrator($db,dirname(__DIR__).'/database/migrations'),$maintenance);
+            $db=\Pazardayiz\Infrastructure\Database::connect();
+            $installation=new \Pazardayiz\Infrastructure\Installation($db,new \Pazardayiz\Infrastructure\Migrator($db,dirname(__DIR__).'/database/migrations'),$maintenance);
             if ($maintenance->active() || !$installation->ready()) { throw new RuntimeException('Service unavailable'); }
             return $kernel->handle($method,$uri);
         });
     } catch (Throwable) {
-        $response=new \\Pazardayiz\\Http\\Response(503,['error'=>'service_unavailable'],['Retry-After'=>'60']);
+        $response=new \Pazardayiz\Http\Response(503,['error'=>'service_unavailable'],['Retry-After'=>'60']);
     }
     $response->send();
 } catch (Throwable $error) {
