@@ -4,9 +4,13 @@
 
 ## Güncel kayıt
 
-**007 · PHP 8.5 modüler uygulama temeli (P09) · IN_PROGRESS / CI_PENDING**
+**007 · PHP 8.5 modüler uygulama temeli (P09) · TAMAMLANDI / KABUL EDİLDİ**
 
-15 Aralık 2026 UTC. Taban `6f902193c22e9e956fc90494eb580f6798c23d2a`; dal `feature/007-php-modular-foundation`. 004/001 ve Kuyumcu 005 kabulü korunur; sayaç 7/852/845. Üç ortak Master/plan blob eşitliği önceki turda doğrulandı. Yeni PHP bootstrap/autoload, PDO/UnitOfWork, HTTP front controller, Router/Response, Module/Kernel/HealthModule ve güvenli hata yönetimi; gerçek MariaDB commit/rollback, nested transaction, yapılandırma, rota/modül reddi ve gerçek HTTP testleri CI'ya eklendi. Önceki prototip/testler değiştirilmedi. Yeni exact-head CI ve kabul açık; 010 kurulum/migrasyon kapsamı başlatılmaz. Ayrı deploy yok.
+15 Aralık 2026 UTC. [PR #8](https://github.com/gokhanbdag-web/Pazardayiz/pull/8); başlangıç main `6f902193c22e9e956fc90494eb580f6798c23d2a`, kabul edilen kaynak `ebd9e086ac38732d31a473e972c86e8fcdcf9274`, birleşmiş main `d5eb7cd7841ad28937713b9a7b9e01796782ee16`. Kaynak/main dosya farkı sıfır; 12 geliştirme commit'i, 12 değişen dosya. PHP8.5 bootstrap/autoload, MariaDB PDO yapılandırması, UnitOfWork commit/rollback, Router/Response, Kernel/Module/HealthModule, HTTP front controller ve güvenli hata yönetimi; gerçek MariaDB ve HTTP entegrasyon testleri başarılı. 001/004 prototipleri ve önceki testler korunur.
+
+Exact-head [Push regresyon 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49496903824), [Push foundation 1/1](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49496903900), [PR regresyon 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49496912357), [PR foundation 1/1](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49496912370), [Main regresyon 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49499814198), [Main foundation 1/1](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49499814309). Tüm 15 ham log exact-head, 15/15 CI başarılı, sıfır Actions error. Main Specification 1667 PASS çıktısı, Foundation 15 PASS, MariaDB prototip 4 PASS, WPF/SQLite 1 PASS, Documents 1 PASS. Önceki 48 belge, 80 oturum, F/AC grupları, AC06 ve AC07 korunur. Canlı dağıtım yapılmadı; dinamik modül kurulum/kaldırma ve kurulum/veri geçişi/güncelleme/bakım 010 veya kendi plan kapsamlarında, üretim dış kabulü iddia edilmez.
+
+**Ekosistem: tamamlanan 8 / toplam 852 / kalan 844. Sıradaki: Kuyumcu 008 — kimlik yönetimi mimarisi (K08).** 007 bölünmedi. Ortak Master blob `535f212f7255f8151ef0c5d74eea05848709da9d`, plan `be3e9f7a7fc815c282c14c769bc862dfa27d7a89` önceki doğrulama kanıtı korunur. Nihai kabul commit'i yalnız dokümantasyon kaydıdır.
 
 ### Önceki kabul (004)
 
@@ -16,9 +20,9 @@
 
 [Çalışan teknik prototip](prototypes/session08/README.md), [performans](PERFORMANCE.md), [test matrisi](TEST-PLAN.md), [teknoloji](TECHNOLOGY-STACK.md). Main PHP8.5.13/MariaDB10.11.20, 20.000 teklif, 8 eşzamanlı istemci: arama P95/P99 5,96/6,48 ms, rezervasyon 23,18/27,33 ms; 0 HTTP 5xx, son stok 1 kabul/19 ret, scoped replay, 82 outbox işlenmiş, 0 bekleyen/0 tekrar, kuyruk yaşı 246,44 ms. Windows .NET10.0.16 gerçek WPF 10.000 grid measure/arrange 285 ms, fixture 550 ms, SQLite durable replay ve 0 derleme hatası. 48 belge, 80 F/AC, 40 AC07 test ve önceki AC06 Chromium regresyonu (1080 ek kontrol) PASS. 001 [kabulü](https://github.com/gokhanbdag-web/Pazardayiz/pull/4#issuecomment-7699743037) korunur. Üç ortak master/plan hash'leri eşit; KodPazar 009 Core 1.0.3 tamam, kalıcı hafıza PR20 merged ve main 18/18. AC08/F08 teknik hazırlık kabulü; gerçek üretim yükü, tam DB şifreleme/installer/imza, mobil native, OpenLiteSpeed, Hub/sağlayıcı/cihaz, hukuk/pilot/üretim kapıları mevcut oturumlarında, ayrı canlı dağıtım yok.
 
-**Tek sonraki eylem:** Kullanıcı geçişiyle [Kuyumcu 005](https://github.com/gokhanbdag-web/Kuyumcu/blob/main/SESSION-HANDOFF.md), sonra Pazardayız 007; ortak plan bağımlılıkları korunur. 004 yeniden açılmaz, somut regresyon hariç. Kalıcı kabul belgesi yalnız dokümantasyon kaydıdır, yeni oturum değildir.
+004 kabulü tarihsel kayıttır; güncel sıra yukarıdaki 007 kabulüne göre belirlenir.
 
-Tamamlanan / Toplam / Kalan: **6 / 852 / 846**.
+004 kabulü anındaki tarihsel sayaç: **6 / 852 / 846**.
 
 ## Bu depoda kabul edilen plan oturumları
 
@@ -26,6 +30,7 @@ Tamamlanan / Toplam / Kalan: **6 / 852 / 846**.
 |---|---|---|
 | 001 | 14 Aralık 2026 | [Teknik tasarım, 40 test ve exact-head 4/4 CI](https://github.com/gokhanbdag-web/Pazardayiz/pull/4#issuecomment-7699743037) |
 | 004 | 15 Aralık 2026 | [AC08 teknik prototip ve 12/12 exact-head CI](https://github.com/gokhanbdag-web/Pazardayiz/pull/6#issuecomment-7727410174) |
+| 007 | 15 Aralık 2026 | [PR #8](https://github.com/gokhanbdag-web/Pazardayiz/pull/8), PHP8.5 modüler temel ve 15/15 exact-head CI |
 
 ## Tarihsel kayıtlar
 
