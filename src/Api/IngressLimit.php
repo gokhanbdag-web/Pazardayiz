@@ -31,8 +31,10 @@ final class IngressLimit
         if($this->db->inTransaction())throw new RuntimeException('Ingress owns transaction');
         $this->db->beginTransaction();
         try{
-            // Lock in one order everywhere. The global lock also bounds total admission.
-            $this->db->exec('INSERT IGNORE INTO pz_api_ingress_rate(bucket,window_id,hits) VALUES (0,0,0)');
+            // Duplicate INSERT IGNORE may take a shared record lock; concurrent
+            // upgrades to FOR UPDATE can deadlock. Acquire an exclusive lock
+            // directly with a no-op upsert, always global before peer.
+            $this->db->exec('INSERT INTO pz_api_ingress_rate(bucket,window_id,hits) VALUES (0,0,0) ON DUPLICATE KEY UPDATE bucket=VALUES(bucket)');
             $q=$this->db->query('SELECT window_id,hits FROM pz_api_ingress_rate WHERE bucket=0 FOR UPDATE');
             $global=$q->fetch();
             $now=(int)$this->db->query('SELECT UNIX_TIMESTAMP()')->fetchColumn();
@@ -40,7 +42,7 @@ final class IngressLimit
             $retry=60-$now%60;
             $hits=(int)$global['window_id']===$window?(int)$global['hits']:0;
             if($hits>=self::GLOBAL_LIMIT){$this->db->commit();return $retry;}
-            $this->db->prepare('INSERT IGNORE INTO pz_api_ingress_rate(bucket,window_id,hits) VALUES (?,0,0)')->execute([$bucket]);
+            $this->db->prepare('INSERT INTO pz_api_ingress_rate(bucket,window_id,hits) VALUES (?,0,0) ON DUPLICATE KEY UPDATE bucket=VALUES(bucket)')->execute([$bucket]);
             $q=$this->db->prepare('SELECT window_id,hits FROM pz_api_ingress_rate WHERE bucket=? FOR UPDATE');
             $q->execute([$bucket]);$row=$q->fetch();
             $local=(int)$row['window_id']===$window?(int)$row['hits']:0;
