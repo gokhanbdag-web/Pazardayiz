@@ -111,5 +111,16 @@ ok($db->query('SELECT installation_id FROM pz_installation')->fetchColumn()===$i
 $install->resume();
 require __DIR__.'/api_ingress.php';
 
+$m->enable();
+copy($source.'/0009_privacy_vault.sql',$migrations.'/0009_privacy_vault.sql');
+ok(!$install->ready(),'AC14 pending migration blocks readiness');
+$install->apply();
+ok($install->ready()&&$m->active(),'AC14 upgrade under maintenance');
+$install->apply();
+ok((int)$db->query("SELECT COUNT(*) FROM pz_migration_history WHERE state='applied'")->fetchColumn()===9,'AC14 nine migrations replay');
+ok($db->query('SELECT installation_id FROM pz_installation')->fetchColumn()===$id,'AC14 preserves installation identity');
+$install->resume();
+require __DIR__.'/privacy.php';
+
 foreach(glob($migrations.'/*') as $file)unlink($file);rmdir($migrations);
 unlink($dir.'/lifecycle.lock');rmdir($dir);

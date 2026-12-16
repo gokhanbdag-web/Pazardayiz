@@ -11,6 +11,10 @@ final readonly class Response
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-Control: no-store');
         header('X-Content-Type-Options: nosniff');
+        header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'; sandbox");
+        header('Referrer-Policy: no-referrer');
+        header('X-Frame-Options: DENY');
+        if(($_SERVER['HTTPS']??'')==='on')header('Strict-Transport-Security: max-age=31536000');
         foreach ($this->headers as $name => $value) { header("$name: $value"); }
         echo $json;
     }

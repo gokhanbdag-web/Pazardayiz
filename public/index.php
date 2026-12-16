@@ -16,6 +16,9 @@ try {
             if ($maintenance->active() || !$installation->ready()) { throw new RuntimeException('Service unavailable'); }
             $path=parse_url($uri,PHP_URL_PATH);
             if(is_string($path)&&str_starts_with($path,'/auth/')){
+                $retry=(new \Pazardayiz\Api\IngressLimit($db))->admit((string)($_SERVER['REMOTE_ADDR']??''));
+                if($retry>0)return new \Pazardayiz\Http\Response(429,['error'=>'ingress_rate_limited'],['Retry-After'=>(string)$retry]);
+                if(parse_url($uri,PHP_URL_QUERY)!==null)return new \Pazardayiz\Http\Response(400,['error'=>'invalid_request']);
                 $key=base64_decode((string)getenv('PZ_MFA_KEY'),true);
                 $origin=getenv('PZ_AUTH_ORIGIN');
                 if($key===false||strlen($key)!==32||!is_string($origin))throw new RuntimeException('Identity configuration unavailable');
@@ -28,9 +31,17 @@ try {
                 if($retry>0)return new \Pazardayiz\Http\Response(429,['error'=>'ingress_rate_limited'],['Retry-After'=>(string)$retry]);
                 $origin=getenv('PZ_AUTH_ORIGIN');
                 if(!is_string($origin)||!preg_match('~\Ahttps://[a-zA-Z0-9.-]+(?::[0-9]+)?\z~D',$origin))throw new RuntimeException('API configuration unavailable');
+                if(parse_url($uri,PHP_URL_QUERY)!==null)return new \Pazardayiz\Http\Response(400,['error'=>'invalid_request']);
+                if(str_starts_with($path,'/api/v1/privacy/')){
+                    $keyDir=getenv('PZ_PRIVACY_KEY_DIR');$master=base64_decode((string)getenv('PZ_PRIVACY_MASTER_KEY'),true);
+                    if(!is_string($keyDir)||$master===false)throw new RuntimeException('Privacy unavailable');
+                    $body=file_get_contents('php://input',false,null,0,\Pazardayiz\Http\PrivacyEndpoint::MAX_BODY+1);
+                    if($body===false)throw new RuntimeException('Request unavailable');
+                    $vault=new \Pazardayiz\Privacy\Vault($db,new \Pazardayiz\Privacy\KeyStore($keyDir,$master));
+                    return (new \Pazardayiz\Http\PrivacyEndpoint($vault,$origin))->handle($method,$path,$_SERVER,$_COOKIE,$body);
+                }
                 $body=file_get_contents('php://input',false,null,0,8193);
                 if($body===false)throw new RuntimeException('Request unavailable');
-                if(parse_url($uri,PHP_URL_QUERY)!==null)return new \Pazardayiz\Http\Response(400,['error'=>'invalid_request']);
                 return (new \Pazardayiz\Http\ApiEndpoint(new \Pazardayiz\Api\DeviceAccess($db),$origin))->handle($method,$path,$_SERVER,$_COOKIE,$body);
             }
             return $kernel->handle($method,$uri);
