@@ -47,6 +47,14 @@ use Pazardayiz\Identity\{Realm,AccountStore,SessionStore,Authorization};
         $db->prepare('UPDATE pz_auth_personnel_grants SET expires_at=UTC_TIMESTAMP(6) WHERE company_id=?')->execute([$c]);
         $check(!$gate->permitsPersonnel($token,$c,1,1,'stock.read'),'expired grant denied');
         $db->prepare('UPDATE pz_auth_personnel_grants SET expires_at=DATE_ADD(UTC_TIMESTAMP(6),INTERVAL 1 HOUR) WHERE company_id=?')->execute([$c]);
+        $db->prepare("DELETE FROM pz_auth_permissions WHERE company_id=? AND role_id=1 AND permission='stock.read'")->execute([$c]);
+        $check(!$gate->permitsPersonnel($token,$c,1,1,'stock.read'),'permission removal immediately enforced');
+        $db->prepare("INSERT INTO pz_auth_permissions VALUES (?,1,'stock.read')")->execute([$c]);
+        $db->prepare('UPDATE pz_auth_branches SET active=0 WHERE company_id=? AND id=1')->execute([$c]);
+        $check(!$gate->permitsPersonnel($token,$c,1,1,'stock.read'),'disabled branch denied');
+        $db->prepare('UPDATE pz_auth_branches SET active=1 WHERE company_id=? AND id=1')->execute([$c]);
+        $db->prepare('DELETE FROM pz_auth_personnel_grants WHERE company_id=? AND account_id=?')->execute([$c,$account]);
+        $check(!$gate->permitsPersonnel($token,$c,1,1,'stock.read'),'grant removal immediately enforced');
         $sessions->revoke($token,$c);
         $check(!$gate->permitsPersonnel($token,$c,1,1,'stock.read'),'revoked session denied');
     } finally {$db->rollBack();}
