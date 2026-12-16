@@ -14,6 +14,15 @@ try {
             $db=\Pazardayiz\Infrastructure\Database::connect();
             $installation=new \Pazardayiz\Infrastructure\Installation($db,new \Pazardayiz\Infrastructure\Migrator($db,dirname(__DIR__).'/database/migrations'),$maintenance);
             if ($maintenance->active() || !$installation->ready()) { throw new RuntimeException('Service unavailable'); }
+            $path=parse_url($uri,PHP_URL_PATH);
+            if(is_string($path)&&str_starts_with($path,'/auth/')){
+                $key=base64_decode((string)getenv('PZ_MFA_KEY'),true);
+                $origin=getenv('PZ_AUTH_ORIGIN');
+                if($key===false||strlen($key)!==32||!is_string($origin))throw new RuntimeException('Identity configuration unavailable');
+                $body=file_get_contents('php://input',false,null,0,8193);
+                if($body===false)throw new RuntimeException('Request unavailable');
+                return (new \Pazardayiz\Http\IdentityEndpoint($db,$origin,$key))->handle($method,$path,$_SERVER,$_COOKIE,$body);
+            }
             return $kernel->handle($method,$uri);
         });
     } catch (Throwable) {
