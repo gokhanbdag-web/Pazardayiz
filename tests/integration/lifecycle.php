@@ -90,5 +90,26 @@ ok($install->ready(),'reviewed fixture recovery');
  require __DIR__.'/mfa.php';
  require __DIR__.'/role_management.php';
 
+$m->enable();
+copy($source.'/0007_api_devices.sql',$migrations.'/0007_api_devices.sql');
+ok(!$install->ready(),'AC13 pending migration blocks readiness');
+$install->apply();
+ok($install->ready()&&$m->active(),'AC13 upgrade under maintenance');
+$install->apply();
+ok((int)$db->query("SELECT COUNT(*) FROM pz_migration_history WHERE state='applied'")->fetchColumn()===7,'AC13 seven migrations replay');
+ok($db->query('SELECT installation_id FROM pz_installation')->fetchColumn()===$id,'AC13 preserves installation identity');
+$install->resume();
+require __DIR__.'/api_devices.php';
+$m->enable();
+copy($source.'/0008_api_ingress.sql',$migrations.'/0008_api_ingress.sql');
+ok(!$install->ready(),'AC13 ingress migration pending blocks readiness');
+$install->apply();
+ok($install->ready()&&$m->active(),'AC13 ingress upgrade under maintenance');
+$install->apply();
+ok((int)$db->query("SELECT COUNT(*) FROM pz_migration_history WHERE state='applied'")->fetchColumn()===8,'AC13 eight migrations replay');
+ok($db->query('SELECT installation_id FROM pz_installation')->fetchColumn()===$id,'AC13 ingress preserves identity');
+$install->resume();
+require __DIR__.'/api_ingress.php';
+
 foreach(glob($migrations.'/*') as $file)unlink($file);rmdir($migrations);
 unlink($dir.'/lifecycle.lock');rmdir($dir);

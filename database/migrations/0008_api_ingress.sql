@@ -1,0 +1,5 @@
+CREATE TABLE pz_api_ingress_rate (
+ bucket SMALLINT UNSIGNED PRIMARY KEY CHECK(bucket <= 4096),
+ window_id BIGINT UNSIGNED NOT NULL,
+ hits INT UNSIGNED NOT NULL
+) ENGINE=InnoDB;
