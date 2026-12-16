@@ -48,5 +48,19 @@ $db->exec("DELETE FROM pz_migration_history WHERE name='0003_bad.sql'");
 unlink($migrations.'/0003_bad.sql');
 $install->resume();
 ok($install->ready(),'reviewed fixture recovery');
+
+ // AC11: upgrade the verified P10 installation without changing its history.
+ $m->enable();
+ copy($source.'/0003_identity_isolation.sql',$migrations.'/0003_identity_isolation.sql');
+ ok(!$install->ready(),'P11 pending migration blocks readiness');
+ $install->apply();
+ ok($install->ready()&&$m->active(),'P11 upgrade ready under maintenance');
+ ok($db->query('SELECT installation_id FROM pz_installation')->fetchColumn()===$id,'P11 preserves installation identity');
+ $install->apply();
+ ok((int)$db->query('SELECT COUNT(*) FROM pz_migration_history WHERE state=\'applied\'')->fetchColumn()===3,'P11 all three migrations replay');
+ $install->resume();
+ ok(!$m->active(),'P11 verified resume');
+ require __DIR__.'/identity.php';
+
 foreach(glob($migrations.'/*') as $file)unlink($file);rmdir($migrations);
 unlink($dir.'/lifecycle.lock');rmdir($dir);
