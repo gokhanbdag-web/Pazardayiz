@@ -88,6 +88,7 @@ ok($install->ready(),'reviewed fixture recovery');
  $install->resume();
  require __DIR__.'/authorization.php';
  require __DIR__.'/mfa.php';
+ require __DIR__.'/role_management.php';
 
 foreach(glob($migrations.'/*') as $file)unlink($file);rmdir($migrations);
 unlink($dir.'/lifecycle.lock');rmdir($dir);
