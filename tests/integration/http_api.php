@@ -8,12 +8,16 @@ $db=Database::connect();
 $key=base64_decode((string)getenv('PZ_MFA_KEY'),true);
 if($key===false||strlen($key)!==32)throw new RuntimeException('Missing test key');
 $check=static function(bool $ok,string $label):void{if(!$ok)throw new RuntimeException('AC13 TLS '.$label);echo "PASS AC13 TLS $label\n";};
-$request=static function(string $method,string $path,array $headers=[],string $body=''):array{
+require __DIR__.'/api_contract.php';
+$spec=json_decode(file_get_contents(dirname(__DIR__,2).'/docs/api-v1.openapi.json'),true,64,JSON_THROW_ON_ERROR);
+$request=static function(string $method,string $path,array $headers=[],string $body='')use($spec):array{
     $ctx=stream_context_create(['http'=>['method'=>$method,'header'=>implode("\r\n",$headers),'content'=>$body,'ignore_errors'=>true,'timeout'=>10],'ssl'=>['cafile'=>getenv('PZ_TEST_CA'),'verify_peer'=>true,'verify_peer_name'=>true]]);
     $result=file_get_contents('https://localhost:8443'.$path,false,$ctx);
     if($result===false)throw new RuntimeException('HTTPS transport failed');
     $responseHeaders=http_get_last_response_headers();
-    return [(int)explode(' ',$responseHeaders[0])[1],$responseHeaders,json_decode($result,true,16,JSON_THROW_ON_ERROR)];
+    $status=(int)explode(' ',$responseHeaders[0])[1];$decoded=json_decode($result,true,16,JSON_THROW_ON_ERROR);
+    if(str_starts_with($path,'/api/'))apiContractResponse($spec,$method,$path,$status,$responseHeaders,$decoded);
+    return [$status,$responseHeaders,$decoded];
 };
 
 $spec=json_decode(file_get_contents(dirname(__DIR__,2).'/docs/api-v1.openapi.json'),true,64,JSON_THROW_ON_ERROR);
@@ -60,6 +64,18 @@ try{
     $manager->grant($token,$csrf,$company,$personnel,1,1,1,3600);
     $check($request('POST','/api/v1/devices/revoke',$auth,json_encode(['device_id'=>$id],JSON_THROW_ON_ERROR))[0]===200,'device revocation');
     $check($request('GET','/api/v1/device',$signed())[0]===401,'revoked device denied');
+    $check($request('POST','/api/v1/devices',$auth,'{}')[0]===400,'malformed registration');
+    $check($request('POST','/api/v1/devices',$auth,$payload)[0]===409,'duplicate device key');
+    $check($request('POST','/api/v1/devices/revoke',$auth,json_encode(['device_id'=>str_repeat('0',32)],JSON_THROW_ON_ERROR))[0]===404,'unknown device');
+    $check($request('POST','/api/v1/devices',$auth,str_repeat('x',8193))[0]===413,'oversized registration');
+    // Saturate only the disposable CI transport-peer bucket and exercise real TLS.
+    $bucket=\Pazardayiz\Api\IngressLimit::bucket('127.0.0.1');
+    $remaining=60-(int)$db->query('SELECT MOD(UNIX_TIMESTAMP(),60)')->fetchColumn();
+    if($remaining<5)sleep($remaining+1);
+    $db->prepare('INSERT INTO pz_api_ingress_rate(bucket,window_id,hits) VALUES (?,FLOOR(UNIX_TIMESTAMP()/60),300) ON DUPLICATE KEY UPDATE window_id=VALUES(window_id),hits=VALUES(hits)')->execute([$bucket]);
+    $check($request('GET','/api/v1/device',['X-PZ-Company: '.$company,'X-Forwarded-For: 198.51.100.10'])[0]===429,'unauthenticated peer quota before proof; forged forwarding ignored');
+    $check($request('POST','/api/v1/devices',[...$auth,'X-Forwarded-For: 203.0.113.10'],$payload)[0]===429,'management shares ingress protection');
+    $db->exec('DELETE FROM pz_api_ingress_rate');
 }finally{
     foreach(['pz_api_devices','pz_auth_personnel_grants','pz_auth_permissions','pz_auth_warehouses','pz_auth_roles','pz_auth_branches','pz_personnel_accounts','pz_owner_accounts'] as $table)$db->prepare("DELETE FROM $table WHERE company_id=?")->execute([$company]);
     $db->prepare('DELETE FROM pz_identity_companies WHERE id=?')->execute([$company]);

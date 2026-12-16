@@ -42,6 +42,12 @@ jobs:
           php-version: '8.5'
           extensions: pdo_mysql, sodium
           coverage: none
+      - name: Validate OpenAPI 3.1 document
+        run: |
+          python3 -m venv /tmp/pz-openapi-validator
+          /tmp/pz-openapi-validator/bin/pip install --disable-pip-version-check openapi-spec-validator==0.7.2
+          /tmp/pz-openapi-validator/bin/openapi-spec-validator docs/api-v1.openapi.json
+          echo 'PASS AC13 OpenAPI 3.1 standard validation'
       - name: Lint and integration
         run: |
           php -v
@@ -63,7 +69,7 @@ jobs:
           mariadb -h 127.0.0.1 -u root -e 'CREATE DATABASE pz010_restore'
           mariadb -h 127.0.0.1 -u root pz010_restore < /tmp/pz010.sql
           test "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz007_ci.pz_installation')" = "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz010_restore.pz_installation')"
-          test "$(mariadb -h 127.0.0.1 -u root -N -e "SELECT COUNT(*) FROM pz010_restore.pz_migration_history WHERE state='applied'")" = 7
+          test "$(mariadb -h 127.0.0.1 -u root -N -e "SELECT COUNT(*) FROM pz010_restore.pz_migration_history WHERE state='applied'")" = 8
           rm /tmp/pz010.sql
           echo 'PASS disposable backup restore identity and migration history'
       - name: Real HTTP front controller

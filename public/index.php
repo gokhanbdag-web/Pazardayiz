@@ -24,6 +24,8 @@ try {
                 return (new \Pazardayiz\Http\IdentityEndpoint($db,$origin,$key))->handle($method,$path,$_SERVER,$_COOKIE,$body);
             }
             if(is_string($path)&&str_starts_with($path,'/api/')){
+                $retry=(new \Pazardayiz\Api\IngressLimit($db))->admit((string)($_SERVER['REMOTE_ADDR']??''));
+                if($retry>0)return new \Pazardayiz\Http\Response(429,['error'=>'ingress_rate_limited'],['Retry-After'=>(string)$retry]);
                 $origin=getenv('PZ_AUTH_ORIGIN');
                 if(!is_string($origin)||!preg_match('~\Ahttps://[a-zA-Z0-9.-]+(?::[0-9]+)?\z~D',$origin))throw new RuntimeException('API configuration unavailable');
                 $body=file_get_contents('php://input',false,null,0,8193);
