@@ -63,7 +63,7 @@ jobs:
           mariadb -h 127.0.0.1 -u root -e 'CREATE DATABASE pz010_restore'
           mariadb -h 127.0.0.1 -u root pz010_restore < /tmp/pz010.sql
           test "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz007_ci.pz_installation')" = "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz010_restore.pz_installation')"
-          test "$(mariadb -h 127.0.0.1 -u root -N -e "SELECT COUNT(*) FROM pz010_restore.pz_migration_history WHERE state='applied'")" = 2
+          test "$(mariadb -h 127.0.0.1 -u root -N -e "SELECT COUNT(*) FROM pz010_restore.pz_migration_history WHERE state='applied'")" = 3
           rm /tmp/pz010.sql
           echo 'PASS disposable backup restore identity and migration history'
       - name: Real HTTP front controller
