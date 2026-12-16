@@ -23,6 +23,14 @@ try {
                 if($body===false)throw new RuntimeException('Request unavailable');
                 return (new \Pazardayiz\Http\IdentityEndpoint($db,$origin,$key))->handle($method,$path,$_SERVER,$_COOKIE,$body);
             }
+            if(is_string($path)&&str_starts_with($path,'/api/')){
+                $origin=getenv('PZ_AUTH_ORIGIN');
+                if(!is_string($origin)||!preg_match('~\Ahttps://[a-zA-Z0-9.-]+(?::[0-9]+)?\z~D',$origin))throw new RuntimeException('API configuration unavailable');
+                $body=file_get_contents('php://input',false,null,0,8193);
+                if($body===false)throw new RuntimeException('Request unavailable');
+                if(parse_url($uri,PHP_URL_QUERY)!==null)return new \Pazardayiz\Http\Response(400,['error'=>'invalid_request']);
+                return (new \Pazardayiz\Http\ApiEndpoint(new \Pazardayiz\Api\DeviceAccess($db),$origin))->handle($method,$path,$_SERVER,$_COOKIE,$body);
+            }
             return $kernel->handle($method,$uri);
         });
     } catch (Throwable) {
