@@ -23,7 +23,9 @@ try{
     $counter=intdiv(time(),30);
     $authorityKey=random_bytes(32);
     $approval=EnrollmentAuthority::issue(Realm::Admin,$account,null,$authorityKey);
-    (new MfaStore($db,Realm::Admin,$key))->enroll(EnrollmentAuthority::fromApproval($approval,$authorityKey),$email,$password,null,$secret,Totp::code($secret,$counter-1));
+    (new MfaStore($db,Realm::Admin,$key))->enroll(EnrollmentAuthority::fromApproval($approval,$authorityKey),$email,$password,null,$secret,Totp::code($secret,intdiv(time(),30)));
+    $q=$db->prepare('SELECT last_counter FROM pz_admin_mfa WHERE account_id=?');
+    $q->execute([$account]);$counter=max((int)$q->fetchColumn()+1,intdiv(time(),30));
     $headers=['Origin: https://localhost:8443','Content-Type: application/json'];
     $payload=json_encode(['email'=>$email,'password'=>$password,'code'=>Totp::code($secret,$counter)],JSON_THROW_ON_ERROR);
     $check($request('POST','/auth/admin/login',['Origin: https://evil.invalid','Content-Type: application/json'],$payload)[0]===403,'cross-origin rejected');

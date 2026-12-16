@@ -23,13 +23,13 @@ use Pazardayiz\Http\IdentityEndpoint;
         $authorityKey=random_bytes(32);
         $approval=EnrollmentAuthority::issue($realm,$account,$scope,$authorityKey);
         try{
-            (new MfaStore($db,$realm,$key))->enroll(EnrollmentAuthority::fromApproval($approval,random_bytes(32)),$email,$password,$scope,$secret,Totp::code($secret,$counter-1));
+            (new MfaStore($db,$realm,$key))->enroll(EnrollmentAuthority::fromApproval($approval,random_bytes(32)),$email,$password,$scope,$secret,Totp::code($secret,intdiv(time(),30)));
             $check(false,$realm->value.' forged approval accepted');
         }catch(\InvalidArgumentException){$check(true,$realm->value.' forged approval denied');}
         $authority=EnrollmentAuthority::fromApproval($approval,$authorityKey);
-        (new MfaStore($db,$realm,$key))->enroll($authority,$email,$password,$scope,$secret,Totp::code($secret,$counter-1));
+        (new MfaStore($db,$realm,$key))->enroll($authority,$email,$password,$scope,$secret,Totp::code($secret,intdiv(time(),30)));
         try{
-            (new MfaStore($db,$realm,$key))->enroll($authority,$email,$password,$scope,$secret,Totp::code($secret,$counter-1));
+            (new MfaStore($db,$realm,$key))->enroll($authority,$email,$password,$scope,$secret,Totp::code($secret,intdiv(time(),30)));
             $check(false,$realm->value.' approval reused');
         }catch(\PDOException){$check(true,$realm->value.' approval reuse denied');}
         try {
@@ -42,6 +42,11 @@ use Pazardayiz\Http\IdentityEndpoint;
         $check($store->resolve($legacy,$scope)===null,$realm->value.' password only denied');
         $headers=$server;if($scope!==null)$headers['HTTP_X_PZ_COMPANY']=(string)$scope;
         $path='/auth/'.$realm->value;
+        // Enrollment consumes its counter. Use the next unused counter in the normal +1 window.
+        $q=$db->prepare('SELECT last_counter FROM pz_'.$realm->value.'_mfa WHERE account_id=?');
+        $q->execute([$account]);$used=(int)$q->fetchColumn();
+        $counter=max($used+1,intdiv(time(),30));
+        $code=Totp::code($secret,$counter);
         $payload=json_encode(['email'=>$email,'password'=>$password,'code'=>$code],JSON_THROW_ON_ERROR);
         $check($endpoint->handle('POST',$path.'/login',array_replace($headers,['HTTPS'=>'off']),[],$payload)->status===403,$realm->value.' HTTP denied');
         $check($endpoint->handle('POST',$path.'/login',array_replace($headers,['HTTP_ORIGIN'=>'https://evil.invalid']),[],$payload)->status===403,$realm->value.' cross origin denied');
