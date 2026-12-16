@@ -8,19 +8,6 @@ jobs:
   foundation:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    services:
-      mariadb:
-        image: mariadb:10.11
-        env:
-          MARIADB_ROOT_PASSWORD: ci-root-only-password
-          MARIADB_DATABASE: pz007_ci
-          MARIADB_USER: pz007
-          MARIADB_PASSWORD: ci-runtime-only-password
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="healthcheck.sh --connect --innodb_initialized"
-          --health-interval=10s --health-timeout=5s --health-retries=10
     env:
       PZ_STATE_DIR: /tmp/pz010-state
       PZ_DB_HOST: 127.0.0.1
@@ -37,6 +24,8 @@ jobs:
         run: |
           git rev-parse HEAD
           test "$(git rev-parse HEAD)" = "$EXPECTED"
+      - name: Provision isolated real MariaDB 10.11
+        run: bash tools/ci_mariadb.sh pz007_ci pz007 ci-runtime-only-password ci-root-only-password
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
@@ -65,7 +54,6 @@ jobs:
           php bin/lifecycle.php maintenance:off
       - name: Disposable MariaDB backup and restore
         run: |
-          sudo apt-get update && sudo apt-get install -y mariadb-client
           export MYSQL_PWD=ci-root-only-password
           export PZ_PRIVACY_KEY_DIR="$(mktemp -d /tmp/pz-privacy-restore.XXXXXXXX)"
           export PZ_PRIVACY_MASTER_KEY="$(openssl rand -base64 32)"
