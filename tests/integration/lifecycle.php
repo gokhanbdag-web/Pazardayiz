@@ -61,6 +61,16 @@ ok($install->ready(),'reviewed fixture recovery');
  $install->resume();
  ok(!$m->active(),'P11 verified resume');
  require __DIR__.'/identity.php';
+ $m->enable();
+ copy($source.'/0004_authorization.sql',$migrations.'/0004_authorization.sql');
+ ok(!$install->ready(),'P12 pending migration blocks readiness');
+ $install->apply();
+ ok($install->ready()&&$m->active(),'P12 upgrade ready under maintenance');
+ ok($db->query('SELECT installation_id FROM pz_installation')->fetchColumn()===$id,'P12 preserves installation identity');
+ $install->apply();
+ ok((int)$db->query("SELECT COUNT(*) FROM pz_migration_history WHERE state='applied'")->fetchColumn()===4,'P12 four migrations replay');
+ $install->resume();
+ require __DIR__.'/authorization.php';
 
 foreach(glob($migrations.'/*') as $file)unlink($file);rmdir($migrations);
 unlink($dir.'/lifecycle.lock');rmdir($dir);
