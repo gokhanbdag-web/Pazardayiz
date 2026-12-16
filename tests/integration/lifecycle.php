@@ -71,6 +71,15 @@ ok($install->ready(),'reviewed fixture recovery');
  ok((int)$db->query("SELECT COUNT(*) FROM pz_migration_history WHERE state='applied'")->fetchColumn()===4,'P12 four migrations replay');
  $install->resume();
  require __DIR__.'/authorization.php';
+ $m->enable();
+ copy($source.'/0005_mfa_sessions.sql',$migrations.'/0005_mfa_sessions.sql');
+ ok(!$install->ready(),'MFA migration pending blocks readiness');
+ $install->apply();
+ ok($install->ready()&&$m->active(),'MFA upgrade ready under maintenance');
+ $install->apply();
+ ok((int)$db->query("SELECT COUNT(*) FROM pz_migration_history WHERE state='applied'")->fetchColumn()===5,'P12 five migrations replay');
+ $install->resume();
+ require __DIR__.'/mfa.php';
 
 foreach(glob($migrations.'/*') as $file)unlink($file);rmdir($migrations);
 unlink($dir.'/lifecycle.lock');rmdir($dir);
