@@ -29,6 +29,9 @@ use Pazardayiz\Identity\{Realm,AccountStore,SessionStore,Authorization};
         $db->prepare('INSERT INTO pz_auth_roles(company_id,id) VALUES (?,1)')->execute([$c]);
         $db->prepare("INSERT INTO pz_auth_permissions VALUES (?,1,'stock.read')")->execute([$c]);
         $db->prepare('INSERT INTO pz_auth_personnel_grants VALUES (?,?,1,1,1,DATE_ADD(UTC_TIMESTAMP(6),INTERVAL 1 HOUR))')->execute([$c,$account]);
+        $check(!$gate->permitsPersonnel($token,$c,1,1,'stock.read'),'password only cannot use grant');
+        // Fixture models a verified session; actual MFA issuance is independently tested in mfa.php.
+        $db->prepare('UPDATE pz_personnel_sessions SET mfa_verified=1,csrf_hash=? WHERE token_hash=?')->execute([hash('sha256',random_bytes(32)),hash('sha256',$token)]);
         $check($gate->permitsPersonnel($token,$c,1,1,'stock.read'),'explicit warehouse grant');
         $check(!$gate->permitsPersonnel($token,$c,1,2,'stock.read'),'other warehouse denied');
         $check(!$gate->permitsPersonnel($token,$c,2,1,'stock.read'),'other branch denied');

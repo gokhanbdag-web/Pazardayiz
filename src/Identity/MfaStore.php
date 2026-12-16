@@ -21,11 +21,12 @@ final class MfaStore
     {
         return $this->realm->value.':'.($company??0).':'.$account.':';
     }
-    // Trusted enrollment boundary: no HTTP enrollment from a bare account ID.
-    // A separate authorized enrollment workflow must confirm possession before calling.
-    public function enroll(int $account,?int $company,#[\SensitiveParameter] string $secret,#[\SensitiveParameter] string $proof): void
+    // Initial enrollment is restricted to trusted provisioning, with credentials and possession proof.
+    public function enroll(string $email,#[\SensitiveParameter] string $password,?int $company,#[\SensitiveParameter] string $secret,#[\SensitiveParameter] string $proof): void
     {
         $scope=$this->scope($company);
+        $account=(new AccountStore($this->db,$this->realm))->authenticate($email,$password,$company);
+        if($account===null) throw new InvalidArgumentException('Enrollment credentials invalid');
         if(strlen($secret)<20 || strlen($secret)>64) throw new InvalidArgumentException('Invalid MFA secret');
         $counter=Totp::matchingCounter($secret,$proof,time());
         if($counter===null) throw new InvalidArgumentException('MFA possession proof required');

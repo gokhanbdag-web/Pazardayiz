@@ -20,7 +20,13 @@ use Pazardayiz\Http\IdentityEndpoint;
         $secret=random_bytes(20);$counter=intdiv(time(),30);
         $code=Totp::code($secret,$counter);
         $check($store->login($email,$password,$code,$scope)===null,$realm->value.' unenrolled rejected');
-        (new MfaStore($db,$realm,$key))->enroll($account,$scope,$secret,Totp::code($secret,$counter-1));
+        (new MfaStore($db,$realm,$key))->enroll($email,$password,$scope,$secret,Totp::code($secret,$counter-1));
+        try {
+            (new MfaStore($db,$realm,$key))->enroll($email,'wrong-password',$scope,random_bytes(20),$code);
+            $check(false,$realm->value.' wrong enrollment password');
+        } catch (\InvalidArgumentException) {
+            $check(true,$realm->value.' wrong enrollment password denied');
+        }
         $legacy=(new SessionStore($db,$realm))->login($email,$password,$scope);
         $check($store->resolve($legacy,$scope)===null,$realm->value.' password only denied');
         $headers=$server;if($scope!==null)$headers['HTTP_X_PZ_COMPANY']=(string)$scope;
@@ -43,6 +49,13 @@ use Pazardayiz\Http\IdentityEndpoint;
         $result=$endpoint->handle('POST',$path.'/logout',array_replace($headers,['HTTP_X_CSRF_TOKEN'=>$csrf]),$cookies,'{}');
         $check($result->status===200 && str_contains($result->headers['Set-Cookie'],'Max-Age=0'),$realm->value.' logout clears cookie');
         $check($store->resolve($token,$scope)===null,$realm->value.' logout revokes session');
+        for($i=0;$i<5;$i++) {
+            $check($store->login($email,$password,'invalid',$scope)===null,$realm->value.' invalid MFA attempt '.$i);
+        }
+        $q=$db->prepare('SELECT blocked_until>UTC_TIMESTAMP(6) FROM pz_'.$realm->value.'_mfa WHERE account_id=?');
+        $q->execute([$account]);
+        $check((int)$q->fetchColumn()===1,$realm->value.' persistent MFA lockout');
+        $check($store->login($email,$password,Totp::code($secret,intdiv(time(),30)+1),$scope)===null,$realm->value.' valid code cannot bypass lockout');
         $db->prepare('DELETE FROM pz_'.$realm->value.'_accounts WHERE id=?')->execute([$account]);
     }
     $db->prepare('DELETE FROM pz_identity_companies WHERE id=?')->execute([$company]);

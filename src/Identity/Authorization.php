@@ -22,7 +22,7 @@ final class Authorization
             JOIN pz_auth_branches b ON b.company_id=g.company_id AND b.id=g.branch_id
             JOIN pz_auth_warehouses w ON w.company_id=g.company_id AND w.branch_id=g.branch_id AND w.id=g.warehouse_id
             WHERE s.token_hash=? AND s.company_id=? AND g.branch_id=? AND g.warehouse_id=?
-              AND p.permission=? AND a.active=1 AND r.active=1 AND b.active=1 AND w.active=1
+              AND s.mfa_verified=1 AND s.csrf_hash IS NOT NULL AND p.permission=? AND a.active=1 AND r.active=1 AND b.active=1 AND w.active=1
               AND s.expires_at>UTC_TIMESTAMP(6) AND g.expires_at>UTC_TIMESTAMP(6) LIMIT 1');
         $q->execute([hash('sha256',$token),$company,$branch,$warehouse,$permission]);
         return $q->fetchColumn()!==false;
