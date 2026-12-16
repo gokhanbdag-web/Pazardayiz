@@ -210,3 +210,12 @@ Yalnız Kuyumcu yetkili çalışma dalına normal commit ve gerçek kalıcı haf
 010 ek CI kaydı: 1b085f91 OLS Push/PR imaj indirildi ancak HTTP bağlantısı exit 7; 8 başarılı, 2 specification çalışıyor. Kesin kök neden henüz kanıtlanmadı. LSWS kontrol betiği ile başlangıç, config test, container state ve durmuş container logları eklendi; doğrulanmış imaj digest sabitlendi. Yeni exact-head 12/12 ve main 6/6 şartı korunur.
 
 010 OLS 67e032a7: Push/PR config test exit 1, unsupported serverRoot; custom minimal server config replaced with extension of vendor image defaults, dedicated listener/vhost and LSAPI unchanged. Exact-head retest required; acceptance open.
+
+
+## 16.12.2026 — 016 / Pazardayız P12 / AC12 — KESİN TEKNİK KABUL
+
+852 oturumluk ortak Master kapsamında 016 P12 kabul edildi. Sayaç: **16/852/836**. PR #11 merged; exact PR head `4c9d5e3fc74eefa1250395298183a7b4509c6910`, Main uygulama merge SHA `44bc6c3b3b22c6f285abdc98d6d1c772f42b581a`. PR head ile Main arasında sıfır kaynak farkı doğrulandı. Yedi geliştirme commit'i korundu. Canlı dağıtım yapılmadı.
+
+Kapsam: 0004–0006 migration, firma/şube/depo/rol/personel izolasyonu, MFA doğrulanmış firma sahibi rol yönetimi, süreli grant, anında iptal, dört realm için şifreli TOTP, bağımsız tek kullanımlık offline kayıt onayı, replay/lockout, doğrulanmış oturum, HTTPS, cookie/CSRF/origin ve gerçek TLS regresyonları. TOTP fixture zaman penceresi hatası güvenlik toleransı değiştirilmeden düzeltildi.
+
+CI **15/15**, 15 ham log, her job ilgili exact SHA içeriyor. Push [Foundation 49807244599](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49807244599) / [Specification 49807244628](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49807244628); PR [Foundation 49807257706](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49807257706) / [Specification 49807257666](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49807257666); Main [Foundation 49810551166](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49810551166) / [Specification 49810551177](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49810551177). Main job IDs 153466143938, 153466146996, 153466147293, 153466147426, 153466147788. Toplam 5934 PASS metin eşleşmesi (benzersiz test sayısı değil). Bu kayıt yalnız uygulama SHA'sının kabulüdür; belge commit'i ayrı SHA'dır, kendi CI sonucu otomatik kabul edilmez. Sonraki paket ortak Master 852 listesinden doğrulanmalıdır; bu işlemde başka proje başlatılmadı.
