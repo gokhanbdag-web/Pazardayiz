@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require dirname(__DIR__,2).'/bootstrap.php';
 use Pazardayiz\Infrastructure\Database;
-use Pazardayiz\Identity\{Realm,AccountStore,MfaStore,Totp};
+use Pazardayiz\Identity\{Realm,AccountStore,MfaStore,EnrollmentAuthority,Totp};
 
 $db=Database::connect();
 $key=base64_decode((string)getenv('PZ_MFA_KEY'),true);
@@ -21,7 +21,9 @@ $request=static function(string $method,string $path,array $headers=[],string $b
 };
 try{
     $counter=intdiv(time(),30);
-    (new MfaStore($db,Realm::Admin,$key))->enroll($email,$password,null,$secret,Totp::code($secret,$counter-1));
+    $authorityKey=random_bytes(32);
+    $approval=EnrollmentAuthority::issue(Realm::Admin,$account,null,$authorityKey);
+    (new MfaStore($db,Realm::Admin,$key))->enroll(EnrollmentAuthority::fromApproval($approval,$authorityKey),$email,$password,null,$secret,Totp::code($secret,$counter-1));
     $headers=['Origin: https://localhost:8443','Content-Type: application/json'];
     $payload=json_encode(['email'=>$email,'password'=>$password,'code'=>Totp::code($secret,$counter)],JSON_THROW_ON_ERROR);
     $check($request('POST','/auth/admin/login',['Origin: https://evil.invalid','Content-Type: application/json'],$payload)[0]===403,'cross-origin rejected');

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once dirname(__DIR__,2).'/bootstrap.php';
 use Pazardayiz\Infrastructure\Database;
-use Pazardayiz\Identity\{Realm,AccountStore,SessionStore,MfaStore,Totp,VerifiedSessionStore};
+use Pazardayiz\Identity\{Realm,AccountStore,SessionStore,MfaStore,EnrollmentAuthority,Totp,VerifiedSessionStore};
 use Pazardayiz\Http\IdentityEndpoint;
 
 (function():void{
@@ -20,9 +20,20 @@ use Pazardayiz\Http\IdentityEndpoint;
         $secret=random_bytes(20);$counter=intdiv(time(),30);
         $code=Totp::code($secret,$counter);
         $check($store->login($email,$password,$code,$scope)===null,$realm->value.' unenrolled rejected');
-        (new MfaStore($db,$realm,$key))->enroll($email,$password,$scope,$secret,Totp::code($secret,$counter-1));
+        $authorityKey=random_bytes(32);
+        $approval=EnrollmentAuthority::issue($realm,$account,$scope,$authorityKey);
+        try{
+            (new MfaStore($db,$realm,$key))->enroll(EnrollmentAuthority::fromApproval($approval,random_bytes(32)),$email,$password,$scope,$secret,Totp::code($secret,$counter-1));
+            $check(false,$realm->value.' forged approval accepted');
+        }catch(\InvalidArgumentException){$check(true,$realm->value.' forged approval denied');}
+        $authority=EnrollmentAuthority::fromApproval($approval,$authorityKey);
+        (new MfaStore($db,$realm,$key))->enroll($authority,$email,$password,$scope,$secret,Totp::code($secret,$counter-1));
+        try{
+            (new MfaStore($db,$realm,$key))->enroll($authority,$email,$password,$scope,$secret,Totp::code($secret,$counter-1));
+            $check(false,$realm->value.' approval reused');
+        }catch(\PDOException){$check(true,$realm->value.' approval reuse denied');}
         try {
-            (new MfaStore($db,$realm,$key))->enroll($email,'wrong-password',$scope,random_bytes(20),$code);
+            (new MfaStore($db,$realm,$key))->enroll($authority,$email,'wrong-password',$scope,random_bytes(20),$code);
             $check(false,$realm->value.' wrong enrollment password');
         } catch (\InvalidArgumentException) {
             $check(true,$realm->value.' wrong enrollment password denied');

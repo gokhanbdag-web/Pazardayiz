@@ -78,6 +78,14 @@ ok($install->ready(),'reviewed fixture recovery');
  $install->apply();
  ok((int)$db->query("SELECT COUNT(*) FROM pz_migration_history WHERE state='applied'")->fetchColumn()===5,'P12 five migrations replay');
  $install->resume();
+ $m->enable();
+ copy($source.'/0006_enrollment_authority.sql',$migrations.'/0006_enrollment_authority.sql');
+ ok(!$install->ready(),'Enrollment migration pending blocks readiness');
+ $install->apply();
+ ok($install->ready()&&$m->active(),'Enrollment upgrade ready under maintenance');
+ $install->apply();
+ ok((int)$db->query("SELECT COUNT(*) FROM pz_migration_history WHERE state='applied'")->fetchColumn()===6,'P12 six migrations replay');
+ $install->resume();
  require __DIR__.'/authorization.php';
  require __DIR__.'/mfa.php';
 
