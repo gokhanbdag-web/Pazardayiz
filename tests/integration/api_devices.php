@@ -73,6 +73,28 @@ use Pazardayiz\Identity\{Realm,AccountStore,SessionStore,Authorization,RoleManag
         $manager->setActive($token,$csrf,$company,'warehouse',1,false,1);
         $check($call($signed($company))->status===403,'warehouse disabled');
         $manager->setActive($token,$csrf,$company,'warehouse',1,true,1);
+        $check($call($signed($company,time()+120))->status===401,'future proof rejected');
+        $check($endpoint->handle('POST','/api/v1/device',$s,[],'')->status===405,'wrong method rejected');
+        $check($endpoint->handle('GET','/api/v1/device',$s,[],'{}')->status===400,'unsigned body rejected');
+        $check($endpoint->handle('GET','/api/v1/device',['HTTPS'=>'on','HTTP_X_PZ_COMPANY'=>(string)$company],$cookies,'')->status===400,'owner cookie not device authentication');
+        $manager->setActive($token,$csrf,$company,'role',1,false);
+        $check($call($signed($company))->status===403,'role disabled');
+        $manager->setActive($token,$csrf,$company,'role',1,true);
+        $manager->setActive($token,$csrf,$company,'branch',1,false);
+        $check($call($signed($company))->status===403,'branch disabled');
+        $manager->setActive($token,$csrf,$company,'branch',1,true);
+        $manager->revoke($token,$csrf,$company,$personnelId,1,1,1);
+        $check($call($signed($company))->status===403,'grant removed');
+        $manager->grant($token,$csrf,$company,$personnelId,1,1,1,3600);
+        $db->prepare('UPDATE pz_personnel_accounts SET active=0 WHERE id=?')->execute([$personnelId]);
+        $check($call($signed($company))->status===403,'personnel disabled');
+        $db->prepare('UPDATE pz_personnel_accounts SET active=1 WHERE id=?')->execute([$personnelId]);
+        $db->prepare('UPDATE pz_owner_accounts SET active=0 WHERE id=?')->execute([$ownerId]);
+        $check($call($signed($company))->status===401,'issuing owner disabled');
+        $db->prepare('UPDATE pz_owner_accounts SET active=1 WHERE id=?')->execute([$ownerId]);
+        $db->prepare('UPDATE pz_api_devices SET expires_at=UTC_TIMESTAMP(6) WHERE id=?')->execute([$id]);
+        $check($call($signed($company))->status===401,'device expired');
+        $db->prepare('UPDATE pz_api_devices SET expires_at=TIMESTAMPADD(SECOND,3600,UTC_TIMESTAMP(6)) WHERE id=?')->execute([$id]);
         // Set a deterministic current-window fixture, not a configurable limit bypass.
         $db->prepare('UPDATE pz_api_device_rate SET window_id=FLOOR(UNIX_TIMESTAMP()/60),hits=60 WHERE device_id=?')->execute([$id]);
         $r=$call($signed($company));
@@ -80,6 +102,34 @@ use Pazardayiz\Identity\{Realm,AccountStore,SessionStore,Authorization,RoleManag
         $check($r->status===429&&isset($r->headers['Retry-After']),'rate ceiling and retry header');
         $db->prepare('UPDATE pz_api_device_rate SET window_id=FLOOR(UNIX_TIMESTAMP()/60)-1 WHERE device_id=?')->execute([$id]);
         $check($call($signed($company))->status===200,'new window restores quota');
+        // Spawn independent PHP processes with independent database connections.
+        $race=static function(array $requests):array{
+            $workers=[];
+            foreach($requests as $req){
+                $p=proc_open([PHP_BINARY,__DIR__.'/api_race_worker.php'],[['pipe','r'],['pipe','w'],['pipe','w']],$pipes);
+                if(!is_resource($p))throw new RuntimeException('Worker start failed');
+                $workers[]=[$p,$pipes,$req];
+            }
+            foreach($workers as [$p,$pipes,$req]){
+                if(trim((string)fgets($pipes[1]))!=='READY')throw new RuntimeException('Worker readiness failed');
+            }
+            foreach($workers as [$p,$pipes,$req]){fwrite($pipes[0],json_encode($req,JSON_THROW_ON_ERROR)."\n");fclose($pipes[0]);}
+            $statuses=[];
+            foreach($workers as [$p,$pipes,$req]){
+                $statuses[]=(int)trim(stream_get_contents($pipes[1]));fclose($pipes[1]);
+                $err=stream_get_contents($pipes[2]);fclose($pipes[2]);
+                if(proc_close($p)!==0)throw new RuntimeException('Race worker failed: '.$err);
+            }
+            sort($statuses);return $statuses;
+        };
+        // Avoid crossing the UTC minute boundary during the fixed-window concurrency test.
+        $remaining=60-(int)$db->query('SELECT MOD(UNIX_TIMESTAMP(),60)')->fetchColumn();
+        if($remaining<8)sleep($remaining+1);
+        $db->prepare('UPDATE pz_api_device_rate SET window_id=FLOOR(UNIX_TIMESTAMP()/60),hits=59 WHERE device_id=?')->execute([$id]);
+        $check($race(array_map(fn()=>$signed($company),range(1,4)))===[200,429,429,429],'four concurrent workers last quota exactly one accepted');
+        $db->prepare('UPDATE pz_api_device_rate SET window_id=FLOOR(UNIX_TIMESTAMP()/60),hits=0 WHERE device_id=?')->execute([$id]);
+        $same=$signed($company);
+        $check($race(array_fill(0,4,$same))===[200,401,401,401],'four concurrent workers same nonce exactly one accepted');
         $check(!$api->revoke($otherOwner['token'],$otherOwner['csrf'],$other,$id),'cross tenant revoke denied');
         $check($api->revoke($token,$csrf,$company,$id),'owner revokes device');
         $check($call($signed($company))->status===401,'revoked device rejected');
