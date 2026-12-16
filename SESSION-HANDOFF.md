@@ -4,6 +4,18 @@
 
 ## Güncel kayıt
 
+**013 · Süper yönetici, müşteri, firma sahibi ve personel hesap izolasyonu (P11 / AC11) · TAMAMLANDI / KABUL EDİLDİ · accepted=true**
+
+16 Aralık 2026 UTC. [PR #10](https://github.com/gokhanbdag-web/Pazardayiz/pull/10) merged. Başlangıç main `42b6fa3fc1e5870f77e593802ab0343842b9a0cb`; kabul edilen kaynak `5ddfd529c1724278980cb6ceb50303dbf73991f4`; birleşmiş ve test edilen main `b5e7aa932c185e8fcd4d3e1adcb653ad10a3c016`. 7 geliştirme/düzeltme commit'i, 7 değişen dosya; kaynak→merge files=[], ahead=1, behind=0. P10 iki migration, Migrator, Installation, public/index.php ve foundation fixture blobları değişmedi. P11 migration 0003 ile dört fiziksel hesap tablosu, dört bağımsız oturum tablosu ve firma kimlik tablosu; realm-bound AccountStore/SessionStore, Argon2id, rastgele token ve SHA-256 saklama, firma kapsamı, composite foreign key, parola/oturum çapraz reddi, süre, iptal ve pasif hesap kontrolleri. Gerçek MariaDB AC11 ve P10 upgrade/replay testleri; backup/restore kontrolü 2→3 olarak kullanıcı tarafından düzeltildi, önceki kontroller kaldırılmadı.
+
+[Push regresyon 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49756742188) + [Push foundation 1/1](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49756742145) + [PR regresyon 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49756753680) + [PR foundation 1/1](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49756753745) + [Main regresyon 4/4](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49757251062) + [Main foundation 1/1](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49757251085). **15/15** CI; 15 ham logda exact-head, sıfır Actions error. Her event 1667 Specification + 135 Foundation (94 AC11 dahil) + 4 PHP/MariaDB + 1 WPF/SQLite + 1 Documents = 1808 zaman damgalı PASS satırı; toplam 5424 PASS çıktısı (tekrar koşumlar dahil). 282 AC11 PASS çıktısı. [Son Main Specification job](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49757251062/job/153283039499) 1667 PASS; Main gerçek disposable backup/restore, HTTP front controller, bakım/resume başarılı. Önceki 48 belge, 80 oturum/F/AC grubu, AC06 Chromium ve AC07/AC08 regresyonları korunur.
+
+AC11 kabulü fiziksel hesap/oturum depoları ve dahili kimlik temelidir; public login/cookie/CSRF, MFA, rol/yetki ve kapsamlı şube/depo/personel yetkilendirmesi P12/AC12; API/rate-limit ve kapsamlı tenant güvenliği P13/P14 ve diğer planlı kapılarda. Üretim SAPI/kurulum, cihaz/sağlayıcı/pilot ayrı kabul. Canlı dağıtım işlemi tetiklenmedi; harici webhook durumunu araçlar doğrulayamaz. Ortak Master blob üç depoda `71485bf0994695df0eab04f4cf1b1e66a87617ba`, plan blob `be3e9f7a7fc815c282c14c769bc862dfa27d7a89`. 012 H01 kesin kabul kaydı KodPazar `ec81f23e6d5010975ae1a169d02dead4e096ce54` korunur. Özgün Excel `Ekosistem_Tamamlama_Plani_852_Oturum.xlsx` SHA256 `3c76d8f5985adf00dc5fc0a91c4938105f9b234d0fb03d954ce5b35c8e150f39`, Oturumlar!A17:H17 P11/AC11/P10, A91:H91 K10/K09 gerçek dosyadan doğrulandı. Master üçlü sıra esas.
+
+**Ekosistem: tamamlanan 13 / toplam 852 / kalan 839 (13/852/839). Sıradaki 014 — Kuyumcu K10: Firma/şube/depo/personel izolasyonu (DEVELOPMENT-PLAN 10/60), kabul edilmiş K09 main `058abe7fcd4c285544a7a06dd2c687f19f1684dc`.** Kullanıcı geçişi olmadan 014 başlatılmaz. P11 çalışma turları aynı paket altında tutuldu. Bu kabul commit'i yalnız dokümantasyon; yeni uygulama kaynağı veya kendi SHA'sının CI sonucu iddia edilmez.
+
+### Önceki kabul (010)
+
 **010 · Kurulum, migration, güncelleme ve bakım (P10) · TAMAMLANDI / KABUL EDİLDİ · accepted=true**
 
 15 Aralık 2026 UTC. [PR #9](https://github.com/gokhanbdag-web/Pazardayiz/pull/9) merged; başlangıç main `f4eaaca77cf8516945d18333545339d01944e1af`, kabul edilen kaynak `28d61f651419308a1c204e2df5cb926873ee246c`, birleşmiş ve test edilen main `cfed65617a52cad17ebb29d5e26bae6ef13480f4`. Kaynak→main dosya farkı sıfır, 40 geliştirme commit'i, 11 değişen dosya. CLI lifecycle, sıralı checksum migration, durable dirty marker, sürüm ve bakım kilidi, HTTP fail-closed, gerçek MariaDB upgrade/replay ve disposable backup/restore, HTTP bakım/resume kabul edildi. İlk migration kurulum metadata; domain şemaları ve gerçek dış ERP veri geçişi kendi planlı oturumlarında. Tek sunucu kilit kapsamı.
@@ -52,6 +64,7 @@ Exact-head [Push regresyon 4/4](https://github.com/gokhanbdag-web/Pazardayiz/act
 | 004 | 15 Aralık 2026 | [AC08 teknik prototip ve 12/12 exact-head CI](https://github.com/gokhanbdag-web/Pazardayiz/pull/6#issuecomment-7727410174) |
 | 007 | 15 Aralık 2026 | [PR #8](https://github.com/gokhanbdag-web/Pazardayiz/pull/8), PHP8.5 modüler temel ve 15/15 exact-head CI |
 | 010 | 15 Aralık 2026 | [PR #9](https://github.com/gokhanbdag-web/Pazardayiz/pull/9), kurulum/migration/güncelleme/bakım, 15/15 exact-head CI |
+| 013 | 16 Aralık 2026 | [PR #10](https://github.com/gokhanbdag-web/Pazardayiz/pull/10), AC11 fiziksel hesap/oturum izolasyonu, 15/15 exact-head CI |
 
 ## Tarihsel kayıtlar
 
