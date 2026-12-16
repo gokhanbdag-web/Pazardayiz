@@ -8,19 +8,6 @@ jobs:
   foundation:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    services:
-      mariadb:
-        image: mariadb:10.11
-        env:
-          MARIADB_ROOT_PASSWORD: ci-root-only-password
-          MARIADB_DATABASE: pz007_ci
-          MARIADB_USER: pz007
-          MARIADB_PASSWORD: ci-runtime-only-password
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="healthcheck.sh --connect --innodb_initialized"
-          --health-interval=10s --health-timeout=5s --health-retries=10
     env:
       PZ_STATE_DIR: /tmp/pz010-state
       PZ_DB_HOST: 127.0.0.1
@@ -37,6 +24,8 @@ jobs:
         run: |
           git rev-parse HEAD
           test "$(git rev-parse HEAD)" = "$EXPECTED"
+      - name: Provision isolated real MariaDB 10.11
+        run: bash tools/ci_mariadb.sh pz007_ci pz007 ci-runtime-only-password ci-root-only-password
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
@@ -48,6 +37,8 @@ jobs:
           /tmp/pz-openapi-validator/bin/pip install --disable-pip-version-check openapi-spec-validator==0.7.2
           /tmp/pz-openapi-validator/bin/openapi-spec-validator docs/api-v1.openapi.json
           echo 'PASS AC13 OpenAPI 3.1 standard validation'
+          /tmp/pz-openapi-validator/bin/openapi-spec-validator docs/privacy-v1.openapi.json
+          echo 'PASS AC14 OpenAPI 3.1 standard validation'
       - name: Lint and integration
         run: |
           php -v
@@ -63,13 +54,18 @@ jobs:
           php bin/lifecycle.php maintenance:off
       - name: Disposable MariaDB backup and restore
         run: |
-          sudo apt-get update && sudo apt-get install -y mariadb-client
           export MYSQL_PWD=ci-root-only-password
+          export PZ_PRIVACY_KEY_DIR="$(mktemp -d /tmp/pz-privacy-restore.XXXXXXXX)"
+          export PZ_PRIVACY_MASTER_KEY="$(openssl rand -base64 32)"
+          export PZ_PRIVACY_RESTORE_STATE="$(mktemp /tmp/pz-privacy-state.XXXXXXXX)"
+          trap 'rm -rf "$PZ_PRIVACY_KEY_DIR"; rm -f "$PZ_PRIVACY_RESTORE_STATE" /tmp/pz010.sql' EXIT
+          php tests/integration/privacy_restore.php seed
           mariadb-dump -h 127.0.0.1 -u root --single-transaction pz007_ci > /tmp/pz010.sql
           mariadb -h 127.0.0.1 -u root -e 'CREATE DATABASE pz010_restore'
           mariadb -h 127.0.0.1 -u root pz010_restore < /tmp/pz010.sql
           test "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz007_ci.pz_installation')" = "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz010_restore.pz_installation')"
-          test "$(mariadb -h 127.0.0.1 -u root -N -e "SELECT COUNT(*) FROM pz010_restore.pz_migration_history WHERE state='applied'")" = 8
+          test "$(mariadb -h 127.0.0.1 -u root -N -e "SELECT COUNT(*) FROM pz010_restore.pz_migration_history WHERE state='applied'")" = 9
+          php tests/integration/privacy_restore.php verify
           rm /tmp/pz010.sql
           echo 'PASS disposable backup restore identity and migration history'
       - name: Real HTTP front controller
@@ -92,6 +88,8 @@ jobs:
         run: |
           export PZ_MFA_KEY="$(openssl rand -base64 32)"
           export PZ_AUTH_ORIGIN=https://localhost:8443
+          export PZ_PRIVACY_KEY_DIR="$(mktemp -d /tmp/pz-privacy-key.XXXXXXXX)"
+          export PZ_PRIVACY_MASTER_KEY="$(openssl rand -base64 32)"
           export PZ_TEST_TLS_PROXY=1
           export PZ_TEST_CA=/tmp/pz-ci-cert.pem
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost -addext subjectAltName=DNS:localhost -keyout /tmp/pz-ci-key.pem -out "$PZ_TEST_CA" 2>/dev/null
@@ -117,7 +115,8 @@ jobs:
           s.socket=ctx.wrap_socket(s.socket,server_side=True)
           s.serve_forever()' >/tmp/pz-ac12-tls.log 2>&1 &
           tls_pid=$!
-          trap 'kill "$php_pid" "$tls_pid" 2>/dev/null || true; rm -f /tmp/pz-ci-key.pem /tmp/pz-ci-cert.pem' EXIT
+          trap 'kill "$php_pid" "$tls_pid" 2>/dev/null || true; rm -f /tmp/pz-ci-key.pem /tmp/pz-ci-cert.pem; rm -rf "$PZ_PRIVACY_KEY_DIR"' EXIT
           curl --retry 10 --retry-connrefused --retry-delay 1 --cacert "$PZ_TEST_CA" -fsS https://localhost:8443/health | grep -F '{"status":"ok"}'
           php tests/integration/http_identity.php
           php tests/integration/http_api.php
+          php tests/integration/http_privacy.php
