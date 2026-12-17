@@ -1,5 +1,45 @@
 # Test sonuçları
 
+## 17.12.2026 — 019 / Pazardayız P14 / AC14 — KESİN TEKNİK KABUL
+
+17.12.2026 (Europe/Istanbul). **15/15 exact-head CI, 15/15 ham log, MERGED, sıfır kaynak farkı — accepted=true.**
+
+## Ortak Master ve oturum eşlemesi
+Üç projenin authoritative `docs/ecosystem-master-prompt` Master blob'u `71485bf0994695df0eab04f4cf1b1e66a87617ba`, plan blob'u `be3e9f7a7fc815c282c14c769bc862dfa27d7a89` eşit. Özgün `Ekosistem_Tamamlama_Plani_852_Oturum.xlsx` SHA256 `3c76d8f5985adf00dc5fc0a91c4938105f9b234d0fb03d954ce5b35c8e150f39`; Oturumlar A20:H20 P14, Pazardayız, tenant izolasyonu/dosya güvenliği/şifreleme/KVKK, P13 bağımlılığı, AC14. Ortak Master üçlü sırasına göre kabul edilmiş 018 KodPazar H03'ten sonraki paket 019 P14. PR #13'ün tarihsel başlığı '018 P14' sayaca dahil edilmemiş eski etikettir; kaynak/PR/merge tarihçesine müdahale edilmedi. 018 H03 [54/54 kabulü](https://github.com/gokhanbdag-web/Kodpazar/pull/23#issuecomment-7798814820) ve 017 P13 kabulü korunur. P14 ikinci kez geliştirilmedi veya merge edilmedi; mevcut gerçek kaynak tek kez 019 kapsamında kabul edildi.
+
+- Önceki kabul belge temeli: `d96b1c565ce054ac57aa47fb0e101abf04584161`
+- Exact Push/PR head: `ae91aaf1e219e6b26ed2d045bac1c3897bdfb240`
+- Main uygulama merge: `198da499dc0a016012c2f100d7e442229e633c5d`; mevcut PR #13 merged 16.12.2026 21:20:19 UTC; 3 geliştirme commit'i ve 19 değişen dosya.
+- İki Git commit tree SHA **aynı**: `c2d99b92aefa265fdd6f1694fcdc075491e6ec3e`; compare files=[], ahead=1, behind=0. Yeni kaynak commit'i veya merge tekrarı yok.
+
+## Kapsam ve gerçek kanıt
+Migration 0009, tenant-scoped prepared SQL ve MFA-owner/CSRF/origin/TLS/ingress koruması; sınırlı UTF-8 özel dosya allowlist, traversal/aktif içerik/oversize/query negatifleri; kayıt bazlı XChaCha20-Poly1305 AEAD, ayrı private key authority, X25519 recipient-sealed export, yanlış recipient/key/tamper/cross-tenant negatifleri; retention/expiry/hold/erase, metadata-only audit ve kalıcı dış denial marker. Gerçek MariaDB eski yedeğinin geri yüklenmesinde izinli silinmemiş kayıt çözülür, silinmiş kayıt yeniden erişilebilir olmaz. Gerçek HTTPS iki tenant, MFA, CSRF, header/cache güvenliği ve OpenAPI 3.1 standardı doğrulandı. Önceki lifecycle/AC11/12/13, Specification/AC08 PHP-WPF prototipleri korunur. Docker Hub erişim hatasının ardından gerçek izole native Ubuntu MariaDB 10.11.14/InnoDB/TCP fixture; test/threshold gevşetme yok. PR Specification attempt 2 başarılı; ilk hata geçmişi korunur.
+
+## 15 ham log
+| Olay | Job | Run / job | PASS satırı | AC14 | Ham log SHA256 (UTF-8) |
+|---|---|---|---:|---:|---|
+| Push | specification | [49906639186/153808136532](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906639186/job/153808136532) | 1667 | 0 | `1b7982a963b96c3494f951d9b85c0526813aa12f54fbf90593e30f763d45cdde` |
+| Push | AC08 .NET 10 WPF SQLite prototype | [49906639186/153808137110](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906639186/job/153808137110) | 1 | 0 | `43844392bde729a79895dfe1712309491de7ee22341bb51280cd124df1124b40` |
+| Push | AC08 PHP 8.5 MariaDB HTTP prototype | [49906639186/153808137166](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906639186/job/153808137166) | 5 | 0 | `64c4892c4310d9a2243537c329b6d21a66ce0572c44bc10b4069e4106c541538` |
+| Push | documents | [49906639186/153808137299](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906639186/job/153808137299) | 1 | 0 | `510a7f0808c489758b953ba5e621d7cc829d57e873773e845bee83fb9d7df89e` |
+| Push | foundation | [49906639098/153808136444](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906639098/job/153808136444) | 465 | 74 | `7ddff860fed6005e9df2eb3d4fb6bb6b5464d89f3beeec88f60de3645e17a8ad` |
+| PR | AC08 .NET 10 WPF SQLite prototype | [49906649189/153810363377](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906649189/job/153810363377) | 1 | 0 | `e3cd0d43bef4f1b75cd36ca7fb786ff5f28ad973379351a29af573f0b79d1121` |
+| PR | specification | [49906649189/153810366257](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906649189/job/153810366257) | 1667 | 0 | `bcf63901e769222759033af46b696ebdb3095a6f953ac858c8761910f45f9834` |
+| PR | documents | [49906649189/153810367839](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906649189/job/153810367839) | 1 | 0 | `debfad7186268bfbf52124c4abbc21e4f56fb2c0bcfc36d04d37420f62cf892f` |
+| PR | AC08 PHP 8.5 MariaDB HTTP prototype | [49906649189/153810368506](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906649189/job/153810368506) | 5 | 0 | `90b655e1260cae0d4c940e16cfb01c39daa73a7aa7ebed72a46f3b63d126f29d` |
+| PR | foundation | [49906649409/153808166824](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906649409/job/153808166824) | 465 | 74 | `9a29883201400e218c2ee5169bdd0334575ad23138455d400c25ff92c94d751f` |
+| Main | documents | [49907685289/153811922104](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49907685289/job/153811922104) | 1 | 0 | `bae430d46ac9d07384c8848f89fd1bd137b2ca53a964434dd50d9107e066f236` |
+| Main | specification | [49907685289/153811922277](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49907685289/job/153811922277) | 1667 | 0 | `a990090ac741eb78c8ba6f45eabf49e7566c9d76c36a5b769e82cf14e32f974c` |
+| Main | AC08 .NET 10 WPF SQLite prototype | [49907685289/153811922364](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49907685289/job/153811922364) | 1 | 0 | `4d5226c2eb359c7a6fcc86ee4cc956577347aed83431531ccd52057f255d5205` |
+| Main | AC08 PHP 8.5 MariaDB HTTP prototype | [49907685289/153811923098](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49907685289/job/153811923098) | 5 | 0 | `9cacedd0dfb83d84fbbd493b6ab7f14b379a86b73634fe3eeb27d3fba6303bc4` |
+| Main | foundation | [49907685418/153811922686](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49907685418/job/153811922686) | 465 | 74 | `132de670e082a237153ca483d45bcc726b1510f17fbdb6ea90db29c58b4ffd2c` |
+
+Her olay 5/5; Push+PR 10/10 ve Main 5/5. Timestamp/ANSI temizlenerek satır başı PASS sayımı: 2.139/olay, toplam 6.417 PASS satırı; 74/olay, toplam 222 AC14 PASS satırı (benzersiz test sayısı değildir). WPF fixture süreleri doğal olarak farklı, diğer PASS satırları birebir eşleşir. Her log gerçek checkout + exact SHA guard; Foundation git rev-parse HEAD / test EXPECTED, Windows CRLF normalize edilerek doğrulandı. 0 başarısız/atlanmış job step, hata/fatal/traceback/FAIL biçiminde sonuç satırı yok; Node.js 20 deprecation uyarısı açık bakım notu olarak korunur. SHA256 değerleri araçtan dönen değiştirilmemiş decoded log metninin UTF-8 hash'idir. Önceki kabul kayıtlarında kullanılan PASS sayım tanımı farklı olabilir; tarihsel kayıt değiştirilmez.
+
+Sınır: yalnız P14 teknik altyapı kabulü. Üretim KMS/HSM, güncel authority/backup operasyon ve power-loss/DR, hukuk/KVKK uzmanı onayı, harici pentest ve gerçek operasyonel veriler, daha geniş dosya/domain PII ve P15 zamanlayıcı gibi planlı ileri kapsamlar iddia edilmez. Canlı dağıtım tetiklenmedi; harici webhook/hosting operasyon durumu bu teknik kabulde doğrulanmış değildir. Alt oturum yok, test gevşetme yok, gereksiz commit yok.
+
+Kalıcı kabul: [PR #13 kabul kaydı](https://github.com/gokhanbdag-web/Pazardayiz/pull/13#issuecomment-7799025110); SESSION-HANDOFF.md ve TEST-RESULTS.md yalnız kabul belgesi olarak güncellendi. Sayaç **19/852/833**. Teknik kabul bu uygulama merge SHA'sına aittir, belge commit'inin otomatik CI'si ayrı SHA'dır.
+
 ## 15.12.2026 — 004 / AC08 nihai kabul
 
 [Kesin kabul ve tüm ham log bağlantıları](https://github.com/gokhanbdag-web/Pazardayiz/pull/6#issuecomment-7727410174). Kaynak f5d4191ddda1cf6721b6cb0d717dbac605ee53e1; main f5e61f5390508c57f53699774f8dfb213bfa74a4; 12/12 CI exact SHA. Main ölçümleri: 20k teklif/8 istemci, P95/P99 arama 5,96/6,48 ms, rezervasyon 23,18/27,33 ms; 0 5xx, 1/19 last stock, 82/82 outbox, 246,44 ms queue age, 0 replay/pending; .NET10 WPF 10k grid 285 ms, fixture 550 ms, SQLite durable replay; 40 AC07 ve 1080 ek AC06 kontrolleri PASS. Gerçek üretim kabulü değildir. 004 tamamlandı; 6/852/846.

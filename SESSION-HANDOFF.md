@@ -4,6 +4,20 @@
 
 ## Güncel kayıt
 
+**019 · Pazardayız P14 / AC14 — TAMAMLANDI / KABUL EDİLDİ · accepted=true**
+
+17 Aralık 2026 (Europe/Istanbul). [15/15 kalıcı kesin teknik kabul ve 15 ham log](https://github.com/gokhanbdag-web/Pazardayiz/pull/13#issuecomment-7799025110). Ortak Master 852 sırası: 018 KodPazar H03 54/54 kabulü korunur; P14 bu sırada 019'dur. Özgün Excel A20:H20 P14/AC14, P13 bağımlılığı; SHA256 `3c76d8f5985adf00dc5fc0a91c4938105f9b234d0fb03d954ce5b35c8e150f39`. Üç Master blob `71485bf0994695df0eab04f4cf1b1e66a87617ba`, plan blob `be3e9f7a7fc815c282c14c769bc862dfa27d7a89` eşit.
+
+PR #13 tarihsel '018 P14' etiketi önceki paralel çalışma numarasıdır, 018 sayacına katılmamıştı; PR tarihçesi korunur ve P14 sadece 019 olarak kabul edilir. Önceki P13 kabul belge temeli `d96b1c565ce054ac57aa47fb0e101abf04584161`. Uygulama head `ae91aaf1e219e6b26ed2d045bac1c3897bdfb240`, merged Main `198da499dc0a016012c2f100d7e442229e633c5d`, iki tree SHA `c2d99b92aefa265fdd6f1694fcdc075491e6ec3e` eşit, compare files=[] (ahead=1, behind=0); 3 gerçek geliştirme commit'i ve 19 değişen dosya. Merge tekrarı veya gereksiz kaynak commit'i yok.
+
+AC14: 0009 migration ve önceki dokuz migration replay/kimlik; tenant scoped MFA-owner + TLS/CSRF/origin/ingress; güvenli dosya allowlist ve saldırı negatifleri; XChaCha20-Poly1305 şifreli private vault/ayrı key authority, X25519 sealed export, retention/hold/erase/metadata-only audit. Gerçek MariaDB yedek/restore ve eski backup'tan silinmiş verinin yeniden erişilememesi; gerçek HTTPS, OpenAPI 3.1 ve tüm önceki regresyonlar PASS. Ayrıntı: [privacy foundation](docs/privacy-foundation.md), [test sonuçları](TEST-RESULTS.md).
+
+Push [Specification 49906639186](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906639186) + [Foundation 49906639098](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906639098) 5/5; PR [Specification 49906649189](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906649189) + [Foundation 49906649409](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49906649409) 5/5; Main [Specification 49907685289](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49907685289) + [Foundation 49907685418](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/49907685418) 5/5. 15/15 ham log exact SHA, 6.417 satır başı PASS, 222 AC14 PASS (3 × 74, benzersiz test sayısı değil). Native Ubuntu üzerinde gerçek MariaDB 10.11.14; test gevşetilmedi. Node.js 20 deprecation notu, dış hukuk/pentest/KMS/power-loss/DR ve üretim operasyon kapıları açık; P15 ve ileri paketler başlatılmadı. Canlı dağıtım tetiklenmedi; harici hosting durumu doğrulanmadı.
+
+**Ekosistem: tamamlanan 19 / toplam 852 / kalan 833.** Sıradaki 020 oturumu ortak Master sırasından yeniden doğrulanmalıdır. Bu kabul yalnız uygulama merge SHA'sına aittir; belge commit'i ayrı SHA olup kendi CI'si otomatik kabul edilmez.
+
+### Önceki güncel kayıt (tarihsel)
+
 **013 · Süper yönetici, müşteri, firma sahibi ve personel hesap izolasyonu (P11 / AC11) · TAMAMLANDI / KABUL EDİLDİ · accepted=true**
 
 16 Aralık 2026 UTC. [PR #10](https://github.com/gokhanbdag-web/Pazardayiz/pull/10) merged. Başlangıç main `42b6fa3fc1e5870f77e593802ab0343842b9a0cb`; kabul edilen kaynak `5ddfd529c1724278980cb6ceb50303dbf73991f4`; birleşmiş ve test edilen main `b5e7aa932c185e8fcd4d3e1adcb653ad10a3c016`. 7 geliştirme/düzeltme commit'i, 7 değişen dosya; kaynak→merge files=[], ahead=1, behind=0. P10 iki migration, Migrator, Installation, public/index.php ve foundation fixture blobları değişmedi. P11 migration 0003 ile dört fiziksel hesap tablosu, dört bağımsız oturum tablosu ve firma kimlik tablosu; realm-bound AccountStore/SessionStore, Argon2id, rastgele token ve SHA-256 saklama, firma kapsamı, composite foreign key, parola/oturum çapraz reddi, süre, iptal ve pasif hesap kontrolleri. Gerçek MariaDB AC11 ve P10 upgrade/replay testleri; backup/restore kontrolü 2→3 olarak kullanıcı tarafından düzeltildi, önceki kontroller kaldırılmadı.
