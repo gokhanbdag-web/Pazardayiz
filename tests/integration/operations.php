@@ -29,6 +29,12 @@ $db->exec('INSERT INTO pz_identity_companies () VALUES ()');$a=(int)$db->lastIns
 $active=[];
 try{
     $check($cli(['status'])['mode']==='stopped','installed operations default stopped');
+    $db->beginTransaction();$q('SELECT mode FROM pz_ops_control WHERE id=1 FOR UPDATE')->fetchColumn();
+    $lockChild=$spawn(['tests/integration/operations_lock_fixture.php']);$active[]=$lockChild;
+    $ready=fgets($lockChild[1][1]);if(trim((string)$ready)!=='READY')throw new RuntimeException('Lock retry process unavailable');
+    usleep(1400000);$db->commit();
+    [$lockExit,$lockOut,$lockErr]=$finish($lockChild);array_pop($active);
+    $check($lockExit===0&&str_contains($lockOut,'RETRY_COMPLETED'),'real MariaDB lock timeout recovers via bounded transaction retry');
     $cli(['source:register',(string)$a,$source,$public]);$cli(['source:register',(string)$b,$source,$otherPublic]);
     $id=bin2hex(random_bytes(16));$ref=bin2hex(random_bytes(16));$body=$event(1,$id,$ref);$proof=$sign($a,$source,$body,$private);
     $check($request('POST',$path,$proof,$body)===[202,['status'=>'accepted']],'real verified TLS signed event accepted');
@@ -73,7 +79,7 @@ try{
     $wait(fn()=>$count('SELECT COUNT(*) FROM pz_ops_reconciliation WHERE company_id IN (?,?) AND checked_at IS NOT NULL AND mismatch_count=0',[$a,$b])===2,'two real schedulers generate one reconciliation each');
     $check($count('SELECT COUNT(*) FROM pz_ops_reconciliation WHERE company_id IN (?,?)',[$a,$b])===2,'scheduler duplicate slot prevented');
     $status=$cli(['status']);$check($status['worker_healthy']&&$status['scheduler_healthy'],'operator live process health');
-    $cli(['drain']);foreach($active as $child){[$exit]=$finish($child);$check($exit===0,'real process drains and exits');}$active=[];
+    $cli(['drain']);while($active){$child=array_shift($active);[$exit,$out,$err]=$finish($child);$check($exit===0&&str_contains($out,'Operations process stopped'),'real process drains and exits (exit='.$exit.', diagnostic='.substr(trim($err),0,200).')');}
     $check($cli(['status'])['drained']===true,'drain confirms no active lease');
     $original=$q('SELECT receipt_digest FROM pz_ops_receipt WHERE company_id=?',[$a])->fetchColumn();
     $q('UPDATE pz_ops_receipt SET receipt_digest=? WHERE company_id=?',[str_repeat('0',64),$a]);
@@ -96,6 +102,7 @@ try{
     $lifecycle('maintenance:off');$check($cli(['status'])['mode']==='stopped'&&!$cli(['status'])['maintenance'],'P10 resume requires explicit operations start');
     $check($queue->mismatches($a)===0&&$queue->mismatches($b)===0,'verified queue reconciliation including dead letter');
 }finally{
+    if($db->inTransaction())$db->rollBack();
     foreach($active as $child){if(is_resource($child[0])){proc_terminate($child[0],9);$finish($child);}}
     $queue->mode('stopped');
     foreach(['pz_ops_job','pz_ops_receipt','pz_ops_outbox','pz_ops_inbox','pz_ops_reconciliation','pz_ops_schedule','pz_ops_source'] as $table)$q("DELETE FROM $table WHERE company_id IN (?,?)",[$a,$b]);

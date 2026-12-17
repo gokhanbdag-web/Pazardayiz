@@ -10,11 +10,29 @@ use Pazardayiz\Application\UnitOfWork;
 final class Queue
 {
     public const MAX_ATTEMPTS=5;
-    public function __construct(private readonly PDO $db,private readonly int $leaseSeconds=30)
+    private int $transientRetries=0;
+    public function transientRetries():int {return $this->transientRetries;}
+    public function __construct(private readonly PDO $db,private readonly int $leaseSeconds=30,private readonly int $lockWaitSeconds=3)
     {
-        if($leaseSeconds<2||$leaseSeconds>300)throw new RuntimeException('Invalid lease duration');
+        if($leaseSeconds<2||$leaseSeconds>300||$lockWaitSeconds<1||$lockWaitSeconds>10)throw new RuntimeException('Invalid operation timing');
     }
-    private function tx(callable $fn):mixed {return (new UnitOfWork($this->db))->run($fn);}
+    private function tx(callable $fn):mixed
+    {
+        // Short, local, rollback-safe transactions only; no remote side effects to repeat.
+        // READ COMMITTED avoids next-key gap contention between concurrent claim and enqueue.
+        for($attempt=1;;$attempt++){
+            if($this->db->inTransaction())throw new RuntimeException('Operations transaction already active');
+            $this->db->exec("SET SESSION innodb_lock_wait_timeout={$this->lockWaitSeconds}");
+            $this->db->exec('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
+            try{return (new UnitOfWork($this->db))->run($fn);}
+            catch(\PDOException $e){
+                $driver=(int)($e->errorInfo[1]??0);
+                if($attempt>=5||!in_array($driver,[1205,1213],true))throw $e;
+                $this->transientRetries++;
+                usleep(random_int(10000,50000)*$attempt);
+            }
+        }
+    }
     private function query(string $sql,array $args=[]):\PDOStatement
     {
         $q=$this->db->prepare($sql);$q->execute($args);return $q;

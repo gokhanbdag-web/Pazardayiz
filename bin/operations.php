@@ -38,4 +38,8 @@ try{
         do{$status=$tick();if($status['mode']!=='running')break;if(!$stopping)usleep(250000);}while(!$stopping);
         echo "Operations process stopped\n";
     }else echo json_encode($tick(),JSON_THROW_ON_ERROR).PHP_EOL;
-}catch(Throwable){fwrite(STDERR,"Operations command refused or unavailable; inspect protected operator state.\n");exit(1);}
+}catch(Throwable $error){
+    // Fixed exception class/category only; never disclose SQL text, credentials or receipt content.
+    $category=$error instanceof PDOException?'database_'.(int)($error->errorInfo[1]??0):'operation_refused';
+    fwrite(STDERR,"Operations command refused or unavailable ($category); inspect protected operator state.\n");exit(1);
+}
