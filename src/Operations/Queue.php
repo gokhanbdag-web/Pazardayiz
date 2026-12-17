@@ -28,7 +28,10 @@ final class Queue
     public function mode(string $mode):void
     {
         if(!in_array($mode,['stopped','running','draining'],true))throw new RuntimeException('Invalid mode');
-        $this->tx(function()use($mode){$this->control();$this->query('UPDATE pz_ops_control SET mode=? WHERE id=1',[$mode]);});
+        $this->tx(function()use($mode){
+            $prior=$this->control();
+            if($prior!==$mode)$this->query('UPDATE pz_ops_control SET mode=?,worker_seen_at=NULL,scheduler_seen_at=NULL WHERE id=1',[$mode]);
+        });
     }
     public function register(int $company,string $source,string $key):void
     {

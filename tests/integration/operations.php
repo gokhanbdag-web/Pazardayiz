@@ -83,15 +83,15 @@ try{
     $check($request('POST',$path,$sign($a,$source,$body2,$private),$body2)[0]===202,'durable intake during drain');
     $cli(['source:revoke',(string)$a,$source]);$check($request('POST',$path,$sign($a,$source,$body2,$private),$body2)[0]===401,'revocation denies replay');
     $cli(['start']);$cli(['worker:once']);
-    $retry=$q("SELECT id,attempts,state,available_at>UTC_TIMESTAMP(6) AS delayed FROM pz_ops_job WHERE company_id=? AND state='retry'",[$a])->fetch();
-    $check($retry&&(int)$retry['attempts']===1&&(int)$retry['delayed']===1,'handler failure rolls back and schedules bounded retry');
+    $retry=$q("SELECT id,attempts,state,available_at>UTC_TIMESTAMP(6) AS backoff_pending FROM pz_ops_job WHERE company_id=? AND state='retry'",[$a])->fetch();
+    $check($retry&&(int)$retry['attempts']===1&&(int)$retry['backoff_pending']===1,'handler failure rolls back and schedules bounded retry');
     $check($count('SELECT COUNT(*) FROM pz_ops_outbox WHERE company_id=?',[$a])===1,'failed handler has no partial outbox');
     $cli(['worker:once']);$check($count('SELECT attempts FROM pz_ops_job WHERE id=?',[$retry['id']])===1,'retry backoff prevents immediate retry');
     // Accelerate only disposable fixture timestamps, not implementation backoff.
     for($i=2;$i<=5;$i++){$q('UPDATE pz_ops_job SET available_at=UTC_TIMESTAMP(6) WHERE id=?',[$retry['id']]);$cli(['worker:once']);}
     $check($count("SELECT COUNT(*) FROM pz_ops_job WHERE id=? AND state='dead' AND attempts=5 AND error_code='handler_failed'",[$retry['id']])===1,'retry cap retains dead letter');
     $cli(['stop']);$check($cli(['status'])['mode']==='stopped','operator stop');
-    $cli(['start']);$lifecycle('maintenance:on');$check($cli(['status'])['mode']==='stopped'&&$cli(['status'])['maintenance']===true,'P10 maintenance stops operations');
+    $restart=$cli(['start']);$check(!$restart['worker_healthy']&&!$restart['scheduler_healthy'],'restart does not inherit old heartbeat');$lifecycle('maintenance:on');$check($cli(['status'])['mode']==='stopped'&&$cli(['status'])['maintenance']===true,'P10 maintenance stops operations');
     $cli(['worker:once'],false);$check($request('POST',$path,$proof,$body)[0]===503,'maintenance rejects webhook ingress');
     $lifecycle('maintenance:off');$check($cli(['status'])['mode']==='stopped'&&!$cli(['status'])['maintenance'],'P10 resume requires explicit operations start');
     $check($queue->mismatches($a)===0&&$queue->mismatches($b)===0,'verified queue reconciliation including dead letter');
