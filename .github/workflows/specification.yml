@@ -94,6 +94,16 @@ jobs:
           php-version: '8.5'
           extensions: pdo_mysql
           coverage: none
+          tools: none
+      - name: Composer absent in disposable PHP environment
+        run: |
+          while command -v composer >/dev/null 2>&1; do
+            path="$(command -v composer)"
+            case "$path" in /*) sudo rm -f -- "$path" ;; *) exit 1 ;; esac
+            hash -r
+          done
+          ! command -v composer
+          echo 'PASS Composer executable absent'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

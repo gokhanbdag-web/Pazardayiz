@@ -31,6 +31,16 @@ jobs:
           php-version: '8.5'
           extensions: pdo_mysql, sodium
           coverage: none
+          tools: none
+      - name: Composer absent in disposable PHP environment
+        run: |
+          while command -v composer >/dev/null 2>&1; do
+            path="$(command -v composer)"
+            case "$path" in /*) sudo rm -f -- "$path" ;; *) exit 1 ;; esac
+            hash -r
+          done
+          ! command -v composer
+          echo 'PASS Composer executable absent'
       - name: Validate OpenAPI 3.1 document
         run: |
           python3 -m venv /tmp/pz-openapi-validator
@@ -39,6 +49,8 @@ jobs:
           echo 'PASS AC13 OpenAPI 3.1 standard validation'
           /tmp/pz-openapi-validator/bin/openapi-spec-validator docs/privacy-v1.openapi.json
           echo 'PASS AC14 OpenAPI 3.1 standard validation'
+          /tmp/pz-openapi-validator/bin/openapi-spec-validator docs/operations-v1.openapi.json
+          echo 'PASS AC15 OpenAPI 3.1 standard validation'
       - name: Lint and integration
         run: |
           php -v
@@ -46,6 +58,7 @@ jobs:
           find src public tests/integration -name '*.php' -print0 | xargs -0 -n1 php -l
           php tests/integration/foundation.php
           php -l bin/lifecycle.php
+          php -l bin/operations.php
           php tests/integration/lifecycle.php
           mkdir -m 700 "$PZ_STATE_DIR"
           php bin/lifecycle.php maintenance:on
@@ -64,7 +77,7 @@ jobs:
           mariadb -h 127.0.0.1 -u root -e 'CREATE DATABASE pz010_restore'
           mariadb -h 127.0.0.1 -u root pz010_restore < /tmp/pz010.sql
           test "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz007_ci.pz_installation')" = "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz010_restore.pz_installation')"
-          test "$(mariadb -h 127.0.0.1 -u root -N -e "SELECT COUNT(*) FROM pz010_restore.pz_migration_history WHERE state='applied'")" = 9
+          test "$(mariadb -h 127.0.0.1 -u root -N -e "SELECT COUNT(*) FROM pz010_restore.pz_migration_history WHERE state='applied'")" = 10
           php tests/integration/privacy_restore.php verify
           rm /tmp/pz010.sql
           echo 'PASS disposable backup restore identity and migration history'
@@ -77,6 +90,8 @@ jobs:
           test "$(curl -s -o /tmp/pz007-response -w '%{http_code}' -X POST http://127.0.0.1:8097/health)" = 405
           test "$(curl -s -o /tmp/pz007-response -w '%{http_code}' http://127.0.0.1:8097/not-found)" = 404
           echo 'PASS real HTTP front controller'
+          test "$(curl -s -o /tmp/pz015-response -w '%{http_code}' -X POST http://127.0.0.1:8097/api/v1/webhooks/inbox)" = 403
+          echo 'PASS AC15 plaintext webhook denied'
           php bin/lifecycle.php maintenance:on
           test "$(curl -s -o /tmp/pz010-response -w '%{http_code}' http://127.0.0.1:8097/health)" = 503
           grep -F 'service_unavailable' /tmp/pz010-response
@@ -120,3 +135,4 @@ jobs:
           php tests/integration/http_identity.php
           php tests/integration/http_api.php
           php tests/integration/http_privacy.php
+          php tests/integration/operations.php

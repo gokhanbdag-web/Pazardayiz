@@ -122,5 +122,16 @@ ok($db->query('SELECT installation_id FROM pz_installation')->fetchColumn()===$i
 $install->resume();
 require __DIR__.'/privacy.php';
 
+$m->enable();
+copy($source.'/0010_operations_queue.sql',$migrations.'/0010_operations_queue.sql');
+ok(!$install->ready(),'AC15 pending migration blocks readiness');
+$install->apply();
+ok($install->ready()&&$m->active(),'AC15 upgrade under maintenance');
+$install->apply();
+ok((int)$db->query("SELECT COUNT(*) FROM pz_migration_history WHERE state='applied'")->fetchColumn()===10,'AC15 ten migrations replay');
+ok($db->query('SELECT installation_id FROM pz_installation')->fetchColumn()===$id,'AC15 preserves installation identity');
+ok($db->query('SELECT mode FROM pz_ops_control WHERE id=1')->fetchColumn()==='stopped','AC15 default operations stopped');
+$install->resume();
+
 foreach(glob($migrations.'/*') as $file)unlink($file);rmdir($migrations);
 unlink($dir.'/lifecycle.lock');rmdir($dir);
