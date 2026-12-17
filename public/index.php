@@ -29,6 +29,12 @@ try {
             if(is_string($path)&&str_starts_with($path,'/api/')){
                 $retry=(new \Pazardayiz\Api\IngressLimit($db))->admit((string)($_SERVER['REMOTE_ADDR']??''));
                 if($retry>0)return new \Pazardayiz\Http\Response(429,['error'=>'ingress_rate_limited'],['Retry-After'=>(string)$retry]);
+                if($path==='/api/v1/webhooks/inbox'){
+                    if(parse_url($uri,PHP_URL_QUERY)!==null)return new \Pazardayiz\Http\Response(400,['error'=>'invalid_request']);
+                    $body=file_get_contents('php://input',false,null,0,8193);
+                    if($body===false)throw new RuntimeException('Request unavailable');
+                    return (new \Pazardayiz\Http\WebhookEndpoint(new \Pazardayiz\Operations\Queue($db)))->handle($method,$_SERVER,$body);
+                }
                 $origin=getenv('PZ_AUTH_ORIGIN');
                 if(!is_string($origin)||!preg_match('~\Ahttps://[a-zA-Z0-9.-]+(?::[0-9]+)?\z~D',$origin))throw new RuntimeException('API configuration unavailable');
                 if(parse_url($uri,PHP_URL_QUERY)!==null)return new \Pazardayiz\Http\Response(400,['error'=>'invalid_request']);

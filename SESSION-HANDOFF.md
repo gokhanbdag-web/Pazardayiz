@@ -2,7 +2,13 @@
 
 [852 oturumluk plan](ECOSYSTEM-COMPLETION-PLAN.md) · [Ortak anayasa](ECOSYSTEM-MASTER-PROMPT.md)
 
-## Güncel kayıt
+## 022 · Pazardayız P15 / AC15 · IN_PROGRESS / CI_PENDING · accepted=false
+
+17 Aralık 2026. Ekosistem **21/852/831**; 021 KodPazar H04 54/54 kabulü, 020 K11, 019 P14 ve önceki kabuller korunur. P15 özgün Excel satır 21 eşlemesi (kayıtlı SHA-256 `3c76d8f5985adf00dc5fc0a91c4938105f9b234d0fb03d954ce5b35c8e150f39`); özgün ikili dosya bağımsız elde edilemedi, kullanıcı 17 Aralık'ta hash kayıtlı güncel üç eşit ortak planı kullanmayı açıkça onayladı. Master blob `12e4fecdc44be8bd7d1407187bbe06acd8b003f0`, plan `abdf241c8d3a379f0beaa8c9d280704036a896b1`. Main başlangıç `891b99c9563ac41d1426fb1bbe313147dbc5b350`, çalışma dalı `session/022-p15-operations`, önceki P14 merge korunur.
+
+Aday: 0010 migration; tenant+source Ed25519 HTTPS webhook, exact body/sequence/dedup ve durable inbox, transactional queue/outbox, gerçek yerel kalıcı receipt sink; lease/fencing, bounded retry/DLQ, scheduler reconciliation ve ayrı worker/scheduler süreçleri. P10 maintenance/start/stop/drain/health gate, eski giriş ve regressions korunur; P16 kök web girişine taşıma ve uzak sağlayıcı aktivasyonu açılmaz. [P15 işletim ve kabul şartları](docs/operations-foundation.md). Gerçek MariaDB/HTTPS ve kill/reclaim ayrı süreç testi CI'ya eklendi; **henüz başarılı koşum veya kabul yok**. Exact-head 5+5+5 ham log ve merge/tree parity gereklidir. Kullanıcıya canlı dağıtım yapılmadı; aynı 022 ile devam edilir.
+
+## Önceki kabul kaydı (019)
 
 **019 · Pazardayız P14 / AC14 — TAMAMLANDI / KABUL EDİLDİ · accepted=true**
 
