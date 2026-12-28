@@ -1,5 +1,9 @@
 # Oturum devri
 
+## 025 · Pazardayız P16 / AC16 · AKTİF · accepted=false
+
+28 Aralık 2026 UTC · **24 / 852 / 828**. KodPazar [024 kabulü](https://github.com/gokhanbdag-web/Kodpazar/pull/26#issuecomment-8119132564) ve önceki kabuller korundu. Ortak plan blobu abdf241c8d3a379f0beaa8c9d280704036a896b1, P16 satır 22. Anayasa 12e4fecdc44be8bd7d1407187bbe06acd8b003f0. P10–P15 regresyonları korunur. Ana dal tabanı `634bb4da27b5b5b877d609169de2550e438d90e0`. Dal `session/025-p16-installation`. [Kurulum ve işletim](docs/installation-lifecycle.md). Kök giriş, bağımsız paket, ilk yönetici ve MFA, 0011 geçişi, denetim ve bildirim. Push ve PR günlüklerini bu sürümde doğrula. Üretim veya harici e-posta teslimi kabul edilmedi.
+
 [852 oturumluk plan](ECOSYSTEM-COMPLETION-PLAN.md) · [Ortak anayasa](ECOSYSTEM-MASTER-PROMPT.md)
 
 ## 022 · Pazardayız P15 / AC15 · TAMAMLANDI / KABUL EDİLDİ · accepted=true
