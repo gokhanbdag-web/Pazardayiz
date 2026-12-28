@@ -24,6 +24,20 @@ final class MfaStore
     // Initial enrollment is restricted to trusted provisioning, with credentials and possession proof.
     public function enroll(EnrollmentAuthority $authority,string $email,#[\SensitiveParameter] string $password,?int $company,#[\SensitiveParameter] string $secret,#[\SensitiveParameter] string $proof): void
     {
+        if($this->db->inTransaction())throw new RuntimeException('Enrollment owns transaction');
+        $this->db->beginTransaction();
+        try {
+            $this->enrollInTransaction($authority,$email,$password,$company,$secret,$proof);
+            $this->db->commit();
+        } catch(\Throwable $e) {
+            if($this->db->inTransaction())$this->db->rollBack();
+            throw $e;
+        }
+    }
+
+    public function enrollInTransaction(EnrollmentAuthority $authority,string $email,#[\SensitiveParameter] string $password,?int $company,#[\SensitiveParameter] string $secret,#[\SensitiveParameter] string $proof): void
+    {
+        if(!$this->db->inTransaction())throw new RuntimeException('Enrollment requires transaction');
         $scope=$this->scope($company);
         $account=(new AccountStore($this->db,$this->realm))->authenticate($email,$password,$company);
         if($account===null) throw new InvalidArgumentException('Enrollment credentials invalid');
@@ -35,21 +49,17 @@ final class MfaStore
         $table='pz_'.$this->realm->value.'_mfa';
         $columns=$scope?',company_id':'';
         $values=$scope?',?':'';
-        if($this->db->inTransaction())throw new RuntimeException('Enrollment owns transaction');
-        $this->db->beginTransaction();
-        try{
-            $authority->consume($this->db,$this->realm,$account,$company);
-            $accounts='pz_'.$this->realm->value.'_accounts';
-            $where=$scope?' AND company_id=?':'';
-            $q=$this->db->prepare("SELECT password_hash,active FROM $accounts WHERE id=?$where FOR UPDATE");
-            $q->execute([$account,...$scope]);
-            $row=$q->fetch(PDO::FETCH_ASSOC);
-            if(!$row||!(int)$row['active']||!password_verify($password,$row['password_hash']))throw new InvalidArgumentException('Enrollment credentials invalid');
-            $this->db->prepare("INSERT INTO $table(account_id,secret_box,last_counter$columns) VALUES (?,?,?$values)")->execute([$account,$box,$counter,...$scope]);
-            $sessions='pz_'.$this->realm->value.'_sessions';
-            $this->db->prepare("DELETE FROM $sessions WHERE account_id=?$where")->execute([$account,...$scope]);
-            $this->db->commit();
-        }catch(\Throwable $e){if($this->db->inTransaction())$this->db->rollBack();throw $e;}
+
+        $authority->consume($this->db,$this->realm,$account,$company);
+        $accounts='pz_'.$this->realm->value.'_accounts';
+        $where=$scope?' AND company_id=?':'';
+        $q=$this->db->prepare("SELECT password_hash,active FROM $accounts WHERE id=?$where FOR UPDATE");
+        $q->execute([$account,...$scope]);
+        $row=$q->fetch(PDO::FETCH_ASSOC);
+        if(!$row||!(int)$row['active']||!password_verify($password,$row['password_hash']))throw new InvalidArgumentException('Enrollment credentials invalid');
+        $this->db->prepare("INSERT INTO $table(account_id,secret_box,last_counter$columns) VALUES (?,?,?$values)")->execute([$account,$box,$counter,...$scope]);
+        $sessions='pz_'.$this->realm->value.'_sessions';
+        $this->db->prepare("DELETE FROM $sessions WHERE account_id=?$where")->execute([$account,...$scope]);
     }
     // Locks and consumes the counter atomically. Caller must own a transaction.
     public function consume(int $account,?int $company,#[\SensitiveParameter] string $code): bool

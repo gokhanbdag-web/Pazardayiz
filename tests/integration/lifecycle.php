@@ -133,5 +133,14 @@ ok($db->query('SELECT installation_id FROM pz_installation')->fetchColumn()===$i
 ok($db->query('SELECT mode FROM pz_ops_control WHERE id=1')->fetchColumn()==='stopped','AC15 default operations stopped');
 $install->resume();
 
+$m->enable();
+copy($source.'/0011_setup_notifications.sql',$migrations.'/0011_setup_notifications.sql');
+ok(!$install->ready(),'AC16 update blocks readiness');
+$install->apply();
+$install->apply();
+ok($install->ready()&&$db->query('SELECT installation_id FROM pz_installation')->fetchColumn()===$id,'AC16 upgrade retains identity');
+ok((int)$db->query("SELECT COUNT(*) FROM pz_migration_history WHERE state='applied'")->fetchColumn()===11,'AC16 eleven migrations replay');
+$install->resume();
+
 foreach(glob($migrations.'/*') as $file)unlink($file);rmdir($migrations);
 unlink($dir.'/lifecycle.lock');rmdir($dir);

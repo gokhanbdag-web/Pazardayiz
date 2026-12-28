@@ -20,6 +20,23 @@ final class Maintenance
             return $operation();
         } finally { fclose($fp); }
     }
+    public function provisioning(): bool
+    {
+        $path=$this->directory.'/provisioning.pending';
+        return file_exists($path)||is_link($path);
+    }
+    public function beginProvisioning(): void
+    {
+        if(!$this->active()||$this->provisioning())throw new RuntimeException('Provisioning blocked');
+        $file=fopen($this->directory.'/provisioning.pending','x');
+        if(!$file)throw new RuntimeException('Provisioning unavailable');
+        fclose($file);
+    }
+    public function finishProvisioning(): void
+    {
+        $path=$this->directory.'/provisioning.pending';
+        if(!$this->active()||is_link($path)||!unlink($path))throw new RuntimeException('Provisioning incomplete');
+    }
     public function active(): bool { return file_exists($this->directory.'/maintenance.flag') || is_link($this->directory.'/maintenance.flag'); }
     public function enable(): void
     {
@@ -31,6 +48,7 @@ final class Maintenance
     }
     public function disable(): void
     {
+        if ($this->provisioning()) throw new RuntimeException('Incomplete provisioning');
         if ($this->active() && !unlink($this->directory.'/maintenance.flag')) { throw new RuntimeException('Cannot disable maintenance'); }
     }
 }

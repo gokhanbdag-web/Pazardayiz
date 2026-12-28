@@ -7,7 +7,7 @@ permissions:
 jobs:
   foundation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       PZ_STATE_DIR: /tmp/pz010-state
       PZ_DB_HOST: 127.0.0.1
@@ -55,6 +55,10 @@ jobs:
         run: |
           php -v
           php -l bootstrap.php
+          php -l index.php
+          php -l dispatch.php
+          php -l bin/setup.php
+          php -l bin/notify.php
           find src public tests/integration -name '*.php' -print0 | xargs -0 -n1 php -l
           php tests/integration/foundation.php
           php -l bin/lifecycle.php
@@ -77,13 +81,13 @@ jobs:
           mariadb -h 127.0.0.1 -u root -e 'CREATE DATABASE pz010_restore'
           mariadb -h 127.0.0.1 -u root pz010_restore < /tmp/pz010.sql
           test "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz007_ci.pz_installation')" = "$(mariadb -h 127.0.0.1 -u root -N -e 'SELECT installation_id FROM pz010_restore.pz_installation')"
-          test "$(mariadb -h 127.0.0.1 -u root -N -e "SELECT COUNT(*) FROM pz010_restore.pz_migration_history WHERE state='applied'")" = 10
+          test "$(mariadb -h 127.0.0.1 -u root -N -e "SELECT COUNT(*) FROM pz010_restore.pz_migration_history WHERE state='applied'")" = 11
           php tests/integration/privacy_restore.php verify
           rm /tmp/pz010.sql
           echo 'PASS disposable backup restore identity and migration history'
       - name: Real HTTP front controller
         run: |
-          php -S 127.0.0.1:8097 -t public public/index.php > /tmp/pz007-http.log 2>&1 &
+          php -S 127.0.0.1:8097 -t . index.php > /tmp/pz007-http.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8097/health | grep -F '{"status":"ok"}'
@@ -108,7 +112,7 @@ jobs:
           export PZ_TEST_TLS_PROXY=1
           export PZ_TEST_CA=/tmp/pz-ci-cert.pem
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost -addext subjectAltName=DNS:localhost -keyout /tmp/pz-ci-key.pem -out "$PZ_TEST_CA" 2>/dev/null
-          php -S 127.0.0.1:8098 -t public tests/integration/https_router.php >/tmp/pz-ac12-http.log 2>&1 &
+          php -S 127.0.0.1:8098 -t . tests/integration/https_router.php >/tmp/pz-ac12-http.log 2>&1 &
           php_pid=$!
           python3 -c 'import http.server,ssl,http.client
           class Proxy(http.server.BaseHTTPRequestHandler):
@@ -136,3 +140,6 @@ jobs:
           php tests/integration/http_api.php
           php tests/integration/http_privacy.php
           php tests/integration/operations.php
+          kill "$php_pid"
+          wait "$php_pid" || true
+          bash tests/integration/installed.sh
