@@ -30,7 +30,7 @@ final class Installation
     }
     public function ready(): bool
     {
-        if (!$this->migrator->ready()) { return false; }
+        if ($this->maintenance->provisioning() || !$this->migrator->ready()) { return false; }
         try { return $this->db->query('SELECT release_version FROM pz_installation WHERE id=1')->fetchColumn()===self::RELEASE; }
         catch (\Throwable) { return false; }
     }

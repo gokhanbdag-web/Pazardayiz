@@ -50,17 +50,16 @@ final class MfaStore
         $columns=$scope?',company_id':'';
         $values=$scope?',?':'';
 
-            $authority->consume($this->db,$this->realm,$account,$company);
-            $accounts='pz_'.$this->realm->value.'_accounts';
-            $where=$scope?' AND company_id=?':'';
-            $q=$this->db->prepare("SELECT password_hash,active FROM $accounts WHERE id=?$where FOR UPDATE");
-            $q->execute([$account,...$scope]);
-            $row=$q->fetch(PDO::FETCH_ASSOC);
-            if(!$row||!(int)$row['active']||!password_verify($password,$row['password_hash']))throw new InvalidArgumentException('Enrollment credentials invalid');
-            $this->db->prepare("INSERT INTO $table(account_id,secret_box,last_counter$columns) VALUES (?,?,?$values)")->execute([$account,$box,$counter,...$scope]);
-            $sessions='pz_'.$this->realm->value.'_sessions';
-            $this->db->prepare("DELETE FROM $sessions WHERE account_id=?$where")->execute([$account,...$scope]);
-
+        $authority->consume($this->db,$this->realm,$account,$company);
+        $accounts='pz_'.$this->realm->value.'_accounts';
+        $where=$scope?' AND company_id=?':'';
+        $q=$this->db->prepare("SELECT password_hash,active FROM $accounts WHERE id=?$where FOR UPDATE");
+        $q->execute([$account,...$scope]);
+        $row=$q->fetch(PDO::FETCH_ASSOC);
+        if(!$row||!(int)$row['active']||!password_verify($password,$row['password_hash']))throw new InvalidArgumentException('Enrollment credentials invalid');
+        $this->db->prepare("INSERT INTO $table(account_id,secret_box,last_counter$columns) VALUES (?,?,?$values)")->execute([$account,$box,$counter,...$scope]);
+        $sessions='pz_'.$this->realm->value.'_sessions';
+        $this->db->prepare("DELETE FROM $sessions WHERE account_id=?$where")->execute([$account,...$scope]);
     }
     // Locks and consumes the counter atomically. Caller must own a transaction.
     public function consume(int $account,?int $company,#[\SensitiveParameter] string $code): bool

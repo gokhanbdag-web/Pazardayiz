@@ -24,6 +24,10 @@ try {
     else {
         $db=Database::connect();
         $installation=new Installation($db,new Migrator($db,dirname(__DIR__).'/database/migrations'),$maintenance);
+        if(in_array($command,['install','upgrade'],true)
+            && !(int)$db->query("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='pz_installation'")->fetchColumn()){
+            throw new RuntimeException('Use the first administrator setup on a fresh database');
+        }
         match($command) {
             'install','upgrade'=>$installation->apply(),
             'maintenance:off'=>(function()use($db,$installation){if(!$installation->ready())throw new RuntimeException('Installation not ready');(new \Pazardayiz\Operations\Queue($db))->mode('stopped');$installation->resume();})(),

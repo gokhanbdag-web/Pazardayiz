@@ -7,7 +7,7 @@ permissions:
 jobs:
   foundation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       PZ_STATE_DIR: /tmp/pz010-state
       PZ_DB_HOST: 127.0.0.1

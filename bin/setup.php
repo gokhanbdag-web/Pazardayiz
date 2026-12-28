@@ -35,6 +35,7 @@ try {
         || !filter_var($args['email'],FILTER_VALIDATE_EMAIL)||strlen($args['email'])>254||preg_match('/[^\x21-\x7e]/',$args['email'])
         || strlen($args['password'])<12 || strlen($args['password'])>1024)throw new RuntimeException();
 
+    \Pazardayiz\Infrastructure\SetupProbe::verify((string)getenv('PZ_AUTH_ORIGIN'));
     $lock=new Maintenance($state);
     $lock->synchronized(true,static function()use($lock,$args,$secret,$key): void {
         $db=Database::connect();
@@ -45,6 +46,7 @@ try {
         try {
             if((int)$db->query('SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE()')->fetchColumn()!==0)throw new RuntimeException();
             $lock->enable();
+            $lock->beginProvisioning();
             $install=new Installation($db,new Migrator($db,dirname(__DIR__).'/database/migrations'),$lock);
             $install->apply();
             $db->beginTransaction();
@@ -63,6 +65,7 @@ try {
                 if($db->inTransaction())$db->rollBack();
                 throw $e;
             }
+            $lock->finishProvisioning();
             $install->resume();
             error_log('PZ installation.completed');
         }finally{

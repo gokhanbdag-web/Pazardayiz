@@ -9,8 +9,8 @@ database="$1"; user="$2"; password="$3"; root_password="$4"
 for name in mysql mariadb; do
   if systemctl is-active --quiet "$name"; then sudo systemctl stop "$name"; fi
 done
-sudo apt-get update
-sudo DEBIAN_FRONTEND=noninteractive apt-get install -y mariadb-server mariadb-client
+sudo apt-get -o Acquire::Languages=none -o Acquire::Retries=3 update
+sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y --no-install-recommends mariadb-server mariadb-client
 for name in mysql mariadb; do
   if systemctl is-active --quiet "$name"; then sudo systemctl stop "$name"; fi
 done
