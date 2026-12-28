@@ -1,8 +1,26 @@
 # Test sonuçları
 
-## 025 · Pazardayız P16 / AC16 · AKTİF · accepted=false
+## 025 · Pazardayız P16 / AC16 · TAMAMLANDI / KABUL EDİLDİ · accepted=true
 
-28 Aralık 2026 UTC · **24 / 852 / 828**. KodPazar [024 kabulü](https://github.com/gokhanbdag-web/Kodpazar/pull/26#issuecomment-8119132564) ve önceki kabuller korundu. Ortak plan blobu abdf241c8d3a379f0beaa8c9d280704036a896b1, P16 satır 22. Anayasa 12e4fecdc44be8bd7d1407187bbe06acd8b003f0. P10–P15 regresyonları korunur. Ana dal tabanı `634bb4da27b5b5b877d609169de2550e438d90e0`. Dal `session/025-p16-installation`. [Kurulum ve işletim](docs/installation-lifecycle.md). Kök giriş, bağımsız paket, ilk yönetici ve MFA, 0011 geçişi, denetim ve bildirim. [PR #15](https://github.com/gokhanbdag-web/Pazardayiz/pull/15) · İlk kaynak `1413ff70a2e2e5b051af8f5cd34fcec2e18046b8` [Push](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52246857716) 29 AC16 kontrolü geçti. Push 5/5, PR 4/5, [PR foundation](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52246889917) 10 dakika sınırında iptal edildi. 10 ham günlük incelendi. MariaDB hazırlığı 577 saniye sürdü. Paket çevirileri ve önerilen gereksiz paketler kaldırıldı, iş süresi 20 dakikaya çıkarıldı. Sonraki sürüm için HTTPS ön denetimi, eski kurulum yolunun engellenmesi ve kesintide bakım korumasını kendi CI günlüklerinde doğrula. Üretim veya harici e-posta teslimi kabul edilmedi.
+28 Aralık 2026 UTC · **25 / 852 / 827** · [PR #15](https://github.com/gokhanbdag-web/Pazardayiz/pull/15) · [Kurulum ve işletim](docs/installation-lifecycle.md)
+
+P16, üç depoda aynı olan ortak planın 22. satırına göre teknik kabul aldı. Plan blobu `abdf241c8d3a379f0beaa8c9d280704036a896b1`, anayasa blobu `12e4fecdc44be8bd7d1407187bbe06acd8b003f0`. [024 KodPazar H05](https://github.com/gokhanbdag-web/Kodpazar/pull/26#issuecomment-8119132564) dahil önceki 24 kabul korundu.
+
+`session/025-p16-installation` dalı `2b351996c6ab1ee012502dd6e58cde110c5e0d9c`, önceki main `634bb4da27b5b5b877d609169de2550e438d90e0`. Normal birleştirme sonucu `7d072c241bf6fe2449aa461ef90c28cd5db9cbf5`. Her iki ebeveyn doğrulandı. Kaynak ve main ağacı `716f5235dcdea83670fbb4741848b0621c7dc9c0`, [dosya farkı sıfır](https://github.com/gokhanbdag-web/Pazardayiz/compare/2b351996c6ab1ee012502dd6e58cde110c5e0d9c...7d072c241bf6fe2449aa461ef90c28cd5db9cbf5).
+
+| Aşama | Kurulum ve uygulama | Şartname ve regresyonlar | İşler |
+|---|---|---|---|
+| Push | [52248510703](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52248510703) | [52248510623](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52248510623) | 5/5 |
+| PR | [52248517082](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52248517082) | [52248517183](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52248517183) | 5/5 |
+| Main | [52251162939](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52251162939) | [52251162949](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52251162949) | 5/5 |
+
+**15/15 başarılı.** 15 ham günlükte çalıştırılan sürüm ilgili commit ile eşleşti. Atlanan adım yok. Her aşamada 35 AC16 kontrolü geçti. [Main uygulama günlüğü](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52251162939/job/161582532370) boş MariaDB kurulumu ve 11 geçişi, yükseltmede kimlik korumasını, HTTPS ön denetimini, kesintide bakım kilidini, tekrar kurulum reddini, ilk yönetici MFA ve CSRF kontrollerini, rol ayrımını, kök HTTP/HTTPS girişini, özel dosya reddini, denetim kaydını ve yerel SMTP alındısını doğruluyor.
+
+Bu kabul uygulama sürümüne aittir. Canlı sunucu kurulumu, harici posta teslimi ve üretim aktivasyonu doğrulanmadı. Sıradaki çalışma, kullanıcı başlattığında 026 Kuyumcu eşleşmesini ve önkoşullarını doğrulamaktır.
+
+### Önceki deneme
+
+İlk kaynak `1413ff70a2e2e5b051af8f5cd34fcec2e18046b8` [Push](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52246857716) 29 AC16 kontrolü geçti. Push 5/5, PR 4/5, [PR foundation](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52246889917) 10 dakika sınırında iptal edildi. 10 ham günlük incelendi. MariaDB hazırlığı 577 saniye sürdü. Paket çevirileri ve önerilen gereksiz paketler kaldırıldı, iş süresi 20 dakikaya çıkarıldı. Bu deneme 15/15 hesabına dahil edilmedi.
 
 ## 022 · Pazardayız P15 / AC15 · TAMAMLANDI / KABUL EDİLDİ · accepted=true
 

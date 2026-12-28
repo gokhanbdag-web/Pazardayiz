@@ -1,8 +1,22 @@
 # Proje durumu
 
-## 025 · Pazardayız P16 / AC16 · AKTİF · accepted=false
+## 025 · Pazardayız P16 / AC16 · TAMAMLANDI / KABUL EDİLDİ · accepted=true
 
-28 Aralık 2026 UTC · **24 / 852 / 828**. KodPazar [024 kabulü](https://github.com/gokhanbdag-web/Kodpazar/pull/26#issuecomment-8119132564) ve önceki kabuller korundu. Ortak plan blobu abdf241c8d3a379f0beaa8c9d280704036a896b1, P16 satır 22. Anayasa 12e4fecdc44be8bd7d1407187bbe06acd8b003f0. P10–P15 regresyonları korunur. Ana dal tabanı `634bb4da27b5b5b877d609169de2550e438d90e0`. Dal `session/025-p16-installation`. [Kurulum ve işletim](docs/installation-lifecycle.md). Kök giriş, bağımsız paket, ilk yönetici ve MFA, 0011 geçişi, denetim ve bildirim. [PR #15](https://github.com/gokhanbdag-web/Pazardayiz/pull/15) üzerinde HTTPS ön denetimi, tekrar kurulum reddi ve bakım kilidi sınanıyor. Üretim veya harici e-posta teslimi kabul edilmedi.
+28 Aralık 2026 UTC · **25 / 852 / 827** · [PR #15](https://github.com/gokhanbdag-web/Pazardayiz/pull/15) · [Kurulum ve işletim](docs/installation-lifecycle.md)
+
+P16, üç depoda aynı olan ortak planın 22. satırına göre teknik kabul aldı. Plan blobu `abdf241c8d3a379f0beaa8c9d280704036a896b1`, anayasa blobu `12e4fecdc44be8bd7d1407187bbe06acd8b003f0`. [024 KodPazar H05](https://github.com/gokhanbdag-web/Kodpazar/pull/26#issuecomment-8119132564) dahil önceki 24 kabul korundu.
+
+`session/025-p16-installation` dalı `2b351996c6ab1ee012502dd6e58cde110c5e0d9c`, önceki main `634bb4da27b5b5b877d609169de2550e438d90e0`. Normal birleştirme sonucu `7d072c241bf6fe2449aa461ef90c28cd5db9cbf5`. Her iki ebeveyn doğrulandı. Kaynak ve main ağacı `716f5235dcdea83670fbb4741848b0621c7dc9c0`, [dosya farkı sıfır](https://github.com/gokhanbdag-web/Pazardayiz/compare/2b351996c6ab1ee012502dd6e58cde110c5e0d9c...7d072c241bf6fe2449aa461ef90c28cd5db9cbf5).
+
+| Aşama | Kurulum ve uygulama | Şartname ve regresyonlar | İşler |
+|---|---|---|---|
+| Push | [52248510703](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52248510703) | [52248510623](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52248510623) | 5/5 |
+| PR | [52248517082](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52248517082) | [52248517183](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52248517183) | 5/5 |
+| Main | [52251162939](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52251162939) | [52251162949](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52251162949) | 5/5 |
+
+**15/15 başarılı.** 15 ham günlükte çalıştırılan sürüm ilgili commit ile eşleşti. Atlanan adım yok. Her aşamada 35 AC16 kontrolü geçti. [Main uygulama günlüğü](https://github.com/gokhanbdag-web/Pazardayiz/actions/runs/52251162939/job/161582532370) boş MariaDB kurulumu ve 11 geçişi, yükseltmede kimlik korumasını, HTTPS ön denetimini, kesintide bakım kilidini, tekrar kurulum reddini, ilk yönetici MFA ve CSRF kontrollerini, rol ayrımını, kök HTTP/HTTPS girişini, özel dosya reddini, denetim kaydını ve yerel SMTP alındısını doğruluyor.
+
+Bu kabul uygulama sürümüne aittir. Canlı sunucu kurulumu, harici posta teslimi ve üretim aktivasyonu doğrulanmadı. Sıradaki çalışma, kullanıcı başlattığında 026 Kuyumcu eşleşmesini ve önkoşullarını doğrulamaktır.
 
 ## 13.12.2026 — P07/80 continuation, Master v1.8 / v0.3
 Authorized draft PR1 preparation/master-specification; start efb9e00caf9adea1e5373409cb617b597fa87fc0, main 40d86ce296dc4c5813fc99bd7c0c268b901413bd. Three common docs refs af69cc34/7499c19a/bc2e0019, identical Master 5e64c6f47b4c22ee9421e1a937b37620a8221287 and plan a006f53dd510c330bc1173154c3f90a0e9b6cf5e. Parent Push49157016565 and PR49157020572 all four actual checkout logs verified; 10+11 P07 test methods and AC06 345/199/1080 regressions passed. AC06 historical accepted at 18da02f3 remains valid. Core 15e248b C15-A accepted on 285e3b0, current B01 CI failure; actual job151225004398 SQLSTATE HY000 1364 Field description doesn't have a default value, fix only in next authorized Core turn. Hub 19d61eb3 0/8; K06 28ed973 4/4 recorded PR evidence, unresolved reconciliation. 25 historical +1/852 new =26/877, AC07 open.
